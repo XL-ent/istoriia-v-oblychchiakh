@@ -276,6 +276,7 @@ function showCard(p) {
     ${renderField("місце народження", p.birth_place)}
     ${renderField("смерть", p.died)}
     ${renderField("місце смерті", p.death_place)}
+    ${renderField("обставини смерті", p.death_circumstances)}
     ${renderField("опис", p.summary)}
     ${rolesHtml}
     ${(p.tags || []).length ? `<div class="field-row"><div class="field-label">теги</div><div class="field-value">${p.tags.join(", ")}</div></div>` : ""}

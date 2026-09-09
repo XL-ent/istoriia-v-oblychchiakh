@@ -1,0 +1,183 @@
+{
+  "id": "mykola-mikhnovskyi",
+  "name": {
+    "value": "Mykola Mikhnovskyi",
+    "display": "Микола Іванович Міхновський",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "name_variants": [
+    "Mykola Ivanovych Mikhnovsky",
+    "Николай Михновский"
+  ],
+  "born": {
+    "value": "1873-03-31",
+    "display": "31 березня 1873 (н.ст.)",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "died": {
+    "value": "1924-05-03",
+    "display": "3 травня 1924",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "birth_place": {
+    "value": "Turivka, Pryluky county, Poltava gubernia",
+    "display": "с. Турівка, Прилуцький повіт, Полтавська губернія",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "death_place": {
+    "value": "Kyiv",
+    "display": "Київ",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "death_circumstances": {
+    "value": "arrested by GPU in Kyiv, died days later, officially recorded as suicide (found hanged)",
+    "display": "заарештований ДПУ в Києві, за кілька днів загинув; офіційно зафіксовано як самогубство (знайдений повішеним у саду)",
+    "precision": "disputed",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "tags": [
+    "політик",
+    "публіцист",
+    "юрист",
+    "ідеолог самостійництва"
+  ],
+  "epochs": [
+    "russian-empire-period",
+    "ukrainian-revolution"
+  ],
+  "summary": {
+    "value": "Юрист, публіцист, ідеолог українського самостійництва; автор програмної праці \"Самостійна Україна\" (1900); співзасновник Української народної партії; організатор Українського військового клубу в 1917 р.",
+    "display": "Юрист, публіцист, ідеолог українського самостійництва; автор програмної праці \"Самостійна Україна\" (1900); співзасновник Української народної партії; організатор Українського військового клубу в 1917 р.",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-esu"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "автор програмної праці \"Самостійна Україна\"",
+        "display": "автор \"Самостійної України\"",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-esu"
+        ]
+      },
+      "from": {
+        "value": "1900",
+        "display": "1900",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-esu"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "співзасновник і провідник Української народної партії",
+        "display": "керівник Української народної партії",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-esu"
+        ]
+      },
+      "from": {
+        "value": "1902",
+        "display": "1901-1902",
+        "precision": "approximate",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-esu"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "організатор Українського військового клубу ім. Гетьмана Полуботка",
+        "display": "організатор Українського військового клубу",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-esu"
+        ]
+      },
+      "from": {
+        "value": "1917-03",
+        "display": "березень 1917",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-esu"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "requested_name": "Микола Міхновський",
+    "kind": "person"
+  }
+}
