@@ -180,5 +180,181 @@
       "src-esu"
     ],
     "updated_at": "2026-09-09"
+  },
+  {
+    "id": "ivan-franko",
+    "name": {
+      "value": "Ivan Franko",
+      "display": "Іван Якович Франко",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-franko"
+      ]
+    },
+    "name_variants": [
+      "Ivan Yakovych Franko"
+    ],
+    "born": {
+      "value": "1856-08-27",
+      "display": "27 серпня 1856",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-franko"
+      ]
+    },
+    "died": {
+      "value": "1916-05-28",
+      "display": "28 травня 1916",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-franko"
+      ]
+    },
+    "birth_place": {
+      "value": "Nahuievychi, Drohobych county, Galicia",
+      "display": "с. Нагуєвичі, Дрогобицький повіт, Королівство Галичини і Володимирії",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-franko"
+      ]
+    },
+    "death_place": {
+      "value": "Lviv",
+      "display": "Львів",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-franko"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "поет",
+      "публіцист",
+      "науковець",
+      "політик"
+    ],
+    "epochs": [
+      "galicia-austro-hungarian"
+    ],
+    "summary": {
+      "value": "Письменник, поет, публіцист, науковець і громадсько-політичний діяч; один із засновників Русько-української радикальної партії (1890); редактор і співредактор низки часописів, зокрема \"Літературно-наукового вістника\".",
+      "display": "Письменник, поет, публіцист, науковець і громадсько-політичний діяч; один із засновників Русько-української радикальної партії (1890); редактор і співредактор низки часописів, зокрема \"Літературно-наукового вістника\".",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-franko"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співзасновник і перший голова Русько-української радикальної партії",
+          "display": "співзасновник Русько-української радикальної партії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-toronto",
+            "src-ukwiki-franko"
+          ]
+        },
+        "from": {
+          "value": "1890",
+          "display": "1890",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-toronto",
+            "src-ukwiki-franko"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "співредактор журналу \"Літературно-науковий вістник\"",
+          "display": "співредактор \"Літературно-наукового вістника\"",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-toronto"
+          ]
+        },
+        "from": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-toronto"
+          ]
+        },
+        "to": {
+          "value": "1906",
+          "display": "1906–1907",
+          "precision": "approximate",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-toronto"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "керівник філологічної секції Наукового товариства ім. Шевченка",
+          "display": "керівник філологічної секції НТШ",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-franko"
+          ]
+        },
+        "from": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-franko"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-franko"
+    ],
+    "updated_at": "2026-09-09"
   }
 ]
