@@ -1,0 +1,317 @@
+[
+  {
+    "id": "kyivan-rus",
+    "name": {
+      "value": "kyivan-rus",
+      "display": "Київська Русь",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "0882",
+      "display": "бл. 882",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1240",
+      "display": "1240",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Давньоруська держава з центром у Києві; умовна дата заснування — 882 р. (похід Олега), занепад пов'язують із монгольською навалою 1240 р.",
+      "display": "Давньоруська держава з центром у Києві; умовна дата заснування — 882 р. (похід Олега), занепад пов'язують із монгольською навалою 1240 р.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
+    "id": "galicia-volhynia",
+    "name": {
+      "value": "galicia-volhynia",
+      "display": "Галицько-Волинське князівство",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1199",
+      "display": "1199",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1349",
+      "display": "1349",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Південно-західне руське князівство, що постало по об'єднанню Галицького і Волинського князівств; існувало до захоплення його земель Польщею та Литвою.",
+      "display": "Південно-західне руське князівство, що постало по об'єднанню Галицького і Волинського князівств; існувало до захоплення його земель Польщею та Литвою.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
+    "id": "cossack-hetmanate",
+    "name": {
+      "value": "cossack-hetmanate",
+      "display": "Козацька доба (Гетьманщина)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1648",
+      "display": "1648",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1764",
+      "display": "1764",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Від початку Хмельниччини (1648) до офіційного скасування посади гетьмана Російською імперією (1764).",
+      "display": "Від початку Хмельниччини (1648) до офіційного скасування посади гетьмана Російською імперією (1764).",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
+    "id": "russian-empire-period",
+    "name": {
+      "value": "russian-empire-period",
+      "display": "Українські землі в складі Російської імперії",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1721",
+      "display": "1721",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1917",
+      "display": "1917",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Період від проголошення Російської імперії (1721) до Лютневої революції (1917), коли більшість українських земель перебувала під владою Санкт-Петербурга.",
+      "display": "Період від проголошення Російської імперії (1721) до Лютневої революції (1917), коли більшість українських земель перебувала під владою Санкт-Петербурга.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
+    "id": "ukrainian-revolution",
+    "name": {
+      "value": "ukrainian-revolution",
+      "display": "Українська революція (доба УНР)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1917",
+      "display": "1917",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1921",
+      "display": "1921",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Період боротьби за державність: Центральна Рада, УНР, Гетьманат, Директорія — від 1917 до остаточного встановлення радянської влади в 1921.",
+      "display": "Період боротьби за державність: Центральна Рада, УНР, Гетьманат, Директорія — від 1917 до остаточного встановлення радянської влади в 1921.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
+    "id": "soviet-ukraine",
+    "name": {
+      "value": "soviet-ukraine",
+      "display": "Радянська Україна (УРСР)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1922",
+      "display": "1922",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1991",
+      "display": "1991",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Українська РСР у складі СРСР — від утворення Союзу (1922) до Акту проголошення незалежності України (1991).",
+      "display": "Українська РСР у складі СРСР — від утворення Союзу (1922) до Акту проголошення незалежності України (1991).",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
+    "id": "independent-ukraine",
+    "name": {
+      "value": "independent-ukraine",
+      "display": "Незалежна Україна",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1991",
+      "display": "1991",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": "донині",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Період від Акту проголошення незалежності 24 серпня 1991 р. і Всеукраїнського референдуму 1 грудня 1991 р. до сьогодні.",
+      "display": "Період від Акту проголошення незалежності 24 серпня 1991 р. і Всеукраїнського референдуму 1 грудня 1991 р. до сьогодні.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  }
+]

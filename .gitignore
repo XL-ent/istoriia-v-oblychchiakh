@@ -87,9 +87,6 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -111,3 +108,8 @@ cython_debug/
 # OS
 .DS_Store
 Thumbs.db
+
+# Проєкт: локальні бекапи /data, що робить merge.py перед кожним мерджем
+# (не потрібні в git — той самий стан уже зафіксований git-комітом "before merge")
+/data/.backups/*
+!/data/.backups/.gitkeep

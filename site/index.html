@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Граф історії України</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="sidebar">
+    <h1>Граф історії України</h1>
+    <div class="subtitle">інтерактивна карта людей і зв'язків</div>
+
+    <div class="legend filter-block">
+      <h2>Достовірність</h2>
+      <div class="legend-item"><span class="dot green"></span> green — 2+ незалежні джерела</div>
+      <div class="legend-item"><span class="dot yellow"></span> yellow — 1 джерело</div>
+      <div class="legend-item"><span class="dot red"></span> red — інтерпретація (пунктирне ребро)</div>
+      <div class="legend-item"><span class="dot none"></span> немає даних</div>
+    </div>
+
+    <div class="filter-block">
+      <h2>Епохи</h2>
+      <div id="epoch-filters" class="chip-list"></div>
+    </div>
+
+    <div class="filter-block">
+      <h2>Теги</h2>
+      <div id="tag-filters" class="chip-list"></div>
+    </div>
+  </div>
+
+  <div id="graph-wrap">
+    <svg id="graph"></svg>
+    <div id="card">
+      <button class="close-btn" id="card-close">✕</button>
+      <div id="card-content"></div>
+    </div>
+    <div id="status">завантаження…</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="graph.js"></script>
+</body>
+</html>

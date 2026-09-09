@@ -1,0 +1,304 @@
+// Граф історії України — статична D3-візуалізація.
+// Читає /data/*.json напряму через fetch (потрібен локальний http-сервер,
+// бо file:// блокує fetch у більшості браузерів).
+
+const DATA_DIR = "../data/";
+
+const COLORS = {
+  green: "#3ecf6a",
+  yellow: "#e0b83e",
+  red: "#e05a4e",
+  none: "#5b6272",
+};
+
+const state = {
+  persons: [],
+  edges: [],
+  epochs: [],
+  sources: [],
+  sourcesById: new Map(),
+  personsById: new Map(),
+  activeEpochs: new Set(),
+  activeTags: new Set(),
+};
+
+function fieldDisplay(field) {
+  if (!field) return null;
+  if (field.display) return field.display;
+  if (field.value) return field.value;
+  return null;
+}
+
+function isFieldFilled(field) {
+  if (!field) return false;
+  return (field.value !== null && field.value !== undefined && field.value !== "") ||
+         (field.display !== null && field.display !== undefined && field.display !== "");
+}
+
+async function loadData() {
+  const [persons, edges, epochs, sources] = await Promise.all([
+    fetch(DATA_DIR + "persons.json").then(r => r.json()),
+    fetch(DATA_DIR + "edges.json").then(r => r.json()),
+    fetch(DATA_DIR + "epochs.json").then(r => r.json()),
+    fetch(DATA_DIR + "sources.json").then(r => r.json()),
+  ]);
+  state.persons = persons;
+  state.edges = edges;
+  state.epochs = epochs;
+  state.sources = sources;
+  state.sourcesById = new Map(sources.map(s => [s.id, s]));
+  state.personsById = new Map(persons.map(p => [p.id, p]));
+}
+
+function buildFilters() {
+  const epochBox = document.getElementById("epoch-filters");
+  const epochById = new Map(state.epochs.map(e => [e.id, e]));
+  const usedEpochIds = new Set();
+  state.persons.forEach(p => (p.epochs || []).forEach(id => usedEpochIds.add(id)));
+
+  const epochList = state.epochs.filter(e => usedEpochIds.has(e.id));
+  // якщо ще нема персон із епохами, показуємо всі відомі епохи, щоб фільтр не був порожнім
+  const epochsToShow = epochList.length ? epochList : state.epochs;
+
+  epochsToShow.forEach(ep => {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.textContent = fieldDisplay(ep.name) || ep.id;
+    chip.dataset.id = ep.id;
+    chip.addEventListener("click", () => {
+      if (state.activeEpochs.has(ep.id)) {
+        state.activeEpochs.delete(ep.id);
+        chip.classList.remove("active");
+      } else {
+        state.activeEpochs.add(ep.id);
+        chip.classList.add("active");
+      }
+      applyFilters();
+    });
+    epochBox.appendChild(chip);
+  });
+
+  const tagBox = document.getElementById("tag-filters");
+  const tagSet = new Set();
+  state.persons.forEach(p => (p.tags || []).forEach(t => tagSet.add(t)));
+  if (tagSet.size === 0) {
+    const note = document.createElement("div");
+    note.className = "empty-note";
+    note.textContent = "поки немає тегів у даних";
+    tagBox.appendChild(note);
+  }
+  [...tagSet].sort().forEach(tag => {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.textContent = tag;
+    chip.addEventListener("click", () => {
+      if (state.activeTags.has(tag)) {
+        state.activeTags.delete(tag);
+        chip.classList.remove("active");
+      } else {
+        state.activeTags.add(tag);
+        chip.classList.add("active");
+      }
+      applyFilters();
+    });
+    tagBox.appendChild(chip);
+  });
+}
+
+let simulation, svg, g, linkSel, nodeSel;
+const width = () => document.getElementById("graph-wrap").clientWidth;
+const height = () => document.getElementById("graph-wrap").clientHeight;
+
+function nodeColor(p) {
+  return COLORS[p.confidence] || COLORS.none;
+}
+
+function edgeColor(e) {
+  return COLORS[e.confidence] || COLORS.none;
+}
+
+function personMatchesFilters(p) {
+  if (state.activeEpochs.size > 0) {
+    const has = (p.epochs || []).some(id => state.activeEpochs.has(id));
+    if (!has) return false;
+  }
+  if (state.activeTags.size > 0) {
+    const has = (p.tags || []).some(t => state.activeTags.has(t));
+    if (!has) return false;
+  }
+  return true;
+}
+
+function applyFilters() {
+  const visibleIds = new Set(state.persons.filter(personMatchesFilters).map(p => p.id));
+
+  nodeSel.style("display", d => visibleIds.has(d.id) ? null : "none");
+  linkSel.style("display", d => {
+    const fromId = typeof d.source === "object" ? d.source.id : d.source;
+    const toId = typeof d.target === "object" ? d.target.id : d.target;
+    return visibleIds.has(fromId) && visibleIds.has(toId) ? null : "none";
+  });
+}
+
+function initGraph() {
+  svg = d3.select("#graph")
+    .attr("width", width())
+    .attr("height", height());
+
+  const zoomLayer = svg.append("g");
+  svg.call(d3.zoom().scaleExtent([0.2, 4]).on("zoom", (event) => {
+    zoomLayer.attr("transform", event.transform);
+  }));
+
+  g = zoomLayer;
+
+  const nodes = state.persons.map(p => ({ ...p }));
+  const nodeIds = new Set(nodes.map(n => n.id));
+  const links = state.edges
+    .filter(e => nodeIds.has(e.from) && nodeIds.has(e.to))
+    .map(e => ({ ...e, source: e.from, target: e.to }));
+
+  simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(90).strength(0.4))
+    .force("charge", d3.forceManyBody().strength(-220))
+    .force("center", d3.forceCenter(width() / 2, height() / 2))
+    .force("collide", d3.forceCollide(26));
+
+  linkSel = g.append("g")
+    .attr("class", "links")
+    .selectAll("line")
+    .data(links)
+    .join("line")
+    .attr("class", d => "link" + (d.confidence === "red" ? " confidence-red" : ""))
+    .attr("stroke", d => edgeColor(d))
+    .attr("stroke-width", 1.5);
+
+  const nodeGroup = g.append("g")
+    .attr("class", "nodes")
+    .selectAll("g")
+    .data(nodes)
+    .join("g")
+    .attr("class", "node")
+    .call(drag(simulation))
+    .on("click", (event, d) => showCard(d));
+
+  nodeGroup.append("circle")
+    .attr("r", 14)
+    .attr("fill", d => nodeColor(d));
+
+  nodeGroup.append("text")
+    .attr("text-anchor", "middle")
+    .attr("dy", 26)
+    .text(d => fieldDisplay(d.name) || d.id);
+
+  nodeSel = nodeGroup;
+
+  simulation.on("tick", () => {
+    linkSel
+      .attr("x1", d => d.source.x)
+      .attr("y1", d => d.source.y)
+      .attr("x2", d => d.target.x)
+      .attr("y2", d => d.target.y);
+    nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+
+  window.addEventListener("resize", () => {
+    svg.attr("width", width()).attr("height", height());
+    simulation.force("center", d3.forceCenter(width() / 2, height() / 2));
+    simulation.alpha(0.3).restart();
+  });
+}
+
+function drag(sim) {
+  function dragstarted(event, d) {
+    if (!event.active) sim.alphaTarget(0.3).restart();
+    d.fx = d.x;
+    d.fy = d.y;
+  }
+  function dragged(event, d) {
+    d.fx = event.x;
+    d.fy = event.y;
+  }
+  function dragended(event, d) {
+    if (!event.active) sim.alphaTarget(0);
+    d.fx = null;
+    d.fy = null;
+  }
+  return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended);
+}
+
+function confBadge(conf) {
+  const label = conf || "no data";
+  return `<span class="dot ${conf || 'none'}"></span> ${label}`;
+}
+
+function sourceLinks(ids) {
+  if (!ids || ids.length === 0) return "<span class='empty-note'>джерел немає</span>";
+  return ids.map(id => {
+    const s = state.sourcesById.get(id);
+    if (!s) return id;
+    return `<a href="${s.url}" target="_blank" rel="noopener">${s.title || s.url}</a>`;
+  }).join("<br>");
+}
+
+function renderField(label, field) {
+  if (!isFieldFilled(field)) return "";
+  const conf = field.confidence || "none";
+  return `
+    <div class="field-row conf-${conf}">
+      <div class="field-label">${label}</div>
+      <div class="field-value">${fieldDisplay(field)}${field.precision ? ` <span class="empty-note">(${field.precision})</span>` : ""}</div>
+      <div class="field-sources">${confBadge(field.confidence)} — ${sourceLinks(field.sources)}</div>
+    </div>`;
+}
+
+function showCard(p) {
+  const card = document.getElementById("card");
+  const content = document.getElementById("card-content");
+
+  let rolesHtml = "";
+  (p.roles || []).forEach(r => {
+    rolesHtml += renderField("роль", r.title);
+    rolesHtml += renderField("з", r.from);
+    rolesHtml += renderField("по", r.to);
+  });
+
+  const epochNames = (p.epochs || []).map(id => {
+    const ep = state.epochs.find(e => e.id === id);
+    return ep ? fieldDisplay(ep.name) : id;
+  }).join(", ");
+
+  content.innerHTML = `
+    <h2>${fieldDisplay(p.name) || p.id}</h2>
+    <div class="card-sub">${confBadge(p.confidence)}${epochNames ? " · " + epochNames : ""}</div>
+    ${renderField("ім'я", p.name)}
+    ${renderField("народження", p.born)}
+    ${renderField("місце народження", p.birth_place)}
+    ${renderField("смерть", p.died)}
+    ${renderField("місце смерті", p.death_place)}
+    ${renderField("опис", p.summary)}
+    ${rolesHtml}
+    ${(p.tags || []).length ? `<div class="field-row"><div class="field-label">теги</div><div class="field-value">${p.tags.join(", ")}</div></div>` : ""}
+  `;
+  card.classList.add("visible");
+}
+
+document.getElementById("card-close").addEventListener("click", () => {
+  document.getElementById("card").classList.remove("visible");
+});
+
+async function main() {
+  const status = document.getElementById("status");
+  try {
+    await loadData();
+    buildFilters();
+    initGraph();
+    status.textContent = `${state.persons.length} осіб · ${state.edges.length} зв'язків`;
+  } catch (err) {
+    status.textContent = "Помилка завантаження даних: " + err.message +
+      " (запустіть локальний http-сервер у корені проєкту)";
+    console.error(err);
+  }
+}
+
+main();
