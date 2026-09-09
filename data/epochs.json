@@ -180,6 +180,51 @@
     "updated_at": "2026-09-09"
   },
   {
+    "id": "galicia-austro-hungarian",
+    "name": {
+      "value": "galicia-austro-hungarian",
+      "display": "Українські землі в складі Австро-Угорщини (Галичина)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "from": {
+      "value": "1772",
+      "display": "1772",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "to": {
+      "value": "1918",
+      "display": "1918",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Галичина (і частина інших західноукраїнських земель) від першого поділу Речі Посполитої (1772), коли їх приєднала Австрія, до розпаду Австро-Угорщини й проголошення ЗУНР (1918).",
+      "display": "Галичина (і частина інших західноукраїнських земель) від першого поділу Речі Посполитої (1772), коли їх приєднала Австрія, до розпаду Австро-Угорщини й проголошення ЗУНР (1918).",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-09-09"
+  },
+  {
     "id": "ukrainian-revolution",
     "name": {
       "value": "ukrainian-revolution",
