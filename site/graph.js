@@ -232,35 +232,110 @@ function confBadge(conf) {
   return `<span class="dot ${conf || 'none'}"></span> ${label}`;
 }
 
-function sourceLinks(ids) {
-  if (!ids || ids.length === 0) return "<span class='empty-note'>джерел немає</span>";
-  return ids.map(id => {
-    const s = state.sourcesById.get(id);
-    if (!s) return id;
-    return `<a href="${s.url}" target="_blank" rel="noopener">${s.title || s.url}</a>`;
-  }).join("<br>");
+const CONF_PRIORITY = { red: 3, yellow: 2, green: 1 };
+
+function worstConfidence(confs) {
+  let result = null;
+  (confs || []).forEach(c => {
+    if (!c) return;
+    if (!result || CONF_PRIORITY[c] > CONF_PRIORITY[result]) result = c;
+  });
+  return result;
+}
+
+function unionSources(fields) {
+  const out = [];
+  (fields || []).forEach(f => {
+    if (!f) return;
+    (f.sources || []).forEach(s => { if (!out.includes(s)) out.push(s); });
+  });
+  return out;
+}
+
+// Виноски джерел: кожне джерело в картці отримує одну наскрізну цифру,
+// щоб не повторювати повну назву джерела при кожному полі.
+let sourceRefs, sourceOrder;
+
+function resetSourceRefs() {
+  sourceRefs = new Map();
+  sourceOrder = [];
+}
+
+function srcSup(ids) {
+  if (!ids || ids.length === 0) return "";
+  const nums = ids.map(id => {
+    if (!sourceRefs.has(id)) {
+      sourceRefs.set(id, sourceOrder.length + 1);
+      sourceOrder.push(id);
+    }
+    return sourceRefs.get(id);
+  });
+  return `<sup class="src-refs" title="джерела ${nums.join(', ')}">[${nums.join(",")}]</sup>`;
+}
+
+function renderCompactRow(label, valueText, confidence, sourceIds, precision) {
+  if (!valueText) return "";
+  const conf = confidence || "none";
+  return `
+    <div class="field-row conf-${conf}">
+      <span class="field-label">${label}</span>
+      <span class="field-value">${valueText}${precision ? ` <span class="precision-tag">(${precision})</span>` : ""}</span>
+      ${srcSup(sourceIds)}
+    </div>`;
 }
 
 function renderField(label, field) {
   if (!isFieldFilled(field)) return "";
-  const conf = field.confidence || "none";
-  return `
-    <div class="field-row conf-${conf}">
-      <div class="field-label">${label}</div>
-      <div class="field-value">${fieldDisplay(field)}${field.precision ? ` <span class="empty-note">(${field.precision})</span>` : ""}</div>
-      <div class="field-sources">${confBadge(field.confidence)} — ${sourceLinks(field.sources)}</div>
-    </div>`;
+  return renderCompactRow(label, fieldDisplay(field), field.confidence, field.sources, field.precision);
+}
+
+function renderSourcesFooter() {
+  if (sourceOrder.length === 0) return "";
+  const items = sourceOrder.map((id, i) => {
+    const s = state.sourcesById.get(id);
+    const label = s ? (s.title || s.url) : id;
+    const url = s ? s.url : null;
+    const text = url ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label;
+    return `<li>[${i + 1}] ${text}</li>`;
+  }).join("");
+  return `<div class="sources-footer"><div class="field-label">джерела</div><ol>${items}</ol></div>`;
 }
 
 function showCard(p) {
   const card = document.getElementById("card");
   const content = document.getElementById("card-content");
+  resetSourceRefs();
+
+  // народження і смерть — по одному компактному рядку замість чотирьох
+  const bornParts = [];
+  if (isFieldFilled(p.born)) bornParts.push(fieldDisplay(p.born));
+  if (isFieldFilled(p.birth_place)) bornParts.push(fieldDisplay(p.birth_place));
+  const bornText = bornParts.length ? "нар. " + bornParts.join(", ") : "";
+  const bornConf = worstConfidence([isFieldFilled(p.born) && p.born.confidence, isFieldFilled(p.birth_place) && p.birth_place.confidence]);
+  const bornSources = unionSources([isFieldFilled(p.born) && p.born, isFieldFilled(p.birth_place) && p.birth_place]);
+
+  const deathParts = [];
+  if (isFieldFilled(p.died)) deathParts.push(fieldDisplay(p.died));
+  if (isFieldFilled(p.death_place)) deathParts.push(fieldDisplay(p.death_place));
+  const deathText = deathParts.length ? "пом. " + deathParts.join(", ") : "";
+  const deathConf = worstConfidence([isFieldFilled(p.died) && p.died.confidence, isFieldFilled(p.death_place) && p.death_place.confidence]);
+  const deathSources = unionSources([isFieldFilled(p.died) && p.died, isFieldFilled(p.death_place) && p.death_place]);
 
   let rolesHtml = "";
   (p.roles || []).forEach(r => {
-    rolesHtml += renderField("роль", r.title);
-    rolesHtml += renderField("з", r.from);
-    rolesHtml += renderField("по", r.to);
+    const parts = [];
+    if (isFieldFilled(r.title)) parts.push(fieldDisplay(r.title));
+    const period = [];
+    if (isFieldFilled(r.from)) period.push(fieldDisplay(r.from));
+    if (isFieldFilled(r.to)) period.push(fieldDisplay(r.to));
+    const text = parts.join(" ") + (period.length ? ` (${period.join("–")})` : "");
+    const conf = worstConfidence([
+      isFieldFilled(r.title) && r.title.confidence,
+      isFieldFilled(r.from) && r.from.confidence,
+      isFieldFilled(r.to) && r.to.confidence,
+    ]);
+    const sources = unionSources([isFieldFilled(r.title) && r.title, isFieldFilled(r.from) && r.from, isFieldFilled(r.to) && r.to]);
+    rolesHtml += renderCompactRow("роль", text, conf, sources, null);
   });
 
   const epochNames = (p.epochs || []).map(id => {
@@ -268,18 +343,18 @@ function showCard(p) {
     return ep ? fieldDisplay(ep.name) : id;
   }).join(", ");
 
+  const nameSup = isFieldFilled(p.name) ? srcSup(p.name.sources) : "";
+
   content.innerHTML = `
-    <h2>${fieldDisplay(p.name) || p.id}</h2>
+    <h2>${fieldDisplay(p.name) || p.id}${nameSup}</h2>
     <div class="card-sub">${confBadge(p.confidence)}${epochNames ? " · " + epochNames : ""}</div>
-    ${renderField("ім'я", p.name)}
-    ${renderField("народження", p.born)}
-    ${renderField("місце народження", p.birth_place)}
-    ${renderField("смерть", p.died)}
-    ${renderField("місце смерті", p.death_place)}
+    ${renderCompactRow("", bornText, bornConf, bornSources, null)}
+    ${renderCompactRow("", deathText, deathConf, deathSources, null)}
     ${renderField("обставини смерті", p.death_circumstances)}
     ${renderField("опис", p.summary)}
     ${rolesHtml}
-    ${(p.tags || []).length ? `<div class="field-row"><div class="field-label">теги</div><div class="field-value">${p.tags.join(", ")}</div></div>` : ""}
+    ${(p.tags || []).length ? `<div class="field-row plain"><span class="field-label">теги</span> <span class="field-value">${p.tags.join(", ")}</span></div>` : ""}
+    ${renderSourcesFooter()}
   `;
   card.classList.add("visible");
 }
