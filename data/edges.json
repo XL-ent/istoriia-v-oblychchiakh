@@ -38,5 +38,49 @@
       "src-zbruc-franko-mikhnovsky"
     ],
     "updated_at": "2026-09-09"
+  },
+  {
+    "from": "ivan-franko",
+    "to": "lesia-ukrainka",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1884",
+        "display": "1884 (перша публікація за редакцією Франка)",
+        "precision": "approximate",
+        "confidence": "green",
+        "sources": [
+          "src-osvitanova-franko-ukrainka",
+          "src-ifranko-lesja-ukrajinka"
+        ]
+      },
+      "to": {
+        "value": "1913-08",
+        "display": "серпень 1913 (смерть Українки)",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-osvitanova-franko-ukrainka",
+          "src-ifranko-lesja-ukrajinka"
+        ]
+      }
+    },
+    "description": {
+      "value": "Франко надрукував перші вірші Українки, коли їй було 13 років, і редагував її дебютну збірку. У 1898 р. опублікував у \"Літературно-науковому вістнику\" знамениту критичну статтю \"Леся Українка\" (\"чи не одиноким мужчиною на всю Україну\"). Активне листування - з 1901 р. (особиста зустріч на Буркуті), включно з полемічним листом Українки з Італії в січні 1903 р. щодо ролі поета. Після її смерті в 1913 р. Франко надіслав співчуття її матері.",
+      "display": "Франко надрукував перші вірші Українки, коли їй було 13 років, і редагував її дебютну збірку. У 1898 р. опублікував у \"Літературно-науковому вістнику\" знамениту критичну статтю \"Леся Українка\" (\"чи не одиноким мужчиною на всю Україну\"). Активне листування - з 1901 р. (особиста зустріч на Буркуті), включно з полемічним листом Українки з Італії в січні 1903 р. щодо ролі поета. Після її смерті в 1913 р. Франко надіслав співчуття її матері.",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-osvitanova-franko-ukrainka",
+        "src-ifranko-lesja-ukrajinka"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-osvitanova-franko-ukrainka",
+      "src-ifranko-lesja-ukrajinka"
+    ],
+    "updated_at": "2026-09-10"
   }
 ]
