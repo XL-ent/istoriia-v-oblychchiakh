@@ -105,7 +105,7 @@ function buildFilters() {
   });
 }
 
-let simulation, svg, g, linkSel, nodeSel;
+let simulation, svg, g, linkSel, linkGroupSel, nodeSel;
 const width = () => document.getElementById("graph-wrap").clientWidth;
 const height = () => document.getElementById("graph-wrap").clientHeight;
 
@@ -133,7 +133,7 @@ function applyFilters() {
   const visibleIds = new Set(state.persons.filter(personMatchesFilters).map(p => p.id));
 
   nodeSel.style("display", d => visibleIds.has(d.id) ? null : "none");
-  linkSel.style("display", d => {
+  linkGroupSel.style("display", d => {
     const fromId = typeof d.source === "object" ? d.source.id : d.source;
     const toId = typeof d.target === "object" ? d.target.id : d.target;
     return visibleIds.has(fromId) && visibleIds.has(toId) ? null : "none";
@@ -164,14 +164,29 @@ function initGraph() {
     .force("center", d3.forceCenter(width() / 2, height() / 2))
     .force("collide", d3.forceCollide(26));
 
-  linkSel = g.append("g")
+  const linkGroup = g.append("g")
     .attr("class", "links")
-    .selectAll("line")
+    .selectAll("g")
     .data(links)
-    .join("line")
+    .join("g")
+    .attr("class", "link-group")
+    .style("cursor", "pointer")
+    .on("click", (event, d) => showEdgeCard(d));
+
+  // тонка видима лінія
+  linkGroup.append("line")
     .attr("class", d => "link" + (d.confidence === "red" ? " confidence-red" : ""))
     .attr("stroke", d => edgeColor(d))
     .attr("stroke-width", 1.5);
+
+  // невидима широка лінія поверх - зручніша ціль для кліку мишкою
+  linkGroup.append("line")
+    .attr("class", "link-hitarea")
+    .attr("stroke", "transparent")
+    .attr("stroke-width", 14);
+
+  linkSel = linkGroup.selectAll("line");
+  linkGroupSel = linkGroup;
 
   const nodeGroup = g.append("g")
     .attr("class", "nodes")
@@ -354,6 +369,37 @@ function showCard(p) {
     ${renderField("опис", p.summary)}
     ${rolesHtml}
     ${(p.tags || []).length ? `<div class="field-row plain"><span class="field-label">теги</span> <span class="field-value">${p.tags.join(", ")}</span></div>` : ""}
+    ${renderSourcesFooter()}
+  `;
+  card.classList.add("visible");
+}
+
+function showEdgeCard(e) {
+  const card = document.getElementById("card");
+  const content = document.getElementById("card-content");
+  resetSourceRefs();
+
+  const fromP = state.personsById.get(typeof e.source === "object" ? e.source.id : e.source);
+  const toP = state.personsById.get(typeof e.target === "object" ? e.target.id : e.target);
+  const fromName = fromP ? (fieldDisplay(fromP.name) || fromP.id) : e.from;
+  const toName = toP ? (fieldDisplay(toP.name) || toP.id) : e.to;
+  const arrow = e.directed ? "→" : "—";
+
+  const periodParts = [];
+  if (isFieldFilled(e.period?.from)) periodParts.push(fieldDisplay(e.period.from));
+  if (isFieldFilled(e.period?.to)) periodParts.push(fieldDisplay(e.period.to));
+  const periodText = periodParts.length ? periodParts.join("–") : "";
+  const periodConf = worstConfidence([
+    isFieldFilled(e.period?.from) && e.period.from.confidence,
+    isFieldFilled(e.period?.to) && e.period.to.confidence,
+  ]);
+  const periodSources = unionSources([isFieldFilled(e.period?.from) && e.period.from, isFieldFilled(e.period?.to) && e.period.to]);
+
+  content.innerHTML = `
+    <h2>${fromName} ${arrow} ${toName}</h2>
+    <div class="card-sub">${confBadge(e.confidence)} · ${e.type || ""}</div>
+    ${renderCompactRow("період", periodText, periodConf, periodSources, null)}
+    ${renderField("опис", e.description)}
     ${renderSourcesFooter()}
   `;
   card.classList.add("visible");
