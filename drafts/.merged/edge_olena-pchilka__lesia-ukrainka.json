@@ -1,0 +1,43 @@
+{
+  "from": "olena-pchilka",
+  "to": "lesia-ukrainka",
+  "type": "родина",
+  "directed": false,
+  "period": {
+    "from": {
+      "value": "1871-02-25",
+      "display": "25 лютого 1871 (народження доньки)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-pchilka"
+      ]
+    },
+    "to": {
+      "value": "1913-08-01",
+      "display": "1 серпня 1913 (смерть доньки)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-pchilka"
+      ]
+    }
+  },
+  "description": {
+    "value": "Олена Пчілка - мати Лесі Українки. Косачі навчали дітей вдома самотужки: мати давала різнобічну освіту (мови, історія, музика, малювання) і заохочувала доньку до літератури. Леся Українка з вдячністю називала матір \"найкращою, найрозумнішою, найталановитішою жінкою\".",
+    "display": "Олена Пчілка - мати Лесі Українки. Косачі навчали дітей вдома самотужки: мати давала різнобічну освіту (мови, історія, музика, малювання) і заохочувала доньку до літератури. Леся Українка з вдячністю називала матір \"найкращою, найрозумнішою, найталановитішою жінкою\".",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-libertyspace-pchilka"
+    ]
+  },
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "kind": "edge"
+  }
+}

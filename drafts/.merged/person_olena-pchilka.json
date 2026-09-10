@@ -1,0 +1,184 @@
+{
+  "id": "olena-pchilka",
+  "name": {
+    "value": "Olena Pchilka",
+    "display": "Олена Пчілка (Ольга Петрівна Косач, уроджена Драгоманова)",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-pchilka"
+    ]
+  },
+  "name_variants": [
+    "Olha Petrivna Kosach",
+    "Ольга Драгоманова-Косач"
+  ],
+  "born": {
+    "value": "1849-06-29",
+    "display": "29 червня (11 липня) 1849",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-pchilka"
+    ]
+  },
+  "died": {
+    "value": "1930-10-04",
+    "display": "4 жовтня 1930",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-pchilka"
+    ]
+  },
+  "birth_place": {
+    "value": "Hadiach, Poltava gubernia",
+    "display": "м. Гадяч, Полтавська губернія",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-pchilka"
+    ]
+  },
+  "death_place": {
+    "value": "Kyiv",
+    "display": "Київ",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-pchilka"
+    ]
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "письменниця",
+    "етнографка",
+    "перекладачка",
+    "публіцистка",
+    "громадська діячка"
+  ],
+  "epochs": [
+    "russian-empire-period",
+    "soviet-ukraine"
+  ],
+  "summary": {
+    "value": "Письменниця, етнографка, перекладачка, громадська діячка, учасниця національно-визвольного і феміністичного рухів; член-кореспондент ВУАН (1925); мати Лесі Українки, сестра Михайла Драгоманова.",
+    "display": "Письменниця, етнографка, перекладачка, громадська діячка, учасниця національно-визвольного і феміністичного рухів; член-кореспондент ВУАН (1925); мати Лесі Українки, сестра Михайла Драгоманова.",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-pchilka"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "редакторка і видавчиня журналу \"Рідний край\"",
+        "display": "редакторка \"Рідного краю\"",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      },
+      "from": {
+        "value": "1906",
+        "display": "1906",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      },
+      "to": {
+        "value": "1914",
+        "display": "1914",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      }
+    },
+    {
+      "title": {
+        "value": "співредакторка першого жіночого альманаху \"Перший вінок\" (з Наталією Кобринською)",
+        "display": "співредакторка альманаху \"Перший вінок\"",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      },
+      "from": {
+        "value": "1887",
+        "display": "1887",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "член-кореспондент Всеукраїнської академії наук",
+        "display": "член-кореспондент ВУАН",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      },
+      "from": {
+        "value": "1925",
+        "display": "1925",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-pchilka"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "requested_name": "Олена Пчілка",
+    "kind": "person"
+  }
+}

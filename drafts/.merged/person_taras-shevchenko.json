@@ -1,0 +1,181 @@
+{
+  "id": "taras-shevchenko",
+  "name": {
+    "value": "Taras Shevchenko",
+    "display": "Тарас Григорович Шевченко",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-shevchenko"
+    ]
+  },
+  "name_variants": [
+    "Taras Hryhorovych Shevchenko"
+  ],
+  "born": {
+    "value": "1814-03-09",
+    "display": "25 лютого (9 березня) 1814",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-shevchenko"
+    ]
+  },
+  "died": {
+    "value": "1861-03-10",
+    "display": "26 лютого (10 березня) 1861",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-shevchenko"
+    ]
+  },
+  "birth_place": {
+    "value": "Moryntsi, Zvenyhorodka county, Kyiv gubernia",
+    "display": "с. Моринці, Звенигородський повіт, Київська губернія",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-shevchenko"
+    ]
+  },
+  "death_place": {
+    "value": "Saint Petersburg",
+    "display": "Санкт-Петербург",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-shevchenko"
+    ]
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "поет",
+    "письменник",
+    "художник",
+    "громадський діяч"
+  ],
+  "epochs": [
+    "russian-empire-period"
+  ],
+  "summary": {
+    "value": "Поет, прозаїк, художник, громадський і політичний діяч; народився кріпаком, викуплений з неволі 1838 р.; автор \"Кобзаря\" (1840); засновник нової української літературної мови; за участь у Кирило-Мефодіївському братстві засланий на 10 років (1847-1857).",
+    "display": "Поет, прозаїк, художник, громадський і політичний діяч; народився кріпаком, викуплений з неволі 1838 р.; автор \"Кобзаря\" (1840); засновник нової української літературної мови; за участь у Кирило-Мефодіївському братстві засланий на 10 років (1847-1857).",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-shevchenko"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "автор першої збірки \"Кобзар\"",
+        "display": "автор \"Кобзаря\"",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      },
+      "from": {
+        "value": "1840",
+        "display": "1840",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "член Кирило-Мефодіївського братства",
+        "display": "член Кирило-Мефодіївського братства",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      },
+      "from": {
+        "value": "1846",
+        "display": "1846",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      },
+      "to": {
+        "value": "1847",
+        "display": "1847 (розгром братства)",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      }
+    },
+    {
+      "title": {
+        "value": "академік-гравер Імператорської академії мистецтв",
+        "display": "академік Імператорської академії мистецтв",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      },
+      "from": {
+        "value": "1860",
+        "display": "1860",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-toronto",
+          "src-ukwiki-shevchenko"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "requested_name": "Тарас Шевченко",
+    "kind": "person"
+  }
+}
