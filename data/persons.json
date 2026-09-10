@@ -356,5 +356,155 @@
       "src-ukwiki-franko"
     ],
     "updated_at": "2026-09-09"
+  },
+  {
+    "id": "lesia-ukrainka",
+    "name": {
+      "value": "Lesia Ukrainka",
+      "display": "Леся Українка (Лариса Петрівна Косач)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-ukrainka"
+      ]
+    },
+    "name_variants": [
+      "Larysa Petrivna Kosach",
+      "Лариса Косач-Квітка"
+    ],
+    "born": {
+      "value": "1871-02-25",
+      "display": "25 лютого 1871",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-ukrainka"
+      ]
+    },
+    "died": {
+      "value": "1913-08-01",
+      "display": "1 серпня 1913",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-ukrainka"
+      ]
+    },
+    "birth_place": {
+      "value": "Zviahel (Novohrad-Volynskyi), Volhynia gubernia",
+      "display": "м. Звягель (нині Новоград-Волинський), Волинська губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-ukrainka"
+      ]
+    },
+    "death_place": {
+      "value": "Surami, Georgia",
+      "display": "смт Сурамі (нині Грузія)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-ukrainka"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменниця",
+      "поетеса",
+      "драматург",
+      "перекладачка",
+      "громадська діячка"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Поетеса, драматург, перекладачка і громадська діячка; одна з провідних постатей українського модернізму; авторка драматичних поем \"Кассандра\", \"Лісова пісня\", \"Камінний господар\".",
+      "display": "Поетеса, драматург, перекладачка і громадська діячка; одна з провідних постатей українського модернізму; авторка драматичних поем \"Кассандра\", \"Лісова пісня\", \"Камінний господар\".",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-toronto",
+        "src-ukwiki-ukrainka"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співзасновниця літературного гуртка \"Плеяда\"",
+          "display": "співзасновниця \"Плеяди\"",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-toronto",
+            "src-ukwiki-ukrainka"
+          ]
+        },
+        "from": {
+          "value": "1880s",
+          "display": "середина 1880-х",
+          "precision": "approximate",
+          "confidence": "green",
+          "sources": [
+            "src-eou-toronto",
+            "src-ukwiki-ukrainka"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "співзасновниця першої соціал-демократичної організації на Наддніпрянщині",
+          "display": "співзасновниця \"Української соціал-демократії\"",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        },
+        "from": {
+          "value": "1896",
+          "display": "1896",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        },
+        "to": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-toronto",
+      "src-ukwiki-ukrainka"
+    ],
+    "updated_at": "2026-09-10"
   }
 ]
