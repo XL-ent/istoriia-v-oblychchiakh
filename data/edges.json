@@ -295,5 +295,49 @@
       "src-eou-ostrozkyi-kostiantyn"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "kostiantyn-ostrozkyi",
+    "to": "ivan-cheliadnin",
+    "type": "конфлікт",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-ukma-zatyliuk-orsha"
+        ]
+      },
+      "to": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-ukma-zatyliuk-orsha"
+        ]
+      }
+    },
+    "description": {
+      "value": "Битва під Оршею 8 вересня 1514 р. (після взяття Москвою Смоленська в липні 1514): литовсько-польське військо під командуванням великого гетьмана Острозького розбило московське військо Челядніна; Челяднін потрапив у полон. Оцінки чисельності армій дуже різняться — від ~10–12 тис. до 80 тис. з московського боку.",
+      "display": "Битва під Оршею 8 вересня 1514 р. (після взяття Москвою Смоленська в липні 1514): литовсько-польське військо під командуванням великого гетьмана Острозького розбило московське військо Челядніна; Челяднін потрапив у полон. Оцінки чисельності армій дуже різняться — від ~10–12 тис. до 80 тис. з московського боку.",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-orsha",
+        "src-ukma-zatyliuk-orsha"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-orsha",
+      "src-ukma-zatyliuk-orsha"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
