@@ -379,5 +379,45 @@
       "src-enwiki-orsha"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "herasym-smotrytskyi",
+    "to": "vasyl-kostiantyn-ostrozkyi",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1576",
+        "display": "1576",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-smotrytsky-herasym"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "1576 запрошений князем до Острога, з 1580 перший ректор Острозької академії. Написав передмову і віршовану присвяту князеві в Острозькій Біблії.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-smotrytsky-herasym",
+        "src-eou-ostroh-bible"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-smotrytsky-herasym",
+      "src-eou-ostroh-bible"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
