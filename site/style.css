@@ -142,6 +142,15 @@ html, body {
   stroke-dasharray: 4 3;
 }
 
+.link-label {
+  fill: var(--text-dim);
+  font-size: 10px;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+}
+
 #card {
   position: absolute;
   top: 16px;

@@ -105,7 +105,7 @@ function buildFilters() {
   });
 }
 
-let simulation, svg, g, linkSel, linkGroupSel, nodeSel;
+let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
 const width = () => document.getElementById("graph-wrap").clientWidth;
 const height = () => document.getElementById("graph-wrap").clientHeight;
 
@@ -159,7 +159,7 @@ function initGraph() {
     .map(e => ({ ...e, source: e.from, target: e.to }));
 
   simulation = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links).id(d => d.id).distance(90).strength(0.4))
+    .force("link", d3.forceLink(links).id(d => d.id).distance(130).strength(0.4))
     .force("charge", d3.forceManyBody().strength(-220))
     .force("center", d3.forceCenter(width() / 2, height() / 2))
     .force("collide", d3.forceCollide(26));
@@ -185,7 +185,15 @@ function initGraph() {
     .attr("stroke", "transparent")
     .attr("stroke-width", 14);
 
+  // підпис типу зв'язку посередині ребра (родина, конфлікт, співпраця...)
+  linkGroup.append("text")
+    .attr("class", "link-label")
+    .attr("text-anchor", "middle")
+    .attr("dy", -4)
+    .text(d => (d.type || "").replace(/_/g, " "));
+
   linkSel = linkGroup.selectAll("line");
+  linkLabelSel = linkGroup.selectAll("text.link-label");
   linkGroupSel = linkGroup;
 
   const nodeGroup = g.append("g")
@@ -214,6 +222,9 @@ function initGraph() {
       .attr("y1", d => d.source.y)
       .attr("x2", d => d.target.x)
       .attr("y2", d => d.target.y);
+    linkLabelSel
+      .attr("x", d => (d.source.x + d.target.x) / 2)
+      .attr("y", d => (d.source.y + d.target.y) / 2);
     nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
   });
 
