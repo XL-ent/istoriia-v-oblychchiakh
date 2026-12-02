@@ -514,11 +514,42 @@
         "src-wikiwand-khmelnytsky-uprising"
       ]
     },
-    "impacts": [],
+    "impacts": [
+      {
+        "person": "bohdan-khmelnytskyi",
+        "kind": "життя",
+        "description": {
+          "value": "Приводом стала особиста кривда: Чаплинський захопив його маєток Суботів, а Конецпольський наказав його стратити. Друзі допомогли звільнитися, і він подався на Запорожжя.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      },
+      {
+        "person": "bohdan-khmelnytskyi",
+        "kind": "статус",
+        "description": {
+          "value": "Обраний гетьманом Війська Запорозького (1648) і був ним до смерті 1657.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      }
+    ],
     "confidence": "green",
     "sources": [
       "src-eou-cossack-polish-war",
-      "src-wikiwand-khmelnytsky-uprising"
+      "src-wikiwand-khmelnytsky-uprising",
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
     ],
     "updated_at": "2026-12-02"
   },
@@ -577,11 +608,29 @@
             "src-enwiki-ostroh-academy"
           ]
         }
+      },
+      {
+        "person": "herasym-smotrytskyi",
+        "kind": "статус",
+        "description": {
+          "value": "Перший ректор академії (1580); запрошений князем до Острога 1576.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-eou-ostroh-academy",
+            "src-oa-history"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
     "sources": [
-      "src-enwiki-ostroh-academy"
+      "src-enwiki-ostroh-academy",
+      "src-eou-smotrytsky-herasym",
+      "src-eou-ostroh-academy",
+      "src-oa-history"
     ],
     "updated_at": "2026-12-02"
   },
@@ -642,12 +691,43 @@
             "src-enwiki-ostrog-bible"
           ]
         }
+      },
+      {
+        "person": "ivan-fedorov",
+        "kind": "творчість",
+        "description": {
+          "value": "Надрукував Біблію у своїй Острозькій друкарні.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostroh-bible",
+            "src-eou-fedorov",
+            "src-enwiki-ostrog-bible"
+          ]
+        }
+      },
+      {
+        "person": "herasym-smotrytskyi",
+        "kind": "творчість",
+        "description": {
+          "value": "Один із видавців: написав передмову і віршовану присвяту князеві.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-eou-ostroh-bible"
+          ]
+        }
       }
     ],
     "confidence": "green",
     "sources": [
       "src-eou-ostroh-bible",
-      "src-enwiki-ostrog-bible"
+      "src-enwiki-ostrog-bible",
+      "src-eou-fedorov",
+      "src-eou-smotrytsky-herasym"
     ],
     "updated_at": "2026-12-02"
   },
@@ -804,13 +884,29 @@
             "src-eou-franko"
           ]
         }
+      },
+      {
+        "person": "mykhailo-pavlyk",
+        "kind": "життя",
+        "description": {
+          "value": "1877 також ув'язнений; був серед засуджених разом із Франком.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-pavlyk",
+            "src-enwiki-anna-pavlyk"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
     "sources": [
       "src-eou-franko",
       "src-enwiki-franko",
-      "src-ifranko-biography"
+      "src-ifranko-biography",
+      "src-eou-pavlyk",
+      "src-enwiki-anna-pavlyk"
     ],
     "updated_at": "2026-12-02"
   },

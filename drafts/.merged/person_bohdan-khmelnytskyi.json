@@ -1,0 +1,150 @@
+{
+  "id": "bohdan-khmelnytskyi",
+  "name": {
+    "value": "Bohdan Khmelnytsky",
+    "display": "Богдан Хмельницький",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
+    ]
+  },
+  "name_variants": [
+    "Зиновій Богдан Хмельницький"
+  ],
+  "born": {
+    "value": "1595",
+    "display": "бл. 1595–1596",
+    "precision": "approximate",
+    "confidence": "green",
+    "sources": [
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
+    ]
+  },
+  "died": {
+    "value": "1657-08-06",
+    "display": "6 серпня 1657",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
+    ]
+  },
+  "birth_place": {
+    "value": "Subotiv",
+    "display": "ймовірно Суботів поблизу Чигирина",
+    "precision": "disputed",
+    "confidence": "yellow",
+    "sources": [
+      "src-wikiwand-khmelnytsky"
+    ]
+  },
+  "death_place": {
+    "value": "Chyhyryn",
+    "display": "Чигирин",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-khmelnytsky"
+    ]
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "гетьман",
+    "полководець",
+    "політик"
+  ],
+  "epochs": [
+    "polish-lithuanian-commonwealth",
+    "cossack-hetmanate"
+  ],
+  "summary": {
+    "value": "Гетьман Війська Запорозького з 1648 до смерті, засновник Гетьманської держави. Очолив повстання проти Речі Посполитої.",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "військовий писар реєстрового козацтва",
+        "display": "військовий писар",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-khmelnytsky",
+          "src-wikiwand-khmelnytsky"
+        ]
+      },
+      "from": {
+        "value": "1637",
+        "display": "1637",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-khmelnytsky",
+          "src-wikiwand-khmelnytsky"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "гетьман Війська Запорозького",
+        "display": "гетьман",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-khmelnytsky",
+          "src-wikiwand-khmelnytsky"
+        ]
+      },
+      "from": {
+        "value": "1648",
+        "display": "1648",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-khmelnytsky",
+          "src-wikiwand-khmelnytsky"
+        ]
+      },
+      "to": {
+        "value": "1657",
+        "display": "1657",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-khmelnytsky",
+          "src-wikiwand-khmelnytsky"
+        ]
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "requested_name": "Богдан Хмельницький",
+    "kind": "person"
+  }
+}

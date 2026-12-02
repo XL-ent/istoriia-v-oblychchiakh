@@ -1,0 +1,148 @@
+{
+  "id": "ivan-fedorov",
+  "name": {
+    "value": "Ivan Fedorov (Fedorovych)",
+    "display": "Іван Федоров (Федорович)",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov"
+    ]
+  },
+  "name_variants": [
+    "Іван Федорович",
+    "Іван Друкар"
+  ],
+  "born": {
+    "value": "1525",
+    "display": "бл. 1525 (за en.wiki також можливо бл. 1510)",
+    "precision": "approximate",
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov"
+    ]
+  },
+  "died": {
+    "value": "1583-12-16",
+    "display": "16 грудня 1583",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov"
+    ]
+  },
+  "birth_place": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "death_place": {
+    "value": "Lviv",
+    "display": "Львів",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov"
+    ]
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "друкар",
+    "книгодрукування",
+    "диякон"
+  ],
+  "epochs": [
+    "polish-lithuanian-commonwealth"
+  ],
+  "summary": {
+    "value": "Першодрукар. У Львові 1574 видав «Апостол» і «Азбуку», в Острозі заснував друкарню і надрукував Острозьку Біблію (1581).",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "на службі князя В.-К. Острозького, управитель Дерманського монастиря",
+        "display": "управитель Дерманського монастиря",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-fedorov",
+          "src-enwiki-fedorov"
+        ]
+      },
+      "from": {
+        "value": "1575",
+        "display": "1575",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-fedorov",
+          "src-enwiki-fedorov"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "засновник Острозької друкарні",
+        "display": "засновник Острозької друкарні",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-fedorov",
+          "src-enwiki-fedorov",
+          "src-eou-ostroh-press"
+        ]
+      },
+      "from": {
+        "value": "1577",
+        "display": "1577–1579",
+        "precision": "approximate",
+        "confidence": "green",
+        "sources": [
+          "src-eou-fedorov",
+          "src-enwiki-fedorov",
+          "src-eou-ostroh-press"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "requested_name": "Іван Федоров (Федорович)",
+    "kind": "person"
+  }
+}

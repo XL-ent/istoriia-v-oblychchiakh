@@ -1,0 +1,114 @@
+{
+  "id": "mykhailo-pavlyk",
+  "name": {
+    "value": "Mykhailo Pavlyk",
+    "display": "Михайло Павлик",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-hromadskyi-druh"
+    ]
+  },
+  "name_variants": [],
+  "born": {
+    "value": "1853-09-17",
+    "display": "17 вересня 1853",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-pavlyk"
+    ]
+  },
+  "died": {
+    "value": "1915-01-26",
+    "display": "26 січня 1915",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-pavlyk"
+    ]
+  },
+  "birth_place": {
+    "value": "Monastyrske (now part of Kosiv)",
+    "display": "с. Монастирське (тепер у складі Косова)",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-enwiki-anna-pavlyk"
+    ]
+  },
+  "death_place": {
+    "value": "Lviv",
+    "display": "Львів",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-pavlyk"
+    ]
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "публіцист",
+    "політик",
+    "громадський діяч"
+  ],
+  "epochs": [
+    "galicia-austro-hungarian"
+  ],
+  "summary": {
+    "value": "Галицький соціаліст і публіцист. Разом із Франком редагував «Громадського друга» (1878) і заснував Русько-українську радикальну партію (1890).",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-hromadskyi-druh"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "голова Русько-української радикальної партії",
+        "display": "голова Радикальної партії",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-pavlyk"
+        ]
+      },
+      "from": {
+        "value": "1898",
+        "display": "1898",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-pavlyk"
+        ]
+      },
+      "to": {
+        "value": "1914",
+        "display": "1914",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-pavlyk"
+        ]
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "requested_name": "Михайло Павлик",
+    "kind": "person"
+  }
+}
