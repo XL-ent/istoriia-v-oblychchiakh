@@ -117,7 +117,14 @@ function buildFilters() {
 }
 
 let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
-let timelineLayer, lifelineSel, timeScale;
+let timelineLayer, headerLayer, lifelineSel, timeScale, zoomBehavior;
+
+// Смисловий зум: колесо миші розсуває ВІДСТАНІ між людьми, а кружки й текст
+// лишаються того ж розміру. Позиції в симуляції — "світові" координати,
+// на екран вони переводяться через поточну трансформацію зуму.
+let zt = d3.zoomIdentity;
+const X = x => zt.applyX(x);
+const Y = y => zt.applyY(y);
 const width = () => document.getElementById("graph-wrap").clientWidth;
 const height = () => document.getElementById("graph-wrap").clientHeight;
 
@@ -175,13 +182,17 @@ function initGraph() {
       .attr("fill", color);
   });
 
-  const zoomLayer = svg.append("g");
-  svg.call(d3.zoom().scaleExtent([0.2, 4]).on("zoom", (event) => {
-    zoomLayer.attr("transform", event.transform);
-  }));
-
-  g = zoomLayer;
+  g = svg.append("g");
   timelineLayer = g.append("g").attr("class", "timeline-layer");
+
+  zoomBehavior = d3.zoom().scaleExtent([0.3, 10])
+    // удвічі повільніше за стандарт, щоб розсувати плавно
+    .wheelDelta(e => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.001)).on("zoom", (event) => {
+    zt = event.transform;
+    render();
+    drawTimelineAxis();
+  });
+  svg.call(zoomBehavior).on("dblclick.zoom", null);
 
   const nodes = state.persons.map(p => ({ ...p }));
   const nodeIds = new Set(nodes.map(n => n.id));
@@ -268,18 +279,11 @@ function initGraph() {
   nodeSel = nodeGroup;
   applyEdgeLabelMode();
 
-  simulation.on("tick", () => {
-    linkSel
-      .attr("x1", d => d.source.x)
-      .attr("y1", d => d.source.y)
-      .attr("x2", d => d.target.x)
-      .attr("y2", d => d.target.y);
-    linkLabelSel
-      .attr("x", d => (d.source.x + d.target.x) / 2)
-      .attr("y", d => (d.source.y + d.target.y) / 2);
-    nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
-    updateLifelines();
-  });
+  // шапка хронології (роки й епохи) — поверх графа, завжди вгорі екрана
+  headerLayer = svg.append("g").attr("class", "timeline-header");
+
+  simulation.on("tick", render);
+  drawTimelineAxis();
 
   window.addEventListener("resize", () => {
     svg.attr("width", width()).attr("height", height());
@@ -422,18 +426,41 @@ function updateLifelines() {
   const on = state.layout === "timeline" && timeScale;
   lifelineSel
     .attr("visibility", d => on && d.years.born != null && d.years.died != null ? "visible" : "hidden")
-    .attr("x1", d => on && d.years.born != null ? timeScale.toX(d.years.born) : 0)
-    .attr("x2", d => on && d.years.died != null ? timeScale.toX(d.years.died) : 0)
-    .attr("y1", d => d.y)
-    .attr("y2", d => d.y);
+    .attr("x1", d => on && d.years.born != null ? X(timeScale.toX(d.years.born)) : 0)
+    .attr("x2", d => on && d.years.died != null ? X(timeScale.toX(d.years.died)) : 0)
+    .attr("y1", d => Y(d.y))
+    .attr("y2", d => Y(d.y));
+}
+
+function render() {
+  linkSel
+    .attr("x1", d => X(d.source.x))
+    .attr("y1", d => Y(d.source.y))
+    .attr("x2", d => X(d.target.x))
+    .attr("y2", d => Y(d.target.y));
+  linkLabelSel
+    .attr("x", d => X((d.source.x + d.target.x) / 2))
+    .attr("y", d => Y((d.source.y + d.target.y) / 2));
+  nodeSel.attr("transform", d => `translate(${X(d.x)},${Y(d.y)})`);
+  updateLifelines();
+}
+
+function resetZoom() {
+  svg.transition().duration(400).call(zoomBehavior.transform, d3.zoomIdentity);
 }
 
 // Сітка десятиліть, підписи років і смуги епох — фон під графом.
 function drawTimelineAxis() {
+  if (!timelineLayer || !headerLayer) return;
   timelineLayer.selectAll("*").remove();
+  headerLayer.selectAll("*").remove();
   if (state.layout !== "timeline" || !timeScale) return;
   const ts = timeScale;
   const top = 0, bottom = height();
+  const sx0 = sl => X(sl.x0), sx1 = sl => X(sl.x1);
+  // підложка шапки, щоб вузли при прокручуванні не змішувались із підписами
+  headerLayer.append("rect").attr("class", "tl-header-bg")
+    .attr("x", 0).attr("y", 0).attr("width", width()).attr("height", 0); // висоту задамо після смуг
   const AXIS_Y = 22;
 
   // вертикальні лінії та підписи десятиліть
@@ -441,11 +468,11 @@ function drawTimelineAxis() {
     if (s.kind === "gap") {
       timelineLayer.append("rect")
         .attr("class", "tl-gap")
-        .attr("x", s.x0).attr("y", top - 2000)
-        .attr("width", s.x1 - s.x0).attr("height", bottom - top + 4000);
-      timelineLayer.append("text")
+        .attr("x", sx0(s)).attr("y", top)
+        .attr("width", sx1(s) - sx0(s)).attr("height", bottom - top);
+      headerLayer.append("text")
         .attr("class", "tl-gap-label")
-        .attr("x", (s.x0 + s.x1) / 2).attr("y", AXIS_Y)
+        .attr("x", (sx0(s) + sx1(s)) / 2).attr("y", AXIS_Y)
         .attr("text-anchor", "middle")
         .text("…");
       return;
@@ -453,23 +480,25 @@ function drawTimelineAxis() {
     const century = s.from % 100 === 0;
     timelineLayer.append("line")
       .attr("class", century ? "tl-grid tl-grid-century" : "tl-grid")
-      .attr("x1", s.x0).attr("x2", s.x0)
-      .attr("y1", top - 2000).attr("y2", bottom + 2000);
-    timelineLayer.append("text")
+      .attr("x1", sx0(s)).attr("x2", sx0(s))
+      .attr("y1", top).attr("y2", bottom);
+    // при сильному віддаленні підписуємо лише століття, щоб роки не злипались
+    if (!century && sx1(s) - sx0(s) < 28) return;
+    headerLayer.append("text")
       .attr("class", century ? "tl-label tl-label-century" : "tl-label")
-      .attr("x", (s.x0 + s.x1) / 2).attr("y", AXIS_Y)
+      .attr("x", (sx0(s) + sx1(s)) / 2).attr("y", AXIS_Y)
       .attr("text-anchor", "middle")
       .text(s.from);
   });
   const last = ts.slots[ts.slots.length - 1];
   timelineLayer.append("line").attr("class", "tl-grid")
-    .attr("x1", last.x1).attr("x2", last.x1)
-    .attr("y1", top - 2000).attr("y2", bottom + 2000);
+    .attr("x1", sx1(last)).attr("x2", sx1(last))
+    .attr("y1", top).attr("y2", bottom);
 
   if (ts.hasUndated) {
-    timelineLayer.append("text")
+    headerLayer.append("text")
       .attr("class", "tl-label")
-      .attr("x", ts.undatedX).attr("y", AXIS_Y)
+      .attr("x", X(ts.undatedX)).attr("y", AXIS_Y)
       .attr("text-anchor", "middle")
       .text("без дати");
   }
@@ -482,29 +511,33 @@ function drawTimelineAxis() {
     .filter(o => o.f != null && (o.t == null ? true : o.t > ts.min) && o.f < ts.max)
     .sort((a, b) => a.f - b.f)
     .forEach(o => {
-      const x0 = ts.toX(Math.max(o.f, ts.min));
-      const x1 = ts.toX(Math.min(o.t == null ? ts.max : o.t, ts.max));
+      const x0 = X(ts.toX(Math.max(o.f, ts.min)));
+      const x1 = X(ts.toX(Math.min(o.t == null ? ts.max : o.t, ts.max)));
       if (x1 - x0 < 2) return;
       let lane = lanesEnd.findIndex(end => end <= x0);
       if (lane === -1) { lane = lanesEnd.length; lanesEnd.push(0); }
       lanesEnd[lane] = x1 + 4;
       const y = BAND_Y + lane * (BAND_H + BAND_GAP);
-      const band = timelineLayer.append("g").attr("class", "tl-epoch");
+      const band = headerLayer.append("g").attr("class", "tl-epoch");
       band.append("rect")
         .attr("x", x0).attr("y", y)
         .attr("width", x1 - x0).attr("height", BAND_H)
         .attr("rx", 3);
       const full = fieldDisplay(o.ep.name) || o.ep.id;
       // довгу назву обрізаємо під ширину смуги, повна — у підказці при наведенні
-      const fit = Math.floor((x1 - x0 - 12) / 6);
+      // підпис — у видимій частині смуги, навіть якщо її початок за лівим краєм
+      const lx = Math.max(x0, 0);
+      const fit = Math.floor((x1 - lx - 12) / 6);
       const label = full.length <= fit ? full : full.slice(0, Math.max(0, fit - 1)) + "…";
       if (fit >= 4) band.append("text")
-        .attr("x", x0 + 6).attr("y", y + BAND_H / 2)
+        .attr("x", lx + 6).attr("y", y + BAND_H / 2)
         .attr("dy", "0.35em")
         .text(label);
       band.append("title").text(
         `${fieldDisplay(o.ep.name) || o.ep.id}: ${fieldDisplay(o.ep.from) || "?"} – ${fieldDisplay(o.ep.to) || "…"}`);
     });
+  headerLayer.select(".tl-header-bg")
+    .attr("height", BAND_Y + Math.max(1, lanesEnd.length) * (BAND_H + BAND_GAP) + 6);
 }
 
 function setLayout(mode) {
@@ -525,15 +558,17 @@ function drag(sim) {
   }
   function dragged(event, d) {
     // у хронології вузол тягається лише вгору-вниз, позиція в часі фіксована
-    d.fx = isPinned(d) ? d.timeX : event.x;
-    d.fy = event.y;
+    d.fx = isPinned(d) ? d.timeX : zt.invertX(event.x);
+    d.fy = zt.invertY(event.y);
   }
   function dragended(event, d) {
     if (!event.active) sim.alphaTarget(0);
     d.fx = isPinned(d) ? d.timeX : null;
     d.fy = null;
   }
-  return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended);
+  return d3.drag()
+    .subject((event, d) => ({ x: X(d.x), y: Y(d.y) }))
+    .on("start", dragstarted).on("drag", dragged).on("end", dragended);
 }
 
 function confBadge(conf) {
@@ -755,6 +790,8 @@ function setFocus(id) {
 function applyEdgeLabelMode() {
   document.getElementById("graph").classList.toggle("edge-labels-always", state.showEdgeLabels);
 }
+
+document.getElementById("zoom-reset").addEventListener("click", resetZoom);
 
 document.getElementById("edge-labels-toggle").addEventListener("click", ev => {
   state.showEdgeLabels = !state.showEdgeLabels;
