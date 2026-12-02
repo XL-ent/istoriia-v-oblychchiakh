@@ -2,7 +2,7 @@
 Переносить чернетку з /drafts у /data.
 
 Порядок дій (суворо в такій послідовності):
-    1. Завантажити чернетку, визначити тип (person/edge/epoch/work).
+    1. Завантажити чернетку, визначити тип (person/edge/epoch/work/event).
     2. validate.py — якщо є помилки, СТОП, нічого не чіпати.
     3. Бекап поточного /data у /data/.backups/<timestamp>/.
     4. git commit поточного стану /data (якщо є що комітити) —
@@ -39,6 +39,7 @@ TARGET_FILE = {
     "edge": "edges.json",
     "epoch": "epochs.json",
     "work": "works.json",
+    "event": "events.json",
 }
 
 
@@ -53,6 +54,8 @@ def _detect_kind(draft: dict) -> str:
         return "work"
     if "parent_epoch" in draft:
         return "epoch"
+    if "impacts" in draft:
+        return "event"
     return "person"
 
 
@@ -108,6 +111,7 @@ MIN_CONTENT_FIELD = {
     "person": "name",
     "epoch": "name",
     "work": "title",
+    "event": "name",
 }
 
 
