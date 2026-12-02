@@ -178,6 +178,8 @@ function initGraph() {
     drawTimelineAxis();
   });
   svg.call(zoomBehavior).on("dblclick.zoom", null);
+  // клік у порожнє місце скидає вибір (після перетягування фону d3.zoom клік не генерує)
+  svg.on("click", clearSelection);
 
   const nodes = state.persons.map(p => ({ ...p }));
   const nodeIds = new Set(nodes.map(n => n.id));
@@ -200,7 +202,7 @@ function initGraph() {
     .join("g")
     .attr("class", "link-group")
     .style("cursor", "pointer")
-    .on("click", (event, d) => showEdgeCard(d));
+    .on("click", (event, d) => { event.stopPropagation(); selectEdge(d); });
 
   // тонка видима лінія
   linkGroup.append("line")
@@ -241,7 +243,7 @@ function initGraph() {
     .join("g")
     .attr("class", "node")
     .call(drag(simulation))
-    .on("click", (event, d) => { state.pinnedFocusId = d.id; setFocus(d.id); showCard(d); })
+    .on("click", (event, d) => { event.stopPropagation(); selectPerson(d); })
     .on("mouseenter", (event, d) => setFocus(d.id))
     .on("mouseleave", () => setFocus(state.pinnedFocusId));
 
@@ -612,12 +614,49 @@ function drawEventLane(top) {
   return top + EVENT_LANE_H;
 }
 
-function toggleEvent(id) {
-  state.activeEventId = state.activeEventId === id ? null : id;
+// ---------------------------------------------------------------------------
+// Вибір: одночасно вибрано щонайбільше одне — людина, зв'язок або подія.
+// Клік по іншому одразу перемикає вибір і картку; клік у порожнє місце або Esc — скидає.
+// ---------------------------------------------------------------------------
+
+function clearEventSpotlight() {
+  if (!state.activeEventId) return;
+  state.activeEventId = null;
   drawTimelineAxis();
   applyEventSpotlight();
-  if (state.activeEventId) showEventCard(state.events.find(e => e.id === id));
-  else document.getElementById("card").classList.remove("visible");
+}
+
+function clearPersonFocus() {
+  state.pinnedFocusId = null;
+  setFocus(null);
+}
+
+function clearSelection() {
+  clearEventSpotlight();
+  clearPersonFocus();
+  document.getElementById("card").classList.remove("visible");
+}
+
+function selectPerson(d) {
+  clearEventSpotlight();
+  state.pinnedFocusId = d.id;
+  setFocus(d.id);
+  showCard(d);
+}
+
+function selectEdge(d) {
+  clearEventSpotlight();
+  clearPersonFocus();
+  showEdgeCard(d);
+}
+
+function toggleEvent(id) {
+  if (state.activeEventId === id) { clearSelection(); return; }
+  clearPersonFocus();
+  state.activeEventId = id;
+  drawTimelineAxis();
+  applyEventSpotlight();
+  showEventCard(state.events.find(e => e.id === id));
 }
 
 // Прожектор: люди, на яких вплинула подія, яскраві; решта сіріє.
@@ -892,12 +931,9 @@ function showEdgeCard(e) {
   card.classList.add("visible");
 }
 
-document.getElementById("card-close").addEventListener("click", () => {
-  document.getElementById("card").classList.remove("visible");
-  state.pinnedFocusId = null;
-  setFocus(null);
-  if (state.activeEventId) toggleEvent(state.activeEventId);
-});
+document.getElementById("card-close").addEventListener("click", clearSelection);
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") clearSelection(); });
 
 document.getElementById("events-toggle").addEventListener("click", ev => {
   state.showEvents = !state.showEvents;
