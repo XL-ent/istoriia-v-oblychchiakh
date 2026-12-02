@@ -148,6 +148,23 @@ function initGraph() {
     .attr("width", width())
     .attr("height", height());
 
+  // наконечники стрілок для спрямованих зв'язків (directed: true), по одному на колір достовірності
+  const defs = svg.append("defs");
+  Object.entries({ ...COLORS }).forEach(([key, color]) => {
+    defs.append("marker")
+      .attr("id", "arrow-" + key)
+      .attr("viewBox", "0 -4 8 8")
+      .attr("refX", 22) // 8 (довжина стрілки) + 14 (радіус вузла): вістря на краю кола
+      .attr("refY", 0)
+      .attr("markerUnits", "userSpaceOnUse")
+      .attr("markerWidth", 8)
+      .attr("markerHeight", 8)
+      .attr("orient", "auto")
+      .append("path")
+      .attr("d", "M0,-4L8,0L0,4")
+      .attr("fill", color);
+  });
+
   const zoomLayer = svg.append("g");
   svg.call(d3.zoom().scaleExtent([0.2, 4]).on("zoom", (event) => {
     zoomLayer.attr("transform", event.transform);
@@ -183,7 +200,8 @@ function initGraph() {
   linkGroup.append("line")
     .attr("class", d => "link" + (d.confidence === "red" ? " confidence-red" : ""))
     .attr("stroke", d => edgeColor(d))
-    .attr("stroke-width", 1.5);
+    .attr("stroke-width", 1.5)
+    .attr("marker-end", d => d.directed ? `url(#arrow-${COLORS[d.confidence] ? d.confidence : "none"})` : null);
 
   // невидима широка лінія поверх - зручніша ціль для кліку мишкою
   linkGroup.append("line")
