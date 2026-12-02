@@ -490,19 +490,3 @@ html, body {
   margin: 10px 0 4px;
 }
 
-/* Картка деталей відкривається на місці лівої панелі, а не поверх графа:
-   увесь граф лишається видимим і клікабельним, можна одразу вибрати інше.
-   Закрити: ✕, Esc або клік у порожнє місце графа. */
-#card {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: auto;
-  width: 280px;
-  height: 100vh;
-  max-height: 100vh;
-  border-radius: 0;
-  border-width: 0 1px 0 0;
-  box-shadow: 4px 0 16px rgba(0,0,0,0.35);
-  z-index: 10;
-}

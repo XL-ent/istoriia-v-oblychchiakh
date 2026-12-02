@@ -637,11 +637,25 @@ function clearSelection() {
   document.getElementById("card").classList.remove("visible");
 }
 
+// Картка деталей лежить поверх правої частини графа. Якщо вибране опинилось під нею —
+// плавно зсуваємо графік ліворуч, щоб його було видно.
+function revealFromCard(screenXs) {
+  const card = document.getElementById("card");
+  if (!card.classList.contains("visible") || !screenXs.length) return;
+  const limit = width() - card.offsetWidth - 16 - 60;
+  const maxX = Math.max(...screenXs);
+  if (maxX <= limit) return;
+  const dx = Math.max(limit - maxX, 40 - Math.min(...screenXs)); // лівий край не виштовхуємо за екран
+  if (dx >= 0) return;
+  svg.transition().duration(350).call(zoomBehavior.translateBy, dx / zt.k, 0);
+}
+
 function selectPerson(d) {
   clearEventSpotlight();
   state.pinnedFocusId = d.id;
   setFocus(d.id);
   showCard(d);
+  revealFromCard([X(d.x)]);
 }
 
 function selectEdge(d) {
@@ -656,7 +670,11 @@ function toggleEvent(id) {
   state.activeEventId = id;
   drawTimelineAxis();
   applyEventSpotlight();
-  showEventCard(state.events.find(e => e.id === id));
+  const ev = state.events.find(e => e.id === id);
+  showEventCard(ev);
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  revealFromCard([eventX(ev), ...ev.impacts.map(i => nodesById.get(i.person)).filter(Boolean).map(n => X(n.x))]
+    .filter(x => x != null));
 }
 
 // Прожектор: люди, на яких вплинула подія, яскраві; решта сіріє.
