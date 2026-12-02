@@ -56,13 +56,13 @@ function isFieldFilled(field) {
 
 async function loadData() {
   const [persons, edges, epochs, sources, domains, events] = await Promise.all([
-    fetch(DATA_DIR + "persons.json").then(r => r.json()),
-    fetch(DATA_DIR + "edges.json").then(r => r.json()),
-    fetch(DATA_DIR + "epochs.json").then(r => r.json()),
-    fetch(DATA_DIR + "sources.json").then(r => r.json()),
-    fetch(DATA_DIR + "domains.json").then(r => r.json()),
+    fetch(DATA_DIR + "persons.json", { cache: "no-cache" }).then(r => r.json()),
+    fetch(DATA_DIR + "edges.json", { cache: "no-cache" }).then(r => r.json()),
+    fetch(DATA_DIR + "epochs.json", { cache: "no-cache" }).then(r => r.json()),
+    fetch(DATA_DIR + "sources.json", { cache: "no-cache" }).then(r => r.json()),
+    fetch(DATA_DIR + "domains.json", { cache: "no-cache" }).then(r => r.json()),
     // події необов'язкові: якщо файлу немає, граф працює без них
-    fetch(DATA_DIR + "events.json").then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch(DATA_DIR + "events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
   state.events = events;
   state.domains = domains;
