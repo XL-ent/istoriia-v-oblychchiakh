@@ -820,5 +820,46 @@
       "src-eou-cyril-methodius"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "mykola-kostomarov",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1843",
+        "display": "1843",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kulish",
+          "src-enwiki-kulish"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружилися в Києві 1843–1845, обидва в колі Кирило-Мефодіївського братства. Наприкінці 1850-х знову разом у колі «Основи» (en.wiki).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
