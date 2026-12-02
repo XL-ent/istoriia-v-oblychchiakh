@@ -584,5 +584,71 @@
       "src-enwiki-ostroh-academy"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "ostroh-bible-1581",
+    "name": {
+      "value": "ostroh-bible",
+      "display": "Острозька Біблія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostroh-bible",
+        "src-enwiki-ostrog-bible"
+      ]
+    },
+    "from": {
+      "value": "1581-08-12",
+      "display": "1580–1581",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostroh-bible",
+        "src-enwiki-ostrog-bible"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "church",
+      "culture"
+    ],
+    "summary": {
+      "value": "Іван Федоров надрукував в Острозі першу повну Біблію церковнослов'янською, тираж 1500–2000 примірників.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostroh-bible",
+        "src-enwiki-ostrog-bible"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "творчість",
+        "description": {
+          "value": "Фінансував підготовку тексту й друк. Біблія містить його передмову.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostroh-bible",
+            "src-enwiki-ostrog-bible"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-ostroh-bible",
+      "src-enwiki-ostrog-bible"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
