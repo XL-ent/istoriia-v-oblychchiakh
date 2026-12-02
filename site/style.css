@@ -490,3 +490,51 @@ html, body {
   margin: 10px 0 4px;
 }
 
+
+/* --- Кнопка сховати / показати ліву панель --------------------------- */
+#sidebar-toggle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+#sidebar-toggle:hover { border-color: var(--accent); }
+
+body.sidebar-collapsed #sidebar { display: none; }
+
+/* Телефон: панель виїжджає поверх графа і за замовчуванням схована */
+@media (max-width: 700px) {
+  #sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 30;
+    width: min(300px, 85vw);
+    box-shadow: 8px 0 24px rgba(0,0,0,0.5);
+    padding-top: 56px;
+  }
+  body:not(.sidebar-collapsed) #sidebar-toggle {
+    position: fixed;
+    z-index: 40;
+  }
+  #card {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    max-height: 60%;
+    z-index: 25;
+  }
+}
