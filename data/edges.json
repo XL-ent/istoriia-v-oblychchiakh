@@ -500,5 +500,43 @@
       "src-enwiki-drahomanov"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "lesia-ukrainka",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Дядько і племінниця.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
