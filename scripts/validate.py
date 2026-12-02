@@ -6,8 +6,12 @@
 Якщо поле порожнє — це нормально, воно просто пропускається
 (порожнє поле краще за вигаданий факт).
 
+Додатково перевіряються посилання: чи існують згадані id людей, джерел
+і доменів у /data (для подій — обов'язково, бо вплив без людини не має сенсу).
+
 Використання:
-    python validate.py drafts/person_hrushevskyi.json
+    python validate.py drafts/person_hrushevskyi.json   # одна чернетка
+    python validate.py --data                           # усі файли в /data
     (або імпортувати validate_draft() з merge.py)
 
 Код виходу: 0 — валідно, 1 — знайдено помилки (список друкується в stdout).
@@ -17,14 +21,42 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from schema import (
     CONTENT_FIELD_PATHS,
     is_labeled_field,
     is_field_filled,
     VALID_CONFIDENCE,
+    VALID_IMPACT_KINDS,
     VALID_PRECISION,
 )
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_FILES = {
+    "person": "persons.json",
+    "edge": "edges.json",
+    "epoch": "epochs.json",
+    "work": "works.json",
+    "event": "events.json",
+}
+
+
+def _load(name: str) -> list:
+    path = DATA_DIR / name
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_refs() -> dict:
+    """Множини існуючих id для перевірки посилань."""
+    return {
+        "persons": {p.get("id") for p in _load("persons.json")},
+        "sources": {s.get("id") for s in _load("sources.json")},
+        "domains": {d.get("id") for d in _load("domains.json")},
+    }
 
 
 def _detect_kind(draft: dict) -> str:
@@ -39,6 +71,8 @@ def _detect_kind(draft: dict) -> str:
         return "work"
     if "parent_epoch" in draft:
         return "epoch"
+    if "impacts" in draft:
+        return "event"
     return "person"
 
 
@@ -85,10 +119,45 @@ def _check_field(field, path: str, errors: list[str]):
         errors.append(f"{path}: невалідний precision ({precision!r})")
 
 
-def validate_draft(draft: dict) -> list[str]:
-    """Повертає список помилок (порожній список = валідно)."""
+def _collect_field_sources(node, out: list):
+    if isinstance(node, dict):
+        if is_labeled_field(node):
+            out.extend(node.get("sources") or [])
+            return
+        for v in node.values():
+            _collect_field_sources(v, out)
+    elif isinstance(node, list):
+        for item in node:
+            _collect_field_sources(item, out)
+
+
+def check_references(draft: dict, kind: str, refs: dict) -> list[str]:
+    """Чи існують у /data усі id, на які посилається запис."""
     errors: list[str] = []
-    kind = _detect_kind(draft)
+    srcs: list = []
+    _collect_field_sources(draft, srcs)
+    for s in sorted(set(srcs)):
+        if s not in refs["sources"]:
+            errors.append(f"sources: джерела {s!r} немає в sources.json")
+    if kind == "edge":
+        for end in ("from", "to"):
+            if draft.get(end) and draft[end] not in refs["persons"]:
+                errors.append(f"{end}: людини {draft[end]!r} немає в persons.json")
+    if kind == "event":
+        for d in draft.get("domains") or []:
+            if d not in refs["domains"]:
+                errors.append(f"domains: домену {d!r} немає в domains.json")
+        for i, imp in enumerate(draft.get("impacts") or []):
+            if imp.get("person") not in refs["persons"]:
+                errors.append(f"impacts[{i}].person: людини {imp.get('person')!r} немає в persons.json")
+    return errors
+
+
+def validate_draft(draft: dict, kind: str | None = None, refs: dict | None = None) -> list[str]:
+    """Повертає список помилок (порожній список = валідно).
+    kind — явно задати тип (для записів у /data, де _meta вже немає)."""
+    errors: list[str] = []
+    kind = kind or _detect_kind(draft)
     for path in CONTENT_FIELD_PATHS.get(kind, []):
         _walk_paths(draft, path, "", errors)
 
@@ -109,14 +178,56 @@ def validate_draft(draft: dict) -> list[str]:
     elif kind == "work":
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")
+    elif kind == "event":
+        if not draft.get("id"):
+            errors.append("id: обов'язковий (slug)")
+        if not draft.get("domains"):
+            errors.append("domains: потрібен хоча б один домен")
+        impacts = draft.get("impacts")
+        if not isinstance(impacts, list):
+            errors.append("impacts: має бути списком")
+            impacts = []
+        for i, imp in enumerate(impacts):
+            if not imp.get("person"):
+                errors.append(f"impacts[{i}].person: обов'язковий")
+            if imp.get("kind") not in VALID_IMPACT_KINDS:
+                errors.append(f"impacts[{i}].kind: має бути одним із {sorted(VALID_IMPACT_KINDS)} (зараз {imp.get('kind')!r})")
+            if not is_field_filled(imp.get("description") or {}):
+                errors.append(f"impacts[{i}].description: вплив без опису — немає факту")
 
+    errors.extend(check_references(draft, kind, refs or load_refs()))
     return errors
+
+
+def validate_data_dir() -> int:
+    """Перевіряє всі записи в /data. Повертає кількість помилок."""
+    refs = load_refs()
+    total = 0
+    for kind, name in DATA_FILES.items():
+        items = _load(name)
+        ids = set()
+        for n, item in enumerate(items):
+            key = item.get("id") or f"{item.get('from')}->{item.get('to')}:{item.get('type')}"
+            if item.get("id"):
+                if item["id"] in ids:
+                    print(f"{name}: дубль id {item['id']!r}")
+                    total += 1
+                ids.add(item["id"])
+            for e in validate_draft(item, kind, refs):
+                print(f"{name} [{key}]: {e}")
+                total += 1
+        print(f"{name}: {len(items)} записів перевірено")
+    return total
 
 
 def main():
     if len(sys.argv) != 2:
-        print("Використання: python validate.py <шлях_до_чернетки.json>")
+        print("Використання: python validate.py <шлях_до_чернетки.json> | --data")
         sys.exit(2)
+    if sys.argv[1] == "--data":
+        n = validate_data_dir()
+        print("OK: усі дані валідні." if n == 0 else f"НЕВАЛІДНО: {n} помилок.")
+        sys.exit(0 if n == 0 else 1)
     path = sys.argv[1]
     with open(path, encoding="utf-8") as f:
         draft = json.load(f)

@@ -153,6 +153,32 @@ def work_template(id_: str | None = None) -> dict:
     }
 
 
+def event_template(id_: str | None = None) -> dict:
+    """Порожній каркас чернетки Event (подія, що вплинула на людей).
+
+    domains — id з data/domains.json (структурне поле, без sources).
+    impacts — вплив події на людей: person (id), kind (життя/статус/творчість)
+    і description — мічене поле з джерелами, як усі факти.
+    """
+    return {
+        "id": id_,
+        "name": labeled_field(),
+        "from": labeled_field(),
+        "to": labeled_field(),
+        "domains": [],
+        "summary": labeled_field(),
+        "impacts": [],
+        "confidence": None,  # обчислюється автоматично merge.py
+        "sources": [],
+        "updated_at": None,
+        "_meta": {"kind": "event"},
+    }
+
+
+def impact_template(person: str | None = None, kind: str | None = None) -> dict:
+    return {"person": person, "kind": kind, "description": labeled_field()}
+
+
 def source_template(id_: str | None = None) -> dict:
     return {
         "id": id_,
@@ -194,7 +220,17 @@ CONTENT_FIELD_PATHS: dict[str, list[tuple]] = {
         ("year",),
         ("summary",),
     ],
+    "event": [
+        ("name",),
+        ("from",),
+        ("to",),
+        ("summary",),
+        ("impacts", "*", "description"),
+    ],
 }
+
+# Типи впливу події на людину (погоджено з Михайлом 2026-12-02).
+VALID_IMPACT_KINDS = {"життя", "статус", "творчість"}
 
 VALID_CONFIDENCE = {"green", "yellow", "red"}
 VALID_PRECISION = {"exact", "approximate", "century", "disputed"}
