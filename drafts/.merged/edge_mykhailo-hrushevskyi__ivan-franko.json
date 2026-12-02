@@ -1,0 +1,41 @@
+{
+  "from": "mykhailo-hrushevskyi",
+  "to": "ivan-franko",
+  "type": "співпраця",
+  "directed": false,
+  "period": {
+    "from": {
+      "value": "1898",
+      "display": "1898",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    }
+  },
+  "description": {
+    "value": "Близькі співробітники у Львові. 1898 разом із Володимиром Гнатюком заснували «Літературно-науковий вісник».",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-enwiki-hrushevsky"
+    ]
+  },
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "kind": "edge"
+  }
+}

@@ -303,12 +303,70 @@
             "src-shevchenko-ca-exile"
           ]
         }
+      },
+      {
+        "person": "mykola-kostomarov",
+        "kind": "життя",
+        "description": {
+          "value": "Заарештований разом з іншими членами братства: рік ув'язнення в Петропавлівській фортеці, потім заслання до Саратова (за EoU — до 1856).",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "person": "mykola-kostomarov",
+        "kind": "творчість",
+        "description": {
+          "value": "За en.wiki, на засланні йому заборонили викладати й друкуватися; у 1847–1854 він нічого не писав.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "person": "panteleimon-kulish",
+        "kind": "життя",
+        "description": {
+          "value": "Заарештований у Варшаві дорогою до Праги: два місяці у в'язниці, потім три роки заслання до Тули.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      },
+      {
+        "person": "panteleimon-kulish",
+        "kind": "творчість",
+        "description": {
+          "value": "Йому заборонили писати; головною провиною вважали його «Повість про український народ».",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
     "sources": [
       "src-enwiki-cyril-methodius",
-      "src-shevchenko-ca-exile"
+      "src-shevchenko-ca-exile",
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-eou-kulish",
+      "src-enwiki-kulish"
     ],
     "updated_at": "2026-12-02",
     "_meta": {
@@ -386,6 +444,20 @@
             "src-enwiki-ems"
           ]
         }
+      },
+      {
+        "person": "mykhailo-drahomanov",
+        "kind": "життя",
+        "description": {
+          "value": "Звільнений з Київського університету 1875, 1876 виїхав за кордон і оселився в Женеві. en.wiki прямо пов'язує вигнання з Емським указом.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-drahomanov",
+            "src-eou-drahomanov"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
@@ -393,7 +465,9 @@
       "src-eou-ems",
       "src-enwiki-ems",
       "src-enwiki-pchilka",
-      "src-ukwiki-ukrainka"
+      "src-ukwiki-ukrainka",
+      "src-enwiki-drahomanov",
+      "src-eou-drahomanov"
     ],
     "updated_at": "2026-12-02",
     "_meta": {
@@ -456,16 +530,572 @@
             "src-eou-mikhnovsky"
           ]
         }
+      },
+      {
+        "person": "mykhailo-hrushevskyi",
+        "kind": "статус",
+        "description": {
+          "value": "17 березня 1917 обраний головою Центральної Ради і швидко став лідером української національної революції.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      },
+      {
+        "person": "mykhailo-hrushevskyi",
+        "kind": "життя",
+        "description": {
+          "value": "Після Лютневої революції звільнений із заслання. Після гетьманського перевороту 1918 відійшов від влади, 1919 емігрував.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
     "sources": [
       "src-esu",
-      "src-eou-mikhnovsky"
+      "src-eou-mikhnovsky",
+      "src-eou-hrushevsky",
+      "src-enwiki-hrushevsky"
     ],
     "updated_at": "2026-12-02",
     "_meta": {
       "kind": "event"
     }
+  },
+  {
+    "id": "khmelnytsky-uprising-1648",
+    "name": {
+      "value": "khmelnytsky-uprising",
+      "display": "Хмельниччина",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-cossack-polish-war",
+        "src-wikiwand-khmelnytsky-uprising"
+      ]
+    },
+    "from": {
+      "value": "1648",
+      "display": "1648",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-cossack-polish-war",
+        "src-wikiwand-khmelnytsky-uprising"
+      ]
+    },
+    "to": {
+      "value": "1657",
+      "display": "1657 (смерть Хмельницького)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-cossack-polish-war",
+        "src-wikiwand-khmelnytsky-uprising"
+      ]
+    },
+    "domains": [
+      "military",
+      "politics"
+    ],
+    "summary": {
+      "value": "Повстання козаків під проводом гетьмана Богдана Хмельницького проти Речі Посполитої переросло у всенародну війну. Постала козацька Гетьманщина; 1654 — Переяславська угода з царем.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-cossack-polish-war",
+        "src-wikiwand-khmelnytsky-uprising"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "bohdan-khmelnytskyi",
+        "kind": "життя",
+        "description": {
+          "value": "Приводом стала особиста кривда: Чаплинський захопив його маєток Суботів, а Конецпольський наказав його стратити. Друзі допомогли звільнитися, і він подався на Запорожжя.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      },
+      {
+        "person": "bohdan-khmelnytskyi",
+        "kind": "статус",
+        "description": {
+          "value": "Обраний гетьманом Війська Запорозького (1648) і був ним до смерті 1657.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-cossack-polish-war",
+      "src-wikiwand-khmelnytsky-uprising",
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "ostroh-academy-1576",
+    "name": {
+      "value": "ostroh-academy",
+      "display": "Острозька академія",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "from": {
+      "value": "1576",
+      "display": "між 1576 і 1580",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "to": {
+      "value": "1636",
+      "display": "1636 (закрита)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "domains": [
+      "education",
+      "church"
+    ],
+    "summary": {
+      "value": "Князь В.-К. Острозький заснував в Острозі школу, що мала зміцнити православну освіту на противагу єзуїтським школам. Повноцінно запрацювала 1585, закрита 1636.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "статус",
+        "description": {
+          "value": "Засновник і меценат школи. Згодом — один із головних оборонців православ'я проти Берестейської унії.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostroh-academy"
+          ]
+        }
+      },
+      {
+        "person": "herasym-smotrytskyi",
+        "kind": "статус",
+        "description": {
+          "value": "Перший ректор академії (1580); запрошений князем до Острога 1576.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-eou-ostroh-academy",
+            "src-oa-history"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-ostroh-academy",
+      "src-eou-smotrytsky-herasym",
+      "src-eou-ostroh-academy",
+      "src-oa-history"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "ostroh-bible-1581",
+    "name": {
+      "value": "ostroh-bible",
+      "display": "Острозька Біблія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostroh-bible",
+        "src-enwiki-ostrog-bible"
+      ]
+    },
+    "from": {
+      "value": "1581-08-12",
+      "display": "1580–1581",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostroh-bible",
+        "src-enwiki-ostrog-bible"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "church",
+      "culture"
+    ],
+    "summary": {
+      "value": "Іван Федоров надрукував в Острозі першу повну Біблію церковнослов'янською, тираж 1500–2000 примірників.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostroh-bible",
+        "src-enwiki-ostrog-bible"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "творчість",
+        "description": {
+          "value": "Фінансував підготовку тексту й друк. Біблія містить його передмову.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostroh-bible",
+            "src-enwiki-ostrog-bible"
+          ]
+        }
+      },
+      {
+        "person": "ivan-fedorov",
+        "kind": "творчість",
+        "description": {
+          "value": "Надрукував Біблію у своїй Острозькій друкарні.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostroh-bible",
+            "src-eou-fedorov",
+            "src-enwiki-ostrog-bible"
+          ]
+        }
+      },
+      {
+        "person": "herasym-smotrytskyi",
+        "kind": "творчість",
+        "description": {
+          "value": "Один із видавців: написав передмову і віршовану присвяту князеві.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-eou-ostroh-bible"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-ostroh-bible",
+      "src-enwiki-ostrog-bible",
+      "src-eou-fedorov",
+      "src-eou-smotrytsky-herasym"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "shevchenko-emancipation-1838",
+    "name": {
+      "value": "shevchenko-emancipation",
+      "display": "Викуп Шевченка з кріпацтва",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-shevchenko",
+        "src-eou-shevchenko"
+      ]
+    },
+    "from": {
+      "value": "1838-05-05",
+      "display": "5 травня (23 квітня ст. ст.) 1838",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-shevchenko",
+        "src-eou-shevchenko"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "culture"
+    ],
+    "summary": {
+      "value": "Брюллов написав портрет Жуковського як приз лотереї. Виручені 2500 рублів пішли на викуп Шевченка в поміщика Енгельгардта.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-shevchenko",
+        "src-eou-shevchenko",
+        "src-shevchenko-ca-stpetersburg"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "taras-shevchenko",
+        "kind": "життя",
+        "description": {
+          "value": "Став вільною людиною і оселився в Петербурзі разом із Сошенком.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-shevchenko-ca-stpetersburg"
+          ]
+        }
+      },
+      {
+        "person": "taras-shevchenko",
+        "kind": "статус",
+        "description": {
+          "value": "Того ж 1838 року став вільним слухачем Академії мистецтв, учнем Брюллова.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-shevchenko",
+            "src-shevchenko-ca-stpetersburg"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-shevchenko",
+      "src-eou-shevchenko",
+      "src-shevchenko-ca-stpetersburg"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "franko-arrest-1877",
+    "name": {
+      "value": "franko-arrest",
+      "display": "Перший арешт Франка",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "from": {
+      "value": "1877",
+      "display": "1877",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "to": {
+      "value": "1878",
+      "display": "березень 1878 (звільнення)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-ifranko-biography"
+      ]
+    },
+    "domains": [
+      "politics"
+    ],
+    "summary": {
+      "value": "Франка заарештовано за звинуваченням у належності до таємної соціалістичної організації, якої насправді не існувало. У в'язниці провів 8–9 місяців.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "ivan-franko",
+        "kind": "життя",
+        "description": {
+          "value": "Після звільнення ще активніше взявся за політичну роботу, організовував робітничі гуртки у Львові.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "person": "ivan-franko",
+        "kind": "творчість",
+        "description": {
+          "value": "У в'язниці написав сатиру «Сморгонська академія». 1878 разом із Павликом заснував журнал «Громадський друг», після конфіскації — «Дзвін» і «Молот».",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "person": "mykhailo-pavlyk",
+        "kind": "життя",
+        "description": {
+          "value": "1877 також ув'язнений; був серед засуджених разом із Франком.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-pavlyk",
+            "src-enwiki-anna-pavlyk"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko",
+      "src-ifranko-biography",
+      "src-eou-pavlyk",
+      "src-enwiki-anna-pavlyk"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "samostiina-ukraina-1900",
+    "name": {
+      "value": "samostiina-ukraina",
+      "display": "«Самостійна Україна» Міхновського",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-mikhnovsky",
+        "src-eou-rup"
+      ]
+    },
+    "from": {
+      "value": "1900",
+      "display": "1900",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-mikhnovsky",
+        "src-eou-rup",
+        "src-enwiki-independent-ukraine"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "ideology",
+      "politics"
+    ],
+    "summary": {
+      "value": "Промова Міхновського на шевченківських вшануваннях у Полтаві й Харкові, видана першою брошурою РУП. Вимога єдиної, вільної, самостійної України від Карпат до Кавказу.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-rup",
+        "src-eou-mikhnovsky"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "mykola-mikhnovskyi",
+        "kind": "статус",
+        "description": {
+          "value": "Брошура стала ранньою програмою РУП, а Міхновський — ідеологом самостійної державності. Коли більшість РУП відійшла від самостійництва, він допоміг організувати Українську народну партію (1902).",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-eou-rup",
+            "src-enwiki-mikhnovsky"
+          ]
+        }
+      },
+      {
+        "person": "mykola-mikhnovskyi",
+        "kind": "творчість",
+        "description": {
+          "value": "Автор брошури. Згодом написав для УНП «Десять заповідей» і «Програму».",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-independent-ukraine",
+            "src-eou-mikhnovsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-mikhnovsky",
+      "src-eou-rup",
+      "src-enwiki-independent-ukraine",
+      "src-enwiki-mikhnovsky"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]

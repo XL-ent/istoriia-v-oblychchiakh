@@ -1,0 +1,54 @@
+{
+  "id": "khmelnytsky-uprising-1648",
+  "name": {
+    "value": "khmelnytsky-uprising",
+    "display": "Хмельниччина",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-cossack-polish-war",
+      "src-wikiwand-khmelnytsky-uprising"
+    ]
+  },
+  "from": {
+    "value": "1648",
+    "display": "1648",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-cossack-polish-war",
+      "src-wikiwand-khmelnytsky-uprising"
+    ]
+  },
+  "to": {
+    "value": "1657",
+    "display": "1657 (смерть Хмельницького; частина джерел — 1654)",
+    "precision": "disputed",
+    "confidence": "green",
+    "sources": [
+      "src-eou-cossack-polish-war",
+      "src-wikiwand-khmelnytsky-uprising"
+    ]
+  },
+  "domains": [
+    "military",
+    "politics"
+  ],
+  "summary": {
+    "value": "Повстання козаків під проводом гетьмана Богдана Хмельницького проти Речі Посполитої переросло у всенародну війну. Постала козацька Гетьманщина; 1654 — Переяславська угода з царем.",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-cossack-polish-war",
+      "src-wikiwand-khmelnytsky-uprising"
+    ]
+  },
+  "impacts": [],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "kind": "event"
+  }
+}

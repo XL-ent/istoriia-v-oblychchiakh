@@ -1,0 +1,81 @@
+{
+  "id": "franko-arrest-1877",
+  "name": {
+    "value": "franko-arrest",
+    "display": "Перший арешт Франка",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ]
+  },
+  "from": {
+    "value": "1877",
+    "display": "1877",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ]
+  },
+  "to": {
+    "value": "1878",
+    "display": "березень 1878 (звільнення)",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-ifranko-biography"
+    ]
+  },
+  "domains": [
+    "politics"
+  ],
+  "summary": {
+    "value": "Франка заарештовано за звинуваченням у належності до таємної соціалістичної організації, якої насправді не існувало. У в'язниці провів 8–9 місяців.",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ]
+  },
+  "impacts": [
+    {
+      "person": "ivan-franko",
+      "kind": "життя",
+      "description": {
+        "value": "Після звільнення ще активніше взявся за політичну роботу, організовував робітничі гуртки у Львові.",
+        "display": null,
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-franko",
+          "src-enwiki-franko"
+        ]
+      }
+    },
+    {
+      "person": "ivan-franko",
+      "kind": "творчість",
+      "description": {
+        "value": "У в'язниці написав сатиру «Сморгонська академія». 1878 разом із Павликом заснував журнал «Громадський друг», після конфіскації — «Дзвін» і «Молот».",
+        "display": null,
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-franko",
+          "src-eou-franko"
+        ]
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "kind": "event"
+  }
+}

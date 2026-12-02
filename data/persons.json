@@ -1743,5 +1743,1099 @@
       "src-enwiki-orsha"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "bohdan-khmelnytskyi",
+    "name": {
+      "value": "Bohdan Khmelnytsky",
+      "display": "Богдан Хмельницький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-khmelnytsky",
+        "src-wikiwand-khmelnytsky"
+      ]
+    },
+    "name_variants": [
+      "Зиновій Богдан Хмельницький"
+    ],
+    "born": {
+      "value": "1595",
+      "display": "бл. 1595–1596",
+      "precision": "approximate",
+      "confidence": "green",
+      "sources": [
+        "src-eou-khmelnytsky",
+        "src-wikiwand-khmelnytsky"
+      ]
+    },
+    "died": {
+      "value": "1657-08-06",
+      "display": "6 серпня 1657",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-khmelnytsky",
+        "src-wikiwand-khmelnytsky"
+      ]
+    },
+    "birth_place": {
+      "value": "Subotiv",
+      "display": "ймовірно Суботів поблизу Чигирина",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-wikiwand-khmelnytsky"
+      ]
+    },
+    "death_place": {
+      "value": "Chyhyryn",
+      "display": "Чигирин",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-khmelnytsky"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "гетьман",
+      "полководець",
+      "політик"
+    ],
+    "epochs": [
+      "polish-lithuanian-commonwealth",
+      "cossack-hetmanate"
+    ],
+    "summary": {
+      "value": "Гетьман Війська Запорозького з 1648 до смерті, засновник Гетьманської держави. Очолив повстання проти Речі Посполитої.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-khmelnytsky",
+        "src-wikiwand-khmelnytsky"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "військовий писар реєстрового козацтва",
+          "display": "військовий писар",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "from": {
+          "value": "1637",
+          "display": "1637",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "гетьман Війська Запорозького",
+          "display": "гетьман",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "from": {
+          "value": "1648",
+          "display": "1648",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "to": {
+          "value": "1657",
+          "display": "1657",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-khmelnytsky",
+      "src-wikiwand-khmelnytsky"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "herasym-smotrytskyi",
+    "name": {
+      "value": "Herasym Smotrytsky",
+      "display": "Герасим Смотрицький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-herasym",
+        "src-eou-ostroh-academy",
+        "src-oa-history"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "died": {
+      "value": "1594-10",
+      "display": "жовтень 1594",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-smotrytsky-herasym"
+      ]
+    },
+    "birth_place": {
+      "value": "Smotrych, Podillia",
+      "display": "Смотрич, Поділля",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-smotrytsky-herasym"
+      ]
+    },
+    "death_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "освіта",
+      "церковний діяч"
+    ],
+    "epochs": [
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Письменник і педагог, перший ректор Острозької академії. Автор полемічного твору «Ключ царства небесного» (1587). Батько Мелетія Смотрицького.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-herasym",
+        "src-eou-ostroh-academy",
+        "src-oa-history"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "перший ректор Острозької академії",
+          "display": "ректор Острозької академії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-eou-ostroh-academy",
+            "src-oa-history"
+          ]
+        },
+        "from": {
+          "value": "1580",
+          "display": "1580",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-smotrytsky-herasym"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-smotrytsky-herasym",
+      "src-eou-ostroh-academy",
+      "src-oa-history"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "ivan-fedorov",
+    "name": {
+      "value": "Ivan Fedorov (Fedorovych)",
+      "display": "Іван Федоров (Федорович)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov"
+      ]
+    },
+    "name_variants": [
+      "Іван Федорович",
+      "Іван Друкар"
+    ],
+    "born": {
+      "value": "1525",
+      "display": "бл. 1525 (за en.wiki також можливо бл. 1510)",
+      "precision": "approximate",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov"
+      ]
+    },
+    "died": {
+      "value": "1583-12-16",
+      "display": "16 грудня 1583",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov"
+      ]
+    },
+    "birth_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_place": {
+      "value": "Lviv",
+      "display": "Львів",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "друкар",
+      "книгодрукування",
+      "диякон"
+    ],
+    "epochs": [
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Першодрукар. У Львові 1574 видав «Апостол» і «Азбуку», в Острозі заснував друкарню і надрукував Острозьку Біблію (1581).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "на службі князя В.-К. Острозького, управитель Дерманського монастиря",
+          "display": "управитель Дерманського монастиря",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        },
+        "from": {
+          "value": "1575",
+          "display": "1575",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "засновник Острозької друкарні",
+          "display": "засновник Острозької друкарні",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov",
+            "src-eou-ostroh-press"
+          ]
+        },
+        "from": {
+          "value": "1577",
+          "display": "1577–1579",
+          "precision": "approximate",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov",
+            "src-eou-ostroh-press"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov",
+      "src-eou-ostroh-press"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykhailo-drahomanov",
+    "name": {
+      "value": "Mykhailo Drahomanov",
+      "display": "Михайло Драгоманов",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1841-09-18",
+      "display": "18 (6) вересня 1841",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "died": {
+      "value": "1895-07-20",
+      "display": "20 липня 1895 (у джерелах дати різняться)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-drahomanov"
+      ]
+    },
+    "birth_place": {
+      "value": "Hadiach, Poltava gubernia",
+      "display": "м. Гадяч, Полтавська губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "death_place": {
+      "value": "Sofia",
+      "display": "Софія, Болгарія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "науковець",
+      "публіцист",
+      "громадський діяч",
+      "політичний мислитель"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Вчений, публіцист і політичний мислитель. 1875 звільнений з Київського університету, з 1876 в еміграції в Женеві, видавав «Громаду». З 1889 професор Софійського університету. Брат Олени Пчілки, дядько Лесі Українки.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "видавець журналу «Громада» (Женева)",
+          "display": "видавець «Громади»",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-drahomanov"
+          ]
+        },
+        "from": {
+          "value": "1878",
+          "display": "1878",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-drahomanov"
+          ]
+        },
+        "to": {
+          "value": "1882",
+          "display": "1882",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-drahomanov"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "професор Софійського університету",
+          "display": "професор у Софії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        },
+        "from": {
+          "value": "1889",
+          "display": "1889",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        },
+        "to": {
+          "value": "1895",
+          "display": "1895",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykhailo-hrushevskyi",
+    "name": {
+      "value": "Mykhailo Hrushevsky",
+      "display": "Михайло Грушевський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1866-09-29",
+      "display": "29 (17) вересня 1866",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "died": {
+      "value": "1934-11-25",
+      "display": "25 листопада 1934 (en.wiki — 24)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "birth_place": {
+      "value": "Kholm",
+      "display": "м. Холм",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "death_place": {
+      "value": "Kislovodsk",
+      "display": "Кисловодськ",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "історик",
+      "науковець",
+      "політик",
+      "громадський діяч"
+    ],
+    "epochs": [
+      "galicia-austro-hungarian",
+      "ukrainian-revolution",
+      "soviet-ukraine"
+    ],
+    "summary": {
+      "value": "Найвизначніший український історик, автор «Історії України-Руси». Голова НТШ (з 1897), голова Центральної Ради (1917–1918).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "голова Наукового товариства імені Шевченка",
+          "display": "голова НТШ",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "from": {
+          "value": "1897",
+          "display": "1897",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "to": {
+          "value": "1913",
+          "display": "1913",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "голова Центральної Ради",
+          "display": "голова Центральної Ради",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "from": {
+          "value": "1917-03-17",
+          "display": "17 березня 1917",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "to": {
+          "value": "1918-04-29",
+          "display": "29 квітня 1918",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-enwiki-hrushevsky"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykhailo-pavlyk",
+    "name": {
+      "value": "Mykhailo Pavlyk",
+      "display": "Михайло Павлик",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-eou-hromadskyi-druh"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1853-09-17",
+      "display": "17 вересня 1853",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-pavlyk"
+      ]
+    },
+    "died": {
+      "value": "1915-01-26",
+      "display": "26 січня 1915",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-pavlyk"
+      ]
+    },
+    "birth_place": {
+      "value": "Monastyrske (now part of Kosiv)",
+      "display": "с. Монастирське (тепер у складі Косова)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-enwiki-anna-pavlyk"
+      ]
+    },
+    "death_place": {
+      "value": "Lviv",
+      "display": "Львів",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-pavlyk"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "публіцист",
+      "політик",
+      "громадський діяч"
+    ],
+    "epochs": [
+      "galicia-austro-hungarian"
+    ],
+    "summary": {
+      "value": "Галицький соціаліст і публіцист. Разом із Франком редагував «Громадського друга» (1878) і заснував Русько-українську радикальну партію (1890).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-eou-hromadskyi-druh"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "голова Русько-української радикальної партії",
+          "display": "голова Радикальної партії",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "from": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "to": {
+          "value": "1914",
+          "display": "1914",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-hromadskyi-druh",
+      "src-enwiki-anna-pavlyk"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykola-kostomarov",
+    "name": {
+      "value": "Mykola Kostomarov",
+      "display": "Микола Костомаров",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1817-05-16",
+      "display": "16 (4) травня 1817",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "died": {
+      "value": "1885-04-19",
+      "display": "19 (7) квітня 1885",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "birth_place": {
+      "value": "Yurasivka, Voronezh gubernia",
+      "display": "с. Юрасівка, Воронізька губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "death_place": {
+      "value": "Saint Petersburg",
+      "display": "Санкт-Петербург",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "історик",
+      "письменник",
+      "публіцист",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Історик, публіцист і письменник, один із засновників Кирило-Мефодіївського братства. Після арешту 1847 — ув'язнення й заслання до Саратова.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співзасновник Кирило-Мефодіївського братства",
+          "display": "співзасновник Кирило-Мефодіївського братства",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "from": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        },
+        "to": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "професор Петербурзького університету",
+          "display": "професор у Петербурзі",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        },
+        "from": {
+          "value": "1859",
+          "display": "1859",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kostomarov"
+          ]
+        },
+        "to": {
+          "value": "1862",
+          "display": "1862",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "panteleimon-kulish",
+    "name": {
+      "value": "Panteleimon Kulish",
+      "display": "Пантелеймон Куліш",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1819-08-08",
+      "display": "8 серпня 1819 (en.wiki — 7 серпня)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "died": {
+      "value": "1897-02-14",
+      "display": "14 лютого 1897",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "birth_place": {
+      "value": "Voronizh, Chernihiv gubernia",
+      "display": "м. Вороніж, Чернігівська губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "death_place": {
+      "value": "Motronivka",
+      "display": "хутір Мотронівка",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "історик",
+      "етнограф",
+      "перекладач",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Письменник, історик, етнограф і перекладач. Автор роману «Чорна рада» (1857) і правопису «кулішівка». Належав до Кирило-Мефодіївського братства.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співробітник журналу «Основа»",
+          "display": "у журналі «Основа»",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        },
+        "from": {
+          "value": "1860",
+          "display": "1860",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        },
+        "to": {
+          "value": "1862",
+          "display": "1862",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]

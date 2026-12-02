@@ -1,0 +1,82 @@
+{
+  "id": "samostiina-ukraina-1900",
+  "name": {
+    "value": "samostiina-ukraina",
+    "display": "«Самостійна Україна» Міхновського",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-mikhnovsky",
+      "src-eou-rup"
+    ]
+  },
+  "from": {
+    "value": "1900",
+    "display": "1900",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-mikhnovsky",
+      "src-eou-rup",
+      "src-enwiki-independent-ukraine"
+    ]
+  },
+  "to": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "domains": [
+    "ideology",
+    "politics"
+  ],
+  "summary": {
+    "value": "Промова Міхновського на шевченківських вшануваннях у Полтаві й Харкові, видана першою брошурою РУП. Вимога єдиної, вільної, самостійної України від Карпат до Кавказу.",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-rup",
+      "src-eou-mikhnovsky"
+    ]
+  },
+  "impacts": [
+    {
+      "person": "mykola-mikhnovskyi",
+      "kind": "статус",
+      "description": {
+        "value": "Брошура стала ранньою програмою РУП, а Міхновський — ідеологом самостійної державності. Коли більшість РУП відійшла від самостійництва, він допоміг організувати Українську народну партію (1902).",
+        "display": null,
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-mikhnovsky",
+          "src-eou-rup",
+          "src-enwiki-mikhnovsky"
+        ]
+      }
+    },
+    {
+      "person": "mykola-mikhnovskyi",
+      "kind": "творчість",
+      "description": {
+        "value": "Автор брошури. Згодом написав для УНП «Десять заповідей» і «Програму».",
+        "display": null,
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-independent-ukraine",
+          "src-eou-mikhnovsky"
+        ]
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "kind": "event"
+  }
+}

@@ -379,5 +379,528 @@
       "src-enwiki-orsha"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "herasym-smotrytskyi",
+    "to": "vasyl-kostiantyn-ostrozkyi",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1576",
+        "display": "1576",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-smotrytsky-herasym"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "1576 запрошений князем до Острога, з 1580 перший ректор Острозької академії. Написав передмову і віршовану присвяту князеві в Острозькій Біблії.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-smotrytsky-herasym",
+        "src-eou-ostroh-bible"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-smotrytsky-herasym",
+      "src-eou-ostroh-bible"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "ivan-fedorov",
+    "to": "vasyl-kostiantyn-ostrozkyi",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1575",
+        "display": "1575",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-fedorov",
+          "src-enwiki-fedorov"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "З 1575 на службі князя: управитель Дерманського монастиря. 1577–1579 заснував Острозьку друкарню за фінансової підтримки князя. Згодом посварився з князем і повернувся до Львова.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov",
+        "src-eou-ostroh-press"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov",
+      "src-eou-ostroh-press"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "ivan-franko",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Франко — учень і послідовник Драгоманова, листувалися (два томи листування). Переслідування в Галичині зазнали саме «драгоманівці».",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "lesia-ukrainka",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Дядько і племінниця.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "mykhailo-hrushevskyi",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "EoU серед тих, під чиїм впливом формувався Грушевський, називає Антоновича, Костомарова і Драгоманова. 1922 Грушевський видав книжку про Драгоманова і женевський гурток.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-cius-hrushevsky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-cius-hrushevsky"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "mykhailo-pavlyk",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1879",
+        "display": "1879",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-pavlyk"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Павлик став соціалістом під впливом листів Драгоманова, з 1879 працював з ним у Женеві над «Громадою». Їхнє листування — сім томів.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-eou-drahomanov"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "olena-pchilka",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Брат і сестра.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-hrushevskyi",
+    "to": "ivan-franko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1898",
+        "display": "1898",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-hrushevsky",
+          "src-enwiki-hrushevsky"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Близькі співробітники у Львові. 1898 разом із Володимиром Гнатюком заснували «Літературно-науковий вісник».",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-enwiki-hrushevsky"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-pavlyk",
+    "to": "ivan-franko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1878",
+        "display": "1878",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-pavlyk",
+          "src-eou-hromadskyi-druh"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Друзі ще студентами Львівського університету. Разом редагували «Громадського друга», «Дзвін», «Молот» (1878), разом заснували Радикальну партію (1890).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-eou-hromadskyi-druh"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-hromadskyi-druh"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykola-kostomarov",
+    "to": "mykhailo-hrushevskyi",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "EoU серед тих, під чиїм впливом формувався Грушевський, називає Антоновича, Костомарова і Драгоманова.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-cius-hrushevsky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-cius-hrushevsky"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykola-kostomarov",
+    "to": "taras-shevchenko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1846",
+        "display": "1846",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kostomarov",
+          "src-enwiki-kostomarov"
+        ]
+      },
+      "to": {
+        "value": "1847",
+        "display": "1847",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kostomarov",
+          "src-enwiki-kostomarov"
+        ]
+      }
+    },
+    "description": {
+      "value": "Обидва — члени Кирило-Мефодіївського братства, заарештовані 1847. en.wiki називає Костомарова другом Шевченка.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "mykola-kostomarov",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1843",
+        "display": "1843",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kulish",
+          "src-enwiki-kulish"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружилися в Києві 1843–1845, обидва в колі Кирило-Мефодіївського братства. Наприкінці 1850-х знову разом у колі «Основи» (en.wiki).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "taras-shevchenko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1843",
+        "display": "1843",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kulish",
+          "src-enwiki-kulish"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружилися в Києві 1843–1845; це коло стало ядром Кирило-Мефодіївського братства. У 1860–70-х Куліш критикував Шевченка.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]

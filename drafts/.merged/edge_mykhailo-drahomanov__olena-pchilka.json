@@ -1,0 +1,38 @@
+{
+  "from": "mykhailo-drahomanov",
+  "to": "olena-pchilka",
+  "type": "родина",
+  "directed": false,
+  "period": {
+    "from": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    }
+  },
+  "description": {
+    "value": "Брат і сестра.",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ]
+  },
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "kind": "edge"
+  }
+}
