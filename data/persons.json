@@ -1892,5 +1892,116 @@
       "src-wikiwand-khmelnytsky"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "herasym-smotrytskyi",
+    "name": {
+      "value": "Herasym Smotrytsky",
+      "display": "Герасим Смотрицький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-herasym",
+        "src-eou-ostroh-academy",
+        "src-oa-history"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "died": {
+      "value": "1594-10",
+      "display": "жовтень 1594",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-smotrytsky-herasym"
+      ]
+    },
+    "birth_place": {
+      "value": "Smotrych, Podillia",
+      "display": "Смотрич, Поділля",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-smotrytsky-herasym"
+      ]
+    },
+    "death_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "освіта",
+      "церковний діяч"
+    ],
+    "epochs": [
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Письменник і педагог, перший ректор Острозької академії. Автор полемічного твору «Ключ царства небесного» (1587). Батько Мелетія Смотрицького.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-herasym",
+        "src-eou-ostroh-academy",
+        "src-oa-history"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "перший ректор Острозької академії",
+          "display": "ректор Острозької академії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-eou-ostroh-academy",
+            "src-oa-history"
+          ]
+        },
+        "from": {
+          "value": "1580",
+          "display": "1580",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-smotrytsky-herasym"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-smotrytsky-herasym",
+      "src-eou-ostroh-academy",
+      "src-oa-history"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
