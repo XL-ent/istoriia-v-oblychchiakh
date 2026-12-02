@@ -1140,5 +1140,220 @@
       "src-enwiki-orsha"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "vasyl-kostiantyn-ostrozkyi",
+    "name": {
+      "value": "Vasyl-Kostiantyn Ostrozkyi",
+      "display": "Василь-Костянтин Острозький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "name_variants": [
+      "Konstanty Wasyl Ostrogski",
+      "Kostiantyn Vasyl Ostrozky"
+    ],
+    "born": {
+      "value": "1526",
+      "display": "1526 (за іншими даними 1524–1527)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "died": {
+      "value": "1608-02-23",
+      "display": "23 лютого 1608 (за іншими даними 29 лютого)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "birth_place": {
+      "value": "Dubno",
+      "display": "Дубно (за іншою версією — Турів)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "death_place": {
+      "value": "Ostroh",
+      "display": "Острог",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "магнат",
+      "князь",
+      "меценат",
+      "освіта",
+      "книгодрукування"
+    ],
+    "epochs": [
+      "lithuanian-ruthenian-state",
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Син Костянтина Івановича Острозького. Київський воєвода (1559–1608), один із наймогутніших магнатів Речі Посполитої. Заснував Острозьку академію (бл. 1576) і друкарню (бл. 1578); під його патронатом Іван Федоров видав Острозьку Біблію (1580–1581).",
+      "display": "Син Костянтина Івановича Острозького. Київський воєвода (1559–1608), один із наймогутніших магнатів Речі Посполитої. Заснував Острозьку академію (бл. 1576) і друкарню (бл. 1578); під його патронатом Іван Федоров видав Острозьку Біблію (1580–1581).",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "староста володимирський, маршалок Волинської землі",
+          "display": "староста володимирський, маршалок Волинської землі",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1550",
+          "display": "1550",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "воєвода київський",
+          "display": "воєвода київський",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1559",
+          "display": "1559",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": "1608",
+          "display": "1608",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-ostrogski-wasyl",
+            "src-eou-ostrozkyi-kostiantyn-vasyl"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "засновник Острозької академії",
+          "display": "засновник Острозької академії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1576",
+          "display": "бл. 1576",
+          "precision": "approximate",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "покровитель видання Острозької Біблії (друкар — Іван Федоров)",
+          "display": "покровитель видання Острозької Біблії (друкар — Іван Федоров)",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1580",
+          "display": "1580–1581",
+          "precision": "approximate",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": "1581",
+          "display": "1581",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-ostrozkyi-kostiantyn-vasyl",
+      "src-enwiki-ostrogski-wasyl"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
