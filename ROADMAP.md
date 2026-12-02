@@ -38,3 +38,6 @@
 
 ## Запуск на ПК
 `open_graph.bat` шукає Python, потім Node.js, інакше запускає вбудований у Windows PowerShell-сервер (`scripts/serve.ps1`). Нічого встановлювати не треба.
+
+## Нотатки
+- Після зміни `site/*.css|js` збільшуй `?v=` у `site/index.html`, інакше браузери (і кеш GitHub Pages, 10 хв) показують стару версію. Дані (`data/*.json`) завантажуються з `cache: "no-cache"`.
