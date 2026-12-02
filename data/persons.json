@@ -2566,5 +2566,158 @@
       "src-enwiki-anna-pavlyk"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykola-kostomarov",
+    "name": {
+      "value": "Mykola Kostomarov",
+      "display": "Микола Костомаров",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1817-05-16",
+      "display": "16 (4) травня 1817",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "died": {
+      "value": "1885-04-19",
+      "display": "19 (7) квітня 1885",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "birth_place": {
+      "value": "Yurasivka, Voronezh gubernia",
+      "display": "с. Юрасівка, Воронізька губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "death_place": {
+      "value": "Saint Petersburg",
+      "display": "Санкт-Петербург",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "історик",
+      "письменник",
+      "публіцист",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Історик, публіцист і письменник, один із засновників Кирило-Мефодіївського братства. Після арешту 1847 — ув'язнення й заслання до Саратова.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співзасновник Кирило-Мефодіївського братства",
+          "display": "співзасновник Кирило-Мефодіївського братства",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "from": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        },
+        "to": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "професор Петербурзького університету",
+          "display": "професор у Петербурзі",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        },
+        "from": {
+          "value": "1859",
+          "display": "1859",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kostomarov"
+          ]
+        },
+        "to": {
+          "value": "1862",
+          "display": "1862",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
