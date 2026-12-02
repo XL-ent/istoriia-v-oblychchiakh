@@ -303,12 +303,70 @@
             "src-shevchenko-ca-exile"
           ]
         }
+      },
+      {
+        "person": "mykola-kostomarov",
+        "kind": "життя",
+        "description": {
+          "value": "Заарештований разом з іншими членами братства: рік ув'язнення в Петропавлівській фортеці, потім заслання до Саратова (за EoU — до 1856).",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "person": "mykola-kostomarov",
+        "kind": "творчість",
+        "description": {
+          "value": "За en.wiki, на засланні йому заборонили викладати й друкуватися; у 1847–1854 він нічого не писав.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "person": "panteleimon-kulish",
+        "kind": "життя",
+        "description": {
+          "value": "Заарештований у Варшаві дорогою до Праги: два місяці у в'язниці, потім три роки заслання до Тули.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      },
+      {
+        "person": "panteleimon-kulish",
+        "kind": "творчість",
+        "description": {
+          "value": "Йому заборонили писати; головною провиною вважали його «Повість про український народ».",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
     "sources": [
       "src-enwiki-cyril-methodius",
-      "src-shevchenko-ca-exile"
+      "src-shevchenko-ca-exile",
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-eou-kulish",
+      "src-enwiki-kulish"
     ],
     "updated_at": "2026-12-02",
     "_meta": {
@@ -386,6 +444,20 @@
             "src-enwiki-ems"
           ]
         }
+      },
+      {
+        "person": "mykhailo-drahomanov",
+        "kind": "життя",
+        "description": {
+          "value": "Звільнений з Київського університету 1875, 1876 виїхав за кордон і оселився в Женеві. en.wiki прямо пов'язує вигнання з Емським указом.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-drahomanov",
+            "src-eou-drahomanov"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
@@ -393,7 +465,9 @@
       "src-eou-ems",
       "src-enwiki-ems",
       "src-enwiki-pchilka",
-      "src-ukwiki-ukrainka"
+      "src-ukwiki-ukrainka",
+      "src-enwiki-drahomanov",
+      "src-eou-drahomanov"
     ],
     "updated_at": "2026-12-02",
     "_meta": {
@@ -456,12 +530,42 @@
             "src-eou-mikhnovsky"
           ]
         }
+      },
+      {
+        "person": "mykhailo-hrushevskyi",
+        "kind": "статус",
+        "description": {
+          "value": "17 березня 1917 обраний головою Центральної Ради і швидко став лідером української національної революції.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      },
+      {
+        "person": "mykhailo-hrushevskyi",
+        "kind": "життя",
+        "description": {
+          "value": "Після Лютневої революції звільнений із заслання. Після гетьманського перевороту 1918 відійшов від влади, 1919 емігрував.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
     "sources": [
       "src-esu",
-      "src-eou-mikhnovsky"
+      "src-eou-mikhnovsky",
+      "src-eou-hrushevsky",
+      "src-enwiki-hrushevsky"
     ],
     "updated_at": "2026-12-02",
     "_meta": {
