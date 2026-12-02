@@ -576,5 +576,45 @@
       "src-cius-hrushevsky"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "mykhailo-pavlyk",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1879",
+        "display": "1879",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-pavlyk"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Павлик став соціалістом під впливом листів Драгоманова, з 1879 працював з ним у Женеві над «Громадою». Їхнє листування — сім томів.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-eou-drahomanov"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
