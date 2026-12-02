@@ -406,5 +406,52 @@
       "src-eou-lublin-union"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "polish-lithuanian-commonwealth",
+    "name": {
+      "value": "polish-lithuanian-commonwealth",
+      "display": "Українські землі в Речі Посполитій",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-lublin-union"
+      ]
+    },
+    "from": {
+      "value": "1569",
+      "display": "1569 (Люблінська унія)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-lublin-union"
+      ]
+    },
+    "to": {
+      "value": "1648",
+      "display": "1648 (початок Козацької держави)",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-toronto"
+      ]
+    },
+    "summary": {
+      "value": "Після Люблінської унії 1 липня 1569 р. Підляшшя, Волинь, Поділля, Брацлавщина і Київщина перейшли під владу Польської Корони в межах Речі Посполитої. Кінець доби умовно — 1648 р., початок Козацької держави (див. епоху cossack-hetmanate).",
+      "display": "Після Люблінської унії 1 липня 1569 р. Підляшшя, Волинь, Поділля, Брацлавщина і Київщина перейшли під владу Польської Корони в межах Речі Посполитої. Кінець доби умовно — 1648 р., початок Козацької держави (див. епоху cossack-hetmanate).",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-lublin-union",
+        "src-eou-toronto"
+      ]
+    },
+    "parent_epoch": null,
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-lublin-union",
+      "src-eou-toronto"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
