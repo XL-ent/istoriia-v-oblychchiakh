@@ -1,0 +1,471 @@
+[
+  {
+    "id": "battle-of-orsha-1514",
+    "name": {
+      "value": "battle-of-orsha",
+      "display": "Битва під Оршею",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-orsha",
+        "src-eou-ostrozkyi-kostiantyn"
+      ]
+    },
+    "from": {
+      "value": "1514-09-08",
+      "display": "8 вересня 1514",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-orsha",
+        "src-eou-ostrozkyi-kostiantyn"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "military"
+    ],
+    "summary": {
+      "value": "Перемога війська ВКЛ і Польщі над московським військом під Оршею.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-orsha",
+        "src-eou-ostrozkyi-kostiantyn"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "kostiantyn-ostrozkyi",
+        "kind": "статус",
+        "description": {
+          "value": "Головнокомандувач переможного війська; у грудні 1514 тріумфально в'їхав у Вільно, на честь перемоги збудував Троїцьку церкву й монастир у Вільні.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        }
+      },
+      {
+        "person": "ivan-cheliadnin",
+        "kind": "життя",
+        "description": {
+          "value": "Командувач московського війська; потрапив у полон і помер у в'язниці у Вільні.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-enwiki-cheliadnin"
+          ]
+        }
+      },
+      {
+        "person": "yurii-radzyvil",
+        "kind": "статус",
+        "description": {
+          "value": "Польний гетьман литовський, один з командувачів переможного війська.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-orsha"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-orsha",
+      "src-eou-ostrozkyi-kostiantyn",
+      "src-enwiki-ostrogski-konstanty",
+      "src-enwiki-cheliadnin"
+    ],
+    "updated_at": "2026-12-02",
+    "_meta": {
+      "kind": "event"
+    }
+  },
+  {
+    "id": "union-of-lublin-1569",
+    "name": {
+      "value": "union-of-lublin",
+      "display": "Люблінська унія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-lublin",
+        "src-eou-ostrozkyi-kostiantyn-vasyl"
+      ]
+    },
+    "from": {
+      "value": "1569-07-01",
+      "display": "1 липня 1569",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-lublin"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "politics"
+    ],
+    "summary": {
+      "value": "Об'єднання Польського королівства й ВКЛ у Річ Посполиту; Київське й Волинське воєводства перед тим (6 червня 1569) приєднано до Корони.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-lublin"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "статус",
+        "description": {
+          "value": "Представляв Київське воєводство на Люблінському сеймі; з 1569 — сенатор, київський воєвода в новому сенаті; вимагав, щоб Русь була рівноправним партнером Польщі й Литви.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-ostrogski-wasyl",
+            "src-eou-ostrozkyi-kostiantyn-vasyl"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-lublin",
+      "src-eou-ostrozkyi-kostiantyn-vasyl",
+      "src-enwiki-ostrogski-wasyl"
+    ],
+    "updated_at": "2026-12-02",
+    "_meta": {
+      "kind": "event"
+    }
+  },
+  {
+    "id": "union-of-brest-1596",
+    "name": {
+      "value": "union-of-brest",
+      "display": "Берестейська унія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-berestia",
+        "src-enwiki-brest"
+      ]
+    },
+    "from": {
+      "value": "1596-10-16",
+      "display": "16–20 жовтня 1596 (Берестейський собор)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-berestia"
+      ]
+    },
+    "to": {
+      "value": "1596-10-20",
+      "display": "20 жовтня 1596",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-berestia"
+      ]
+    },
+    "domains": [
+      "church"
+    ],
+    "summary": {
+      "value": "Частина ієрархії Київської митрополії перейшла під владу Риму; православна частина унію відкинула.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-berestia",
+        "src-enwiki-brest"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "статус",
+        "description": {
+          "value": "Організував і очолив опір унії; під час собору в Бересті зібрав окреме зібрання православних.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-berestia",
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-berestia",
+      "src-enwiki-brest",
+      "src-eou-ostrozkyi-kostiantyn-vasyl",
+      "src-enwiki-ostrogski-wasyl"
+    ],
+    "updated_at": "2026-12-02",
+    "_meta": {
+      "kind": "event"
+    }
+  },
+  {
+    "id": "cyril-methodius-brotherhood-arrests-1847",
+    "name": {
+      "value": "cyril-methodius-arrests",
+      "display": "Розгром Кирило-Мефодіївського братства",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-cyril-methodius",
+        "src-shevchenko-ca-exile"
+      ]
+    },
+    "from": {
+      "value": "1847-03",
+      "display": "березень 1847",
+      "precision": "approximate",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-cyril-methodius",
+        "src-shevchenko-ca-exile"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "politics"
+    ],
+    "summary": {
+      "value": "Таємне товариство викрито й придушено урядом, членів заарештовано.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-cyril-methodius",
+        "src-shevchenko-ca-exile"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "taras-shevchenko",
+        "kind": "життя",
+        "description": {
+          "value": "Заарештований; засланий рядовим в Оренбурзький окремий корпус, згодом до Орської фортеці.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-shevchenko-ca-exile"
+          ]
+        }
+      },
+      {
+        "person": "taras-shevchenko",
+        "kind": "творчість",
+        "description": {
+          "value": "Микола I власноруч додав до вироку заборону писати й малювати.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-shevchenko-ca-exile"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-cyril-methodius",
+      "src-shevchenko-ca-exile"
+    ],
+    "updated_at": "2026-12-02",
+    "_meta": {
+      "kind": "event"
+    }
+  },
+  {
+    "id": "ems-ukaz-1876",
+    "name": {
+      "value": "ems-ukaz",
+      "display": "Емський указ",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ems",
+        "src-enwiki-ems"
+      ]
+    },
+    "from": {
+      "value": "1876-05-30",
+      "display": "30 (18) травня 1876",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ems",
+        "src-enwiki-ems"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "culture",
+      "politics"
+    ],
+    "summary": {
+      "value": "Таємний указ Олександра II: заборона друкувати українською оригінальні твори й переклади та ввозити українські видання з-за кордону.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ems",
+        "src-enwiki-ems"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "olena-pchilka",
+        "kind": "творчість",
+        "description": {
+          "value": "Друкувалася в галицьких виданнях: з 1883 — у львівській «Зорі»; альманах «Перший вінок» (1887) вийшов у Львові. Галичина була поза дією указу.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka",
+            "src-enwiki-ems"
+          ]
+        }
+      },
+      {
+        "person": "lesia-ukrainka",
+        "kind": "творчість",
+        "description": {
+          "value": "Перші твори друкувалися в галицьких часописах («Зоря», «Дзвінок»), перша збірка «На крилах пісень» вийшла у Львові (1893). Галичина була поза дією указу.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-enwiki-ems"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-ems",
+      "src-enwiki-ems",
+      "src-enwiki-pchilka",
+      "src-ukwiki-ukrainka"
+    ],
+    "updated_at": "2026-12-02",
+    "_meta": {
+      "kind": "event"
+    }
+  },
+  {
+    "id": "ukrainian-revolution-1917",
+    "name": {
+      "value": "ukrainian-revolution-1917",
+      "display": "Початок Української революції",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu",
+        "src-eou-mikhnovsky"
+      ]
+    },
+    "from": {
+      "value": "1917-03",
+      "display": "березень 1917",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-esu"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "politics",
+      "military"
+    ],
+    "summary": {
+      "value": "Після падіння самодержавства починається українізація армії й творення українського війська.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu",
+        "src-eou-mikhnovsky"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "mykola-mikhnovskyi",
+        "kind": "статус",
+        "description": {
+          "value": "Заснував і очолив Український військовий клуб ім. гетьмана Полуботка (березень 1917), увійшов до президії I Всеукраїнського військового з'їзду.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-esu",
+            "src-eou-mikhnovsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-esu",
+      "src-eou-mikhnovsky"
+    ],
+    "updated_at": "2026-12-02",
+    "_meta": {
+      "kind": "event"
+    }
+  }
+]
