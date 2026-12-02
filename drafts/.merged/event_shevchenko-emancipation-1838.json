@@ -1,0 +1,80 @@
+{
+  "id": "shevchenko-emancipation-1838",
+  "name": {
+    "value": "shevchenko-emancipation",
+    "display": "Викуп Шевченка з кріпацтва",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-shevchenko",
+      "src-eou-shevchenko"
+    ]
+  },
+  "from": {
+    "value": "1838-05-05",
+    "display": "5 травня (23 квітня ст. ст.) 1838",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-shevchenko",
+      "src-eou-shevchenko"
+    ]
+  },
+  "to": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "domains": [
+    "culture"
+  ],
+  "summary": {
+    "value": "Брюллов написав портрет Жуковського як приз лотереї. Виручені 2500 рублів пішли на викуп Шевченка в поміщика Енгельгардта.",
+    "display": null,
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-shevchenko",
+      "src-eou-shevchenko",
+      "src-shevchenko-ca-stpetersburg"
+    ]
+  },
+  "impacts": [
+    {
+      "person": "taras-shevchenko",
+      "kind": "життя",
+      "description": {
+        "value": "Став вільною людиною і оселився в Петербурзі разом із Сошенком.",
+        "display": null,
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-shevchenko",
+          "src-shevchenko-ca-stpetersburg"
+        ]
+      }
+    },
+    {
+      "person": "taras-shevchenko",
+      "kind": "статус",
+      "description": {
+        "value": "Того ж 1838 року став вільним слухачем Академії мистецтв, учнем Брюллова.",
+        "display": null,
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-shevchenko",
+          "src-shevchenko-ca-stpetersburg"
+        ]
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": "2026-12-02",
+  "_meta": {
+    "kind": "event"
+  }
+}
