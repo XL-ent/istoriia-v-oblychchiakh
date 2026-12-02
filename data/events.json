@@ -521,5 +521,68 @@
       "src-wikiwand-khmelnytsky-uprising"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "ostroh-academy-1576",
+    "name": {
+      "value": "ostroh-academy",
+      "display": "Острозька академія",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "from": {
+      "value": "1576",
+      "display": "між 1576 і 1580",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "to": {
+      "value": "1636",
+      "display": "1636 (закрита)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "domains": [
+      "education",
+      "church"
+    ],
+    "summary": {
+      "value": "Князь В.-К. Острозький заснував в Острозі школу, що мала зміцнити православну освіту на противагу єзуїтським школам. Повноцінно запрацювала 1585, закрита 1636.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-ostroh-academy"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "статус",
+        "description": {
+          "value": "Засновник і меценат школи. Згодом — один із головних оборонців православ'я проти Берестейської унії.",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostroh-academy"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-ostroh-academy"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
