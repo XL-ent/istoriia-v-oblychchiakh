@@ -421,3 +421,71 @@ html, body {
   border-radius: 50%;
   background: var(--domain-color);
 }
+
+/* ---------- Події ---------- */
+.tl-event-lane-label {
+  fill: var(--text-dim);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tl-event text {
+  fill: var(--text);
+  font-size: 10px;
+}
+
+.tl-event.dim {
+  opacity: 0.3;
+}
+
+.tl-event.active text {
+  font-weight: 600;
+}
+
+.tl-event-line {
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  stroke-opacity: 0.35;
+  pointer-events: none;
+}
+
+.tl-event-line.dim {
+  stroke-opacity: 0.1;
+}
+
+.tl-event-line.active {
+  stroke-opacity: 0.9;
+  stroke-width: 1.5;
+}
+
+.impacts path {
+  fill: none;
+  stroke-width: 2;
+}
+
+.impact-label {
+  fill: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+}
+
+.has-event .node:not(.impacted),
+.has-event .lifeline:not(.impacted) {
+  opacity: 0.15;
+}
+
+.has-event .link-group {
+  opacity: 0.08;
+}
+
+.card-section {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  margin: 10px 0 4px;
+}

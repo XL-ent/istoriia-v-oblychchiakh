@@ -32,6 +32,9 @@ const state = {
   personsById: new Map(),
   domains: [],          // data/domains.json: домени та теги, що до них ведуть
   activeDomains: new Set(),
+  events: [],           // data/events.json
+  showEvents: true,
+  activeEventId: null,  // подія-прожектор: її вплив показано стрілками
   focusId: null,      // людина, на якій зараз фокус (наведення або відкрита картка)
   pinnedFocusId: null, // фокус, закріплений кліком (поки відкрита картка)
   showEdgeLabels: false,
@@ -52,13 +55,16 @@ function isFieldFilled(field) {
 }
 
 async function loadData() {
-  const [persons, edges, epochs, sources, domains] = await Promise.all([
+  const [persons, edges, epochs, sources, domains, events] = await Promise.all([
     fetch(DATA_DIR + "persons.json").then(r => r.json()),
     fetch(DATA_DIR + "edges.json").then(r => r.json()),
     fetch(DATA_DIR + "epochs.json").then(r => r.json()),
     fetch(DATA_DIR + "sources.json").then(r => r.json()),
     fetch(DATA_DIR + "domains.json").then(r => r.json()),
+    // події необов'язкові: якщо файлу немає, граф працює без них
+    fetch(DATA_DIR + "events.json").then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
+  state.events = events;
   state.domains = domains;
   // домени людини виводяться з її тегів (persons.json не змінюється)
   const domainByTag = new Map();
@@ -83,7 +89,7 @@ async function loadData() {
 // Кілька увімкнених доменів — показуємо тих, хто належить хоча б до одного.
 function buildFilters() {
   const box = document.getElementById("domain-filters");
-  const used = new Set(state.persons.flatMap(p => p.domains));
+  const used = new Set([...state.persons.flatMap(p => p.domains), ...state.events.flatMap(e => e.domains || [])]);
   state.domains.forEach(dom => {
     const chip = document.createElement("button");
     chip.className = "chip domain-chip";
@@ -101,7 +107,7 @@ function buildFilters() {
 }
 
 let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
-let timelineLayer, headerLayer, lifelineSel, timeScale, zoomBehavior;
+let timelineLayer, headerLayer, impactLayer, lifelineSel, timeScale, zoomBehavior;
 
 // Смисловий зум: колесо миші розсуває ВІДСТАНІ між людьми, а кружки й текст
 // лишаються того ж розміру. Позиції в симуляції — "світові" координати,
@@ -131,6 +137,12 @@ function applyFilters() {
   lifelineSel.classed("filtered-out", d => on && !inIds.has(d.id));
   linkGroupSel.classed("filtered-out", d =>
     on && !(inIds.has(endpointId(d.source)) && inIds.has(endpointId(d.target))));
+  drawTimelineAxis(); // прапорці подій теж зважають на домени
+}
+
+function eventMatchesFilters(ev) {
+  if (state.activeDomains.size === 0) return true;
+  return (ev.domains || []).some(id => state.activeDomains.has(id));
 }
 
 function initGraph() {
@@ -262,6 +274,14 @@ function initGraph() {
   applyEdgeLabelMode();
 
   // шапка хронології (роки й епохи) — поверх графа, завжди вгорі екрана
+  // стрілки впливу подій — над графом, під шапкою
+  impactLayer = svg.append("g").attr("class", "impacts");
+  defs.append("marker")
+    .attr("id", "arrow-impact")
+    .attr("viewBox", "0 -4 8 8").attr("refX", 22).attr("refY", 0)
+    .attr("markerUnits", "userSpaceOnUse").attr("markerWidth", 9).attr("markerHeight", 9)
+    .attr("orient", "auto")
+    .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", "#e6e9ef");
   headerLayer = svg.append("g").attr("class", "timeline-header");
 
   simulation.on("tick", render);
@@ -287,7 +307,7 @@ const GAP_PX = 36;          // ширина стиснутого порожнь�
 const GAP_MIN_DECADES = 3;  // з якої довжини порожнечу стискати
 const TIMELINE_MARGIN = 60;
 const UNDATED_PX = 70;
-const TIMELINE_TOP = 130;   // нижче підписів десятиліть і смуг епох      // колонка "без дати" ліворуч
+const TIMELINE_TOP = 150;   // нижче підписів десятиліть і смуг епох      // колонка "без дати" ліворуч
 
 // "1873-03-31" -> 1873, "0882" -> 882, "1860s" -> 1860, "-0500" -> -500
 function parseYear(field) {
@@ -425,6 +445,7 @@ function render() {
     .attr("y", d => Y((d.source.y + d.target.y) / 2));
   nodeSel.attr("transform", d => `translate(${X(d.x)},${Y(d.y)})`);
   updateLifelines();
+  updateImpactArrows();
 }
 
 function resetZoom() {
@@ -518,8 +539,159 @@ function drawTimelineAxis() {
       band.append("title").text(
         `${fieldDisplay(o.ep.name) || o.ep.id}: ${fieldDisplay(o.ep.from) || "?"} – ${fieldDisplay(o.ep.to) || "…"}`);
     });
-  headerLayer.select(".tl-header-bg")
-    .attr("height", BAND_Y + Math.max(1, lanesEnd.length) * (BAND_H + BAND_GAP) + 6);
+  let headerBottom = BAND_Y + Math.max(1, lanesEnd.length) * (BAND_H + BAND_GAP) + 6;
+  headerBottom = drawEventLane(headerBottom);
+  headerLayer.select(".tl-header-bg").attr("height", headerBottom);
+  state.headerBottom = headerBottom;
+}
+
+// ---------------------------------------------------------------------------
+// Події: прапорці в шапці хронології. Клік — подія-прожектор:
+// стрілки від події до людей, на яких вона вплинула, решта приглушується.
+// ---------------------------------------------------------------------------
+
+const EVENT_LANE_H = 30;
+
+function eventYear(ev) {
+  return parseYear(ev.from);
+}
+
+function eventColor(ev) {
+  const dom = (ev.domains || []).map(domainById).find(Boolean);
+  return dom ? dom.color : NO_DOMAIN_COLOR;
+}
+
+function eventX(ev) {
+  const y = eventYear(ev);
+  return y == null || !timeScale ? null : X(timeScale.toX(y));
+}
+
+function drawEventLane(top) {
+  if (!state.showEvents || !state.events.length) return top;
+  const y = top + EVENT_LANE_H / 2;
+  headerLayer.append("text").attr("class", "tl-event-lane-label")
+    .attr("x", 6).attr("y", y).attr("dy", "0.35em").text("події");
+
+  const placed = state.events
+    .map(ev => ({ ev, x: eventX(ev) }))
+    .filter(o => o.x != null)
+    .sort((a, b) => a.x - b.x);
+
+  placed.forEach(({ ev, x }, i) => {
+    const active = state.activeEventId === ev.id;
+    const dim = !eventMatchesFilters(ev) || (state.activeEventId && !active);
+    // тонка пунктирна лінія року події через увесь графік
+    timelineLayer.append("line")
+      .attr("class", "tl-event-line" + (active ? " active" : "") + (dim ? " dim" : ""))
+      .attr("x1", x).attr("x2", x)
+      .attr("y1", top).attr("y2", height())
+      .attr("stroke", eventColor(ev));
+
+    const flag = headerLayer.append("g")
+      .attr("class", "tl-event" + (active ? " active" : "") + (dim ? " dim" : ""))
+      .attr("transform", `translate(${x},${y})`)
+      .style("cursor", "pointer")
+      .on("click", (event) => { event.stopPropagation(); toggleEvent(ev.id); });
+    // ромб; у події з кількома доменами — обвідка кольором другого домену
+    const doms = (ev.domains || []).map(domainById).filter(Boolean);
+    flag.append("path")
+      .attr("d", "M0,-7L7,0L0,7L-7,0Z")
+      .attr("fill", eventColor(ev))
+      .attr("stroke", doms[1] ? doms[1].color : "#0f1216")
+      .attr("stroke-width", doms[1] ? 2.5 : 1.5);
+    const name = fieldDisplay(ev.name) || ev.id;
+    const yr = eventYear(ev);
+    flag.append("title").text(`${name} (${fieldDisplay(ev.from) || yr})`);
+    // підпис обрізаємо до наступного ромба, щоб не налазив; повна назва — у підказці
+    const full = `${name}, ${yr}`;
+    const nextX = i + 1 < placed.length ? placed[i + 1].x : width();
+    const fit = Math.floor((nextX - x - 22) / 5.6);
+    const label = full.length <= fit ? full : full.slice(0, Math.max(0, fit - 1)) + "…";
+    if (fit >= 4) flag.append("text").attr("x", 10).attr("dy", "0.35em").text(label);
+  });
+  return top + EVENT_LANE_H;
+}
+
+function toggleEvent(id) {
+  state.activeEventId = state.activeEventId === id ? null : id;
+  drawTimelineAxis();
+  applyEventSpotlight();
+  if (state.activeEventId) showEventCard(state.events.find(e => e.id === id));
+  else document.getElementById("card").classList.remove("visible");
+}
+
+// Прожектор: люди, на яких вплинула подія, яскраві; решта сіріє.
+function applyEventSpotlight() {
+  const ev = state.activeEventId && state.events.find(e => e.id === state.activeEventId);
+  const svgEl = document.getElementById("graph");
+  svgEl.classList.toggle("has-event", !!ev);
+  const ids = new Set(ev ? ev.impacts.map(i => i.person) : []);
+  nodeSel.classed("impacted", d => ids.has(d.id));
+  lifelineSel.classed("impacted", d => ids.has(d.id));
+
+  // стрілки: одна на людину, типи впливу через крапку
+  const byPerson = new Map();
+  (ev ? ev.impacts : []).forEach(i => {
+    if (!byPerson.has(i.person)) byPerson.set(i.person, []);
+    if (!byPerson.get(i.person).includes(i.kind)) byPerson.get(i.person).push(i.kind);
+  });
+  const data = [...byPerson].map(([person, kinds]) => ({ person, kinds, ev }));
+  impactLayer.selectAll("g.impact")
+    .data(data, d => d.ev.id + "|" + d.person)
+    .join(enter => {
+      const g = enter.append("g").attr("class", "impact");
+      g.append("path").attr("marker-end", "url(#arrow-impact)");
+      g.append("text").attr("class", "impact-label");
+      return g;
+    });
+  impactLayer.selectAll("g.impact path").attr("stroke", d => eventColor(d.ev));
+  impactLayer.selectAll("g.impact text").text(d => d.kinds.join(" · "));
+  updateImpactArrows();
+}
+
+function updateImpactArrows() {
+  if (!impactLayer) return;
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  impactLayer.selectAll("g.impact").each(function (d) {
+    const n = nodesById.get(d.person);
+    const x0 = eventX(d.ev), y0 = state.headerBottom || 0;
+    const sel = d3.select(this);
+    if (!n || x0 == null || state.layout !== "timeline") { sel.attr("display", "none"); return; }
+    sel.attr("display", null);
+    const x1 = X(n.x), y1 = Y(n.y);
+    // плавна дуга від прапорця вниз до людини
+    const my = (y0 + y1) / 2;
+    sel.select("path").attr("d", `M${x0},${y0} Q${x0},${my} ${x1},${y1}`);
+    // підпис типу впливу — поруч із людиною, праворуч угорі від кружка
+    sel.select("text").attr("x", x1 + 18).attr("y", y1 - 12);
+  });
+}
+
+function showEventCard(ev) {
+  const card = document.getElementById("card");
+  const content = document.getElementById("card-content");
+  resetSourceRefs();
+  const period = [fieldDisplay(ev.from), fieldDisplay(ev.to)].filter(Boolean);
+  const periodText = period.length > 1 && ev.from.display.includes("–") ? period[0] : period.join(" – ");
+  const impactsHtml = ev.impacts.map(i => {
+    const p = state.personsById.get(i.person);
+    const name = p ? (fieldDisplay(p.name) || p.id) : i.person;
+    return renderCompactRow(`${i.kind}`, `<b>${name}</b>: ${fieldDisplay(i.description)}`,
+      i.description.confidence, i.description.sources, null);
+  }).join("");
+  content.innerHTML = `
+    <h2>${fieldDisplay(ev.name) || ev.id}${srcSup(ev.name.sources)}</h2>
+    <div class="card-sub">${confBadge(ev.confidence)} · подія</div>
+    ${(ev.domains || []).length ? `<div class="card-domains">${ev.domains.map(id => {
+      const dom = domainById(id);
+      return dom ? `<span class="card-domain" style="--domain-color:${dom.color}"><span class="swatch"></span>${dom.name}</span>` : "";
+    }).join("")}</div>` : ""}
+    ${renderCompactRow("дата", periodText, worstConfidence([isFieldFilled(ev.from) && ev.from.confidence, isFieldFilled(ev.to) && ev.to.confidence]), unionSources([isFieldFilled(ev.from) && ev.from, isFieldFilled(ev.to) && ev.to]), null)}
+    ${renderField("опис", ev.summary)}
+    ${impactsHtml ? `<div class="card-section">вплив на людей</div>${impactsHtml}` : ""}
+    ${renderSourcesFooter()}
+  `;
+  card.classList.add("visible");
 }
 
 function setLayout(mode) {
@@ -724,6 +896,14 @@ document.getElementById("card-close").addEventListener("click", () => {
   document.getElementById("card").classList.remove("visible");
   state.pinnedFocusId = null;
   setFocus(null);
+  if (state.activeEventId) toggleEvent(state.activeEventId);
+});
+
+document.getElementById("events-toggle").addEventListener("click", ev => {
+  state.showEvents = !state.showEvents;
+  ev.currentTarget.classList.toggle("active", state.showEvents);
+  if (!state.showEvents && state.activeEventId) toggleEvent(state.activeEventId);
+  drawTimelineAxis();
 });
 
 // ---------------------------------------------------------------------------
