@@ -339,5 +339,45 @@
       "src-ukma-zatyliuk-orsha"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "kostiantyn-ostrozkyi",
+    "to": "yurii-radzyvil",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      },
+      "to": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      }
+    },
+    "description": {
+      "value": "Битва під Оршею 1514 р.: Юрій Радзивіл командував частиною литовського війська під загальним проводом великого гетьмана Острозького.",
+      "display": "Битва під Оршею 1514 р.: Юрій Радзивіл командував частиною литовського війська під загальним проводом великого гетьмана Острозького.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-orsha"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-orsha"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
