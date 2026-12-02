@@ -774,5 +774,51 @@
       "src-cius-hrushevsky"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykola-kostomarov",
+    "to": "taras-shevchenko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1846",
+        "display": "1846",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kostomarov",
+          "src-enwiki-kostomarov"
+        ]
+      },
+      "to": {
+        "value": "1847",
+        "display": "1847",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kostomarov",
+          "src-enwiki-kostomarov"
+        ]
+      }
+    },
+    "description": {
+      "value": "Обидва — члени Кирило-Мефодіївського братства, заарештовані 1847. en.wiki називає Костомарова другом Шевченка.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
