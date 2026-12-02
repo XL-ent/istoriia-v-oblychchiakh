@@ -2151,5 +2151,153 @@
       "src-eou-ostroh-press"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykhailo-drahomanov",
+    "name": {
+      "value": "Mykhailo Drahomanov",
+      "display": "Михайло Драгоманов",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1841-09-18",
+      "display": "18 (6) вересня 1841",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "died": {
+      "value": "1895-07-20",
+      "display": "20 липня 1895 (у джерелах дати різняться)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-drahomanov"
+      ]
+    },
+    "birth_place": {
+      "value": "Hadiach, Poltava gubernia",
+      "display": "м. Гадяч, Полтавська губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "death_place": {
+      "value": "Sofia",
+      "display": "Софія, Болгарія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "науковець",
+      "публіцист",
+      "громадський діяч",
+      "політичний мислитель"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Вчений, публіцист і політичний мислитель. 1875 звільнений з Київського університету, з 1876 в еміграції в Женеві, видавав «Громаду». З 1889 професор Софійського університету. Брат Олени Пчілки, дядько Лесі Українки.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "видавець журналу «Громада» (Женева)",
+          "display": "видавець «Громади»",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-drahomanov"
+          ]
+        },
+        "from": {
+          "value": "1878",
+          "display": "1878",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-drahomanov"
+          ]
+        },
+        "to": {
+          "value": "1882",
+          "display": "1882",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-drahomanov"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "професор Софійського університету",
+          "display": "професор у Софії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        },
+        "from": {
+          "value": "1889",
+          "display": "1889",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        },
+        "to": {
+          "value": "1895",
+          "display": "1895",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
