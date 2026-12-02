@@ -419,5 +419,48 @@
       "src-eou-ostroh-bible"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "ivan-fedorov",
+    "to": "vasyl-kostiantyn-ostrozkyi",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1575",
+        "display": "1575",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-fedorov",
+          "src-enwiki-fedorov"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "З 1575 на службі князя: управитель Дерманського монастиря. 1577–1579 заснував Острозьку друкарню за фінансової підтримки князя. Згодом посварився з князем і повернувся до Львова.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-fedorov",
+        "src-enwiki-fedorov",
+        "src-eou-ostroh-press"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-fedorov",
+      "src-enwiki-fedorov",
+      "src-eou-ostroh-press"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
