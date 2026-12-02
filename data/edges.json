@@ -538,5 +538,43 @@
       "src-enwiki-drahomanov"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "mykhailo-hrushevskyi",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "EoU серед тих, під чиїм впливом формувався Грушевський, називає Антоновича, Костомарова і Драгоманова. 1922 Грушевський видав книжку про Драгоманова і женевський гурток.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-cius-hrushevsky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-cius-hrushevsky"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
