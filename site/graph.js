@@ -20,6 +20,7 @@ const state = {
   personsById: new Map(),
   activeEpochs: new Set(),
   activeTags: new Set(),
+  layout: "timeline", // "timeline" — вузли по десятиліттях зліва направо; "free" — вільний граф
 };
 
 function fieldDisplay(field) {
@@ -106,6 +107,7 @@ function buildFilters() {
 }
 
 let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
+let timelineLayer, lifelineSel, timeScale;
 const width = () => document.getElementById("graph-wrap").clientWidth;
 const height = () => document.getElementById("graph-wrap").clientHeight;
 
@@ -133,6 +135,7 @@ function applyFilters() {
   const visibleIds = new Set(state.persons.filter(personMatchesFilters).map(p => p.id));
 
   nodeSel.style("display", d => visibleIds.has(d.id) ? null : "none");
+  lifelineSel.style("display", d => visibleIds.has(d.id) ? null : "none");
   linkGroupSel.style("display", d => {
     const fromId = typeof d.source === "object" ? d.source.id : d.source;
     const toId = typeof d.target === "object" ? d.target.id : d.target;
@@ -151,6 +154,7 @@ function initGraph() {
   }));
 
   g = zoomLayer;
+  timelineLayer = g.append("g").attr("class", "timeline-layer");
 
   const nodes = state.persons.map(p => ({ ...p }));
   const nodeIds = new Set(nodes.map(n => n.id));
@@ -162,7 +166,9 @@ function initGraph() {
     .force("link", d3.forceLink(links).id(d => d.id).distance(130).strength(0.4))
     .force("charge", d3.forceManyBody().strength(-220))
     .force("center", d3.forceCenter(width() / 2, height() / 2))
-    .force("collide", d3.forceCollide(26));
+    .force("collide", d3.forceCollide(30));
+
+  applyLayout(nodes);
 
   const linkGroup = g.append("g")
     .attr("class", "links")
@@ -196,6 +202,14 @@ function initGraph() {
   linkLabelSel = linkGroup.selectAll("text.link-label");
   linkGroupSel = linkGroup;
 
+  // лінія життя (народження → смерть) під вузлом, видно лише в режимі хронології
+  lifelineSel = g.append("g")
+    .attr("class", "lifelines")
+    .selectAll("line")
+    .data(nodes)
+    .join("line")
+    .attr("class", "lifeline");
+
   const nodeGroup = g.append("g")
     .attr("class", "nodes")
     .selectAll("g")
@@ -226,14 +240,240 @@ function initGraph() {
       .attr("x", d => (d.source.x + d.target.x) / 2)
       .attr("y", d => (d.source.y + d.target.y) / 2);
     nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
+    updateLifelines();
   });
 
   window.addEventListener("resize", () => {
     svg.attr("width", width()).attr("height", height());
     simulation.force("center", d3.forceCenter(width() / 2, height() / 2));
+    applyLayout(simulation.nodes());
     simulation.alpha(0.3).restart();
   });
 }
+
+// ---------------------------------------------------------------------------
+// Хронологія: вузли розкладаються по десятиліттях зліва направо.
+// Позиція людини = середина життя (між народженням і смертю).
+// Довгі порожні проміжки (3+ десятиліття без жодної людини) стискаються
+// в одну вузьку колонку "…", щоб XV і XIX століття не розділяли метри пустоти.
+// ---------------------------------------------------------------------------
+
+const DECADE_PX_MIN = 40;   // мінімальна ширина одного десятиліття, px
+const GAP_PX = 36;          // ширина стиснутого порожнього проміжку
+const GAP_MIN_DECADES = 3;  // з якої довжини порожнечу стискати
+const TIMELINE_MARGIN = 60;
+const UNDATED_PX = 70;      // колонка "без дати" ліворуч
+
+// "1873-03-31" -> 1873, "0882" -> 882, "1860s" -> 1860, "-0500" -> -500
+function parseYear(field) {
+  if (!field) return null;
+  const raw = field.value != null ? String(field.value) : "";
+  const m = raw.match(/^\s*(-?\d{1,4})/);
+  return m ? parseInt(m[1], 10) : null;
+}
+
+const decadeOf = y => Math.floor(y / 10) * 10;
+
+// Роки життя й опорний рік (куди ставимо вузол на шкалі).
+function personYears(p) {
+  const born = parseYear(p.born);
+  const died = parseYear(p.died);
+  let anchor = null;
+  if (born != null && died != null) anchor = (born + died) / 2;
+  else if (born != null) anchor = born + 30;
+  else if (died != null) anchor = died - 25;
+  else {
+    // немає дат — беремо середину першої епохи персони, якщо вона відома
+    const ep = state.epochs.find(e => (p.epochs || []).includes(e.id));
+    const f = ep && parseYear(ep.from), t = ep && parseYear(ep.to);
+    if (f != null && t != null) anchor = (f + t) / 2;
+  }
+  return { born, died, anchor };
+}
+
+// Будує шкалу: список колонок (десятиліття або стиснутий проміжок) + функцію year -> x.
+function buildTimeScale(nodes) {
+  const used = new Set();
+  nodes.forEach(n => {
+    const { born, died, anchor } = n.years;
+    if (anchor == null) return;
+    const from = decadeOf(born != null ? born : anchor);
+    const to = decadeOf(died != null ? died : anchor);
+    for (let d = from; d <= to; d += 10) used.add(d);
+  });
+  const hasUndated = nodes.some(n => n.years.anchor == null);
+  if (used.size === 0) return null;
+
+  const sorted = [...used].sort((a, b) => a - b);
+  const min = sorted[0], max = sorted[sorted.length - 1];
+
+  // колонки: підряд ідучі десятиліття; дірки 3+ -> одна колонка-проміжок
+  const slots = [];
+  for (let d = min; d <= max; d += 10) {
+    if (used.has(d)) { slots.push({ kind: "decade", from: d, to: d + 10 }); continue; }
+    let end = d;
+    while (end + 10 <= max && !used.has(end + 10)) end += 10;
+    const len = (end - d) / 10 + 1;
+    if (len >= GAP_MIN_DECADES) slots.push({ kind: "gap", from: d, to: end + 10 });
+    else for (let k = d; k <= end; k += 10) slots.push({ kind: "decade", from: k, to: k + 10 });
+    d = end;
+  }
+
+  const left = TIMELINE_MARGIN + (hasUndated ? UNDATED_PX : 0);
+  const decadeCount = slots.filter(s => s.kind === "decade").length;
+  const gapCount = slots.length - decadeCount;
+  const avail = width() - left - TIMELINE_MARGIN - gapCount * GAP_PX;
+  const decadePx = Math.max(DECADE_PX_MIN, avail / Math.max(1, decadeCount));
+
+  let x = left;
+  slots.forEach(s => {
+    s.x0 = x;
+    x += s.kind === "gap" ? GAP_PX : decadePx;
+    s.x1 = x;
+  });
+
+  function toX(year) {
+    if (year <= min) return slots[0].x0;
+    for (const s of slots) {
+      if (year < s.to) return s.x0 + (year - s.from) / (s.to - s.from) * (s.x1 - s.x0);
+    }
+    return slots[slots.length - 1].x1;
+  }
+
+  return { slots, toX, left, right: x, hasUndated, undatedX: TIMELINE_MARGIN + UNDATED_PX / 2, min, max: max + 10 };
+}
+
+function isPinned(d) {
+  return state.layout === "timeline" && d.timeX != null;
+}
+
+function applyLayout(nodes) {
+  nodes.forEach(n => { if (!n.years) n.years = personYears(n); });
+
+  if (state.layout === "timeline") {
+    timeScale = buildTimeScale(nodes);
+    nodes.forEach(n => {
+      n.timeX = !timeScale ? null
+        : n.years.anchor != null ? timeScale.toX(n.years.anchor)
+        : timeScale.undatedX;
+      n.fx = n.timeX;
+      if (n.timeX != null && n.x == null) n.x = n.timeX;
+    });
+    simulation
+      .force("center", null)
+      .force("y", d3.forceY(height() / 2).strength(0.03))
+      .force("collide", d3.forceCollide(36));
+  } else {
+    nodes.forEach(n => { n.fx = null; });
+    simulation
+      .force("y", null)
+      .force("collide", d3.forceCollide(30))
+      .force("center", d3.forceCenter(width() / 2, height() / 2));
+  }
+  drawTimelineAxis();
+  updateLifelines();
+  simulation.alpha(0.8).restart();
+}
+
+function updateLifelines() {
+  if (!lifelineSel) return;
+  const on = state.layout === "timeline" && timeScale;
+  lifelineSel
+    .attr("visibility", d => on && d.years.born != null && d.years.died != null ? "visible" : "hidden")
+    .attr("x1", d => on && d.years.born != null ? timeScale.toX(d.years.born) : 0)
+    .attr("x2", d => on && d.years.died != null ? timeScale.toX(d.years.died) : 0)
+    .attr("y1", d => d.y)
+    .attr("y2", d => d.y);
+}
+
+// Сітка десятиліть, підписи років і смуги епох — фон під графом.
+function drawTimelineAxis() {
+  timelineLayer.selectAll("*").remove();
+  if (state.layout !== "timeline" || !timeScale) return;
+  const ts = timeScale;
+  const top = 0, bottom = height();
+  const AXIS_Y = 22;
+
+  // вертикальні лінії та підписи десятиліть
+  ts.slots.forEach(s => {
+    if (s.kind === "gap") {
+      timelineLayer.append("rect")
+        .attr("class", "tl-gap")
+        .attr("x", s.x0).attr("y", top - 2000)
+        .attr("width", s.x1 - s.x0).attr("height", bottom - top + 4000);
+      timelineLayer.append("text")
+        .attr("class", "tl-gap-label")
+        .attr("x", (s.x0 + s.x1) / 2).attr("y", AXIS_Y)
+        .attr("text-anchor", "middle")
+        .text("…");
+      return;
+    }
+    const century = s.from % 100 === 0;
+    timelineLayer.append("line")
+      .attr("class", century ? "tl-grid tl-grid-century" : "tl-grid")
+      .attr("x1", s.x0).attr("x2", s.x0)
+      .attr("y1", top - 2000).attr("y2", bottom + 2000);
+    timelineLayer.append("text")
+      .attr("class", century ? "tl-label tl-label-century" : "tl-label")
+      .attr("x", (s.x0 + s.x1) / 2).attr("y", AXIS_Y)
+      .attr("text-anchor", "middle")
+      .text(s.from);
+  });
+  const last = ts.slots[ts.slots.length - 1];
+  timelineLayer.append("line").attr("class", "tl-grid")
+    .attr("x1", last.x1).attr("x2", last.x1)
+    .attr("y1", top - 2000).attr("y2", bottom + 2000);
+
+  if (ts.hasUndated) {
+    timelineLayer.append("text")
+      .attr("class", "tl-label")
+      .attr("x", ts.undatedX).attr("y", AXIS_Y)
+      .attr("text-anchor", "middle")
+      .text("без дати");
+  }
+
+  // смуги епох під підписами років; епохи, що перекриваються, — у різних рядах
+  const BAND_Y = 34, BAND_H = 16, BAND_GAP = 3;
+  const lanesEnd = [];
+  state.epochs
+    .map(ep => ({ ep, f: parseYear(ep.from), t: parseYear(ep.to) }))
+    .filter(o => o.f != null && (o.t == null ? true : o.t > ts.min) && o.f < ts.max)
+    .sort((a, b) => a.f - b.f)
+    .forEach(o => {
+      const x0 = ts.toX(Math.max(o.f, ts.min));
+      const x1 = ts.toX(Math.min(o.t == null ? ts.max : o.t, ts.max));
+      if (x1 - x0 < 2) return;
+      let lane = lanesEnd.findIndex(end => end <= x0);
+      if (lane === -1) { lane = lanesEnd.length; lanesEnd.push(0); }
+      lanesEnd[lane] = x1 + 4;
+      const y = BAND_Y + lane * (BAND_H + BAND_GAP);
+      const band = timelineLayer.append("g").attr("class", "tl-epoch");
+      band.append("rect")
+        .attr("x", x0).attr("y", y)
+        .attr("width", x1 - x0).attr("height", BAND_H)
+        .attr("rx", 3);
+      const full = fieldDisplay(o.ep.name) || o.ep.id;
+      // довгу назву обрізаємо під ширину смуги, повна — у підказці при наведенні
+      const fit = Math.floor((x1 - x0 - 12) / 6);
+      const label = full.length <= fit ? full : full.slice(0, Math.max(0, fit - 1)) + "…";
+      if (fit >= 4) band.append("text")
+        .attr("x", x0 + 6).attr("y", y + BAND_H / 2)
+        .attr("dy", "0.35em")
+        .text(label);
+      band.append("title").text(
+        `${fieldDisplay(o.ep.name) || o.ep.id}: ${fieldDisplay(o.ep.from) || "?"} – ${fieldDisplay(o.ep.to) || "…"}`);
+    });
+}
+
+function setLayout(mode) {
+  state.layout = mode;
+  document.querySelectorAll("#layout-switch .chip").forEach(ch =>
+    ch.classList.toggle("active", ch.dataset.layout === mode));
+  applyLayout(simulation.nodes());
+}
+
+document.querySelectorAll("#layout-switch .chip").forEach(ch =>
+  ch.addEventListener("click", () => setLayout(ch.dataset.layout)));
 
 function drag(sim) {
   function dragstarted(event, d) {
@@ -242,12 +482,13 @@ function drag(sim) {
     d.fy = d.y;
   }
   function dragged(event, d) {
-    d.fx = event.x;
+    // у хронології вузол тягається лише вгору-вниз, позиція в часі фіксована
+    d.fx = isPinned(d) ? d.timeX : event.x;
     d.fy = event.y;
   }
   function dragended(event, d) {
     if (!event.active) sim.alphaTarget(0);
-    d.fx = null;
+    d.fx = isPinned(d) ? d.timeX : null;
     d.fy = null;
   }
   return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended);

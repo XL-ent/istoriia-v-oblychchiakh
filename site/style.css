@@ -264,3 +264,52 @@ html, body {
   font-size: 12px;
   color: var(--text-dim);
 }
+
+/* ---------- Хронологія ---------- */
+.tl-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.tl-grid-century {
+  stroke: #4a5160;
+  stroke-width: 1.5;
+}
+
+.tl-label {
+  fill: var(--text-dim);
+  font-size: 10px;
+}
+
+.tl-label-century {
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.tl-gap {
+  fill: rgba(255, 255, 255, 0.025);
+}
+
+.tl-gap-label {
+  fill: var(--text-dim);
+  font-size: 14px;
+}
+
+.tl-epoch rect {
+  fill: rgba(78, 140, 255, 0.16);
+  stroke: rgba(78, 140, 255, 0.45);
+  stroke-width: 1;
+}
+
+.tl-epoch text {
+  fill: var(--text);
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.lifeline {
+  stroke: var(--text-dim);
+  stroke-width: 3;
+  stroke-opacity: 0.35;
+  stroke-linecap: round;
+}
