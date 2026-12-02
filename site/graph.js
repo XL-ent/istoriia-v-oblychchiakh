@@ -11,6 +11,10 @@ const COLORS = {
   none: "#5b6272",
 };
 
+// Типи зв'язків, які не малюємо на графі (дані лишаються в edges.json).
+// "сучасники" зайві: сучасність і так видно на хронології по лініях життя.
+const HIDDEN_EDGE_TYPES = new Set(["сучасники"]);
+
 const state = {
   persons: [],
   edges: [],
@@ -20,6 +24,9 @@ const state = {
   personsById: new Map(),
   activeEpochs: new Set(),
   activeTags: new Set(),
+  focusId: null,      // людина, на якій зараз фокус (наведення або відкрита картка)
+  pinnedFocusId: null, // фокус, закріплений кліком (поки відкрита картка)
+  showEdgeLabels: false,
   layout: "timeline", // "timeline" — вузли по десятиліттях зліва направо; "free" — вільний граф
 };
 
@@ -44,7 +51,7 @@ async function loadData() {
     fetch(DATA_DIR + "sources.json").then(r => r.json()),
   ]);
   state.persons = persons;
-  state.edges = edges;
+  state.edges = edges.filter(e => !HIDDEN_EDGE_TYPES.has(e.type));
   state.epochs = epochs;
   state.sources = sources;
   state.sourcesById = new Map(sources.map(s => [s.id, s]));
@@ -235,18 +242,28 @@ function initGraph() {
     .join("g")
     .attr("class", "node")
     .call(drag(simulation))
-    .on("click", (event, d) => showCard(d));
+    .on("click", (event, d) => { state.pinnedFocusId = d.id; setFocus(d.id); showCard(d); })
+    .on("mouseenter", (event, d) => setFocus(d.id))
+    .on("mouseleave", () => setFocus(state.pinnedFocusId));
+
+  nodeGroup.append("title").text(d => fieldDisplay(d.name) || d.id);
 
   nodeGroup.append("circle")
     .attr("r", 14)
     .attr("fill", d => nodeColor(d));
 
+  // ім'я в кілька рядків; уточнення в дужках (справжнє ім'я тощо) — у підказці та картці
   nodeGroup.append("text")
     .attr("text-anchor", "middle")
-    .attr("dy", 26)
-    .text(d => fieldDisplay(d.name) || d.id);
+    .selectAll("tspan")
+    .data(d => nameLines(fieldDisplay(d.name) || d.id))
+    .join("tspan")
+    .attr("x", 0)
+    .attr("y", (line, i) => 27 + i * 11)
+    .text(line => line);
 
   nodeSel = nodeGroup;
+  applyEdgeLabelMode();
 
   simulation.on("tick", () => {
     linkSel
@@ -280,7 +297,8 @@ const DECADE_PX_MIN = 40;   // мінімальна ширина одного д
 const GAP_PX = 36;          // ширина стиснутого порожнього проміжку
 const GAP_MIN_DECADES = 3;  // з якої довжини порожнечу стискати
 const TIMELINE_MARGIN = 60;
-const UNDATED_PX = 70;      // колонка "без дати" ліворуч
+const UNDATED_PX = 70;
+const TIMELINE_TOP = 130;   // нижче підписів десятиліть і смуг епох      // колонка "без дати" ліворуч
 
 // "1873-03-31" -> 1873, "0882" -> 882, "1860s" -> 1860, "-0500" -> -500
 function parseYear(field) {
@@ -380,11 +398,14 @@ function applyLayout(nodes) {
     simulation
       .force("center", null)
       .force("y", d3.forceY(height() / 2).strength(0.03))
-      .force("collide", d3.forceCollide(36));
+      .force("collide", d3.forceCollide(42))
+      // не пускаємо вузли під смуги епох угорі
+      .force("top", () => simulation.nodes().forEach(n => { if (n.y < TIMELINE_TOP) { n.y = TIMELINE_TOP; n.vy = 0; } }));
   } else {
     nodes.forEach(n => { n.fx = null; });
     simulation
       .force("y", null)
+      .force("top", null)
       .force("collide", d3.forceCollide(30))
       .force("center", d3.forceCenter(width() / 2, height() / 2));
   }
@@ -677,6 +698,65 @@ function showEdgeCard(e) {
 
 document.getElementById("card-close").addEventListener("click", () => {
   document.getElementById("card").classList.remove("visible");
+  state.pinnedFocusId = null;
+  setFocus(null);
+});
+
+// ---------------------------------------------------------------------------
+// Читабельність
+// ---------------------------------------------------------------------------
+
+const NAME_LINE_CHARS = 14;
+
+// "Тарас Григорович Шевченко" -> ["Тарас", "Григорович", "Шевченко"];
+// "Юрій Радзивіл «Геркулес»" -> ["Юрій Радзивіл", "«Геркулес»"]. Частину в дужках відкидаємо.
+function nameLines(name) {
+  const main = name.replace(/\s*\(.*\)\s*/g, " ").trim() || name;
+  const lines = [];
+  main.split(/\s+/).forEach(word => {
+    const last = lines[lines.length - 1];
+    if (last && (last + " " + word).length <= NAME_LINE_CHARS) lines[lines.length - 1] = last + " " + word;
+    else lines.push(word);
+  });
+  return lines;
+}
+
+function endpointId(end) {
+  return typeof end === "object" ? end.id : end;
+}
+
+// Фокус на людині: вона, її прямі зв'язки та сусіди яскраві, решта приглушена.
+function setFocus(id) {
+  state.focusId = id;
+  if (!nodeSel) return;
+  const svgEl = document.getElementById("graph");
+  if (!id) {
+    svgEl.classList.remove("has-focus");
+    nodeSel.classed("focused", false);
+    linkGroupSel.classed("focused", false);
+    lifelineSel.classed("focused", false);
+    return;
+  }
+  const near = new Set([id]);
+  linkGroupSel.each(d => {
+    const a = endpointId(d.source), b = endpointId(d.target);
+    if (a === id) near.add(b);
+    if (b === id) near.add(a);
+  });
+  svgEl.classList.add("has-focus");
+  nodeSel.classed("focused", d => near.has(d.id));
+  lifelineSel.classed("focused", d => near.has(d.id));
+  linkGroupSel.classed("focused", d => endpointId(d.source) === id || endpointId(d.target) === id);
+}
+
+function applyEdgeLabelMode() {
+  document.getElementById("graph").classList.toggle("edge-labels-always", state.showEdgeLabels);
+}
+
+document.getElementById("edge-labels-toggle").addEventListener("click", ev => {
+  state.showEdgeLabels = !state.showEdgeLabels;
+  ev.currentTarget.classList.toggle("active", state.showEdgeLabels);
+  applyEdgeLabelMode();
 });
 
 async function main() {

@@ -313,3 +313,43 @@ html, body {
   stroke-opacity: 0.35;
   stroke-linecap: round;
 }
+
+/* ---------- Читабельність: фокус і підписи ---------- */
+.hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.node, .link-group, .lifeline {
+  transition: opacity 0.15s;
+}
+
+/* підписи типів зв'язків — лише для зв'язків людини у фокусі (або завжди, якщо ввімкнено) */
+.link-label {
+  opacity: 0;
+}
+
+.edge-labels-always .link-label,
+.has-focus .link-group.focused .link-label {
+  opacity: 1;
+}
+
+.has-focus .node:not(.focused),
+.has-focus .lifeline:not(.focused) {
+  opacity: 0.15;
+}
+
+.has-focus .link-group:not(.focused) {
+  opacity: 0.08;
+}
+
+.has-focus .link-group.focused .link {
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+
+.has-focus .node.focused text {
+  font-weight: 600;
+}
