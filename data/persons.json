@@ -2299,5 +2299,158 @@
       "src-enwiki-drahomanov"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "mykhailo-hrushevskyi",
+    "name": {
+      "value": "Mykhailo Hrushevsky",
+      "display": "Михайло Грушевський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1866-09-29",
+      "display": "29 (17) вересня 1866",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "died": {
+      "value": "1934-11-25",
+      "display": "25 листопада 1934 (en.wiki — 24)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "birth_place": {
+      "value": "Kholm",
+      "display": "м. Холм",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "death_place": {
+      "value": "Kislovodsk",
+      "display": "Кисловодськ",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "історик",
+      "науковець",
+      "політик",
+      "громадський діяч"
+    ],
+    "epochs": [
+      "galicia-austro-hungarian",
+      "ukrainian-revolution",
+      "soviet-ukraine"
+    ],
+    "summary": {
+      "value": "Найвизначніший український історик, автор «Історії України-Руси». Голова НТШ (з 1897), голова Центральної Ради (1917–1918).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hrushevsky",
+        "src-enwiki-hrushevsky"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "голова Наукового товариства імені Шевченка",
+          "display": "голова НТШ",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "from": {
+          "value": "1897",
+          "display": "1897",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "to": {
+          "value": "1913",
+          "display": "1913",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "голова Центральної Ради",
+          "display": "голова Центральної Ради",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "from": {
+          "value": "1917-03-17",
+          "display": "17 березня 1917",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "to": {
+          "value": "1918-04-29",
+          "display": "29 квітня 1918",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hrushevsky",
+      "src-enwiki-hrushevsky"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
