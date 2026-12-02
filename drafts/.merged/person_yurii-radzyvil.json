@@ -1,0 +1,220 @@
+{
+  "id": "yurii-radzyvil",
+  "name": {
+    "value": "Yurii Radzyvil",
+    "display": "Юрій Радзивіл «Геркулес»",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-radziwill-jerzy",
+      "src-enwiki-orsha"
+    ]
+  },
+  "name_variants": [
+    "Jerzy Radziwiłł",
+    "Jurgis Radvila"
+  ],
+  "born": {
+    "value": "1480",
+    "display": "1480",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-radziwill-jerzy"
+    ]
+  },
+  "died": {
+    "value": "1541-04",
+    "display": "квітень 1541",
+    "precision": "approximate",
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-radziwill-jerzy"
+    ]
+  },
+  "birth_place": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "death_place": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "полководець",
+    "магнат"
+  ],
+  "epochs": [
+    "lithuanian-ruthenian-state"
+  ],
+  "summary": {
+    "value": "Литовський магнат і полководець на прізвисько «Геркулес». Один із командирів литовського війська під Оршею 1514 р. Згодом польний гетьман литовський (1521), каштелян троцький (1522) і віленський (1527), великий гетьман литовський (з 1531).",
+    "display": "Литовський магнат і полководець на прізвисько «Геркулес». Один із командирів литовського війська під Оршею 1514 р. Згодом польний гетьман литовський (1521), каштелян троцький (1522) і віленський (1527), великий гетьман литовський (з 1531).",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-radziwill-jerzy",
+      "src-enwiki-orsha"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "командир у литовському війську під Оршею (за W-Orsha — уже як польний гетьман)",
+        "display": "командир у литовському війську під Оршею (за W-Orsha — уже як польний гетьман)",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      },
+      "from": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      },
+      "to": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      }
+    },
+    {
+      "title": {
+        "value": "польний гетьман литовський",
+        "display": "польний гетьман литовський",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "from": {
+        "value": "1521",
+        "display": "1521 (за іншим джерелом — уже 1514)",
+        "precision": "disputed",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy",
+          "src-enwiki-orsha"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "каштелян троцький",
+        "display": "каштелян троцький",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "from": {
+        "value": "1522",
+        "display": "1522",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "каштелян віленський",
+        "display": "каштелян віленський",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "from": {
+        "value": "1527",
+        "display": "1527",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "великий гетьман литовський",
+        "display": "великий гетьман литовський",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "from": {
+        "value": "1531",
+        "display": "1531",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-radziwill-jerzy"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "requested_name": "Юрій Радзивіл",
+    "kind": "person"
+  }
+}

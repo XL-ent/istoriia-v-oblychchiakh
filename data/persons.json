@@ -869,5 +869,879 @@
       "src-ukwiki-shevchenko"
     ],
     "updated_at": "2026-09-10"
+  },
+  {
+    "id": "kostiantyn-ostrozkyi",
+    "name": {
+      "value": "Kostiantyn Ostrozkyi",
+      "display": "Костянтин Іванович Острозький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn",
+        "src-enwiki-ostrogski-konstanty"
+      ]
+    },
+    "name_variants": [
+      "Konstanty Ostrogski",
+      "Kostiantyn Ivanovych Ostrozky"
+    ],
+    "born": {
+      "value": "1460",
+      "display": "бл. 1460",
+      "precision": "approximate",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn",
+        "src-enwiki-ostrogski-konstanty",
+        "src-ukma-zatyliuk-orsha"
+      ]
+    },
+    "died": {
+      "value": "1530-08-10",
+      "display": "10 серпня 1530",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn",
+        "src-enwiki-ostrogski-konstanty"
+      ]
+    },
+    "birth_place": {
+      "value": "Ostroh",
+      "display": "ймовірно Острог",
+      "precision": "approximate",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn",
+        "src-enwiki-ostrogski-konstanty"
+      ]
+    },
+    "death_place": {
+      "value": "Vilnius",
+      "display": "Вільно (Вільнюс)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "полководець",
+      "магнат",
+      "князь",
+      "меценат"
+    ],
+    "epochs": [
+      "lithuanian-ruthenian-state"
+    ],
+    "summary": {
+      "value": "Князь, великий гетьман литовський (з 1497 р.), один із найбагатших магнатів Великого князівства Литовського. У 1500 р. після поразки на Ведроші потрапив у московський полон, згодом утік до ВКЛ. 8 вересня 1514 р. розбив московське військо під Оршею. Православний магнат і фундатор церков, зокрема у Вільні; похований в Успенському соборі Києво-Печерської лаври.",
+      "display": "Князь, великий гетьман литовський (з 1497 р.), один із найбагатших магнатів Великого князівства Литовського. У 1500 р. після поразки на Ведроші потрапив у московський полон, згодом утік до ВКЛ. 8 вересня 1514 р. розбив московське військо під Оршею. Православний магнат і фундатор церков, зокрема у Вільні; похований в Успенському соборі Києво-Печерської лаври.",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn",
+        "src-enwiki-ostrogski-konstanty"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "великий гетьман литовський",
+          "display": "великий гетьман литовський",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "from": {
+          "value": "1497",
+          "display": "1497 (вересень або листопад — джерела розходяться)",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "to": {
+          "value": "1530",
+          "display": "1530 (до смерті)",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-ostrogski-konstanty",
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "полонений у Москві після битви на Ведроші",
+          "display": "полонений у Москві після битви на Ведроші",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "from": {
+          "value": "1500",
+          "display": "1500",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "to": {
+          "value": "1503",
+          "display": "1503 або 1507 (джерела розходяться)",
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostrogski-konstanty",
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "староста луцький, маршалок Волинської землі",
+          "display": "староста луцький, маршалок Волинської землі",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "from": {
+          "value": "1507",
+          "display": "1507",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "каштелян віленський",
+          "display": "каштелян віленський",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "from": {
+          "value": "1511",
+          "display": "1511",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "командувач литовсько-польського війська в битві під Оршею",
+          "display": "командувач литовсько-польського війська в битві під Оршею",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-ukma-zatyliuk-orsha",
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "from": {
+          "value": "1514-09-08",
+          "display": "8 вересня 1514",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "to": {
+          "value": "1514-09-08",
+          "display": "8 вересня 1514",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "воєвода троцький",
+          "display": "воєвода троцький",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "from": {
+          "value": "1522",
+          "display": "1522",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-ostrozkyi-kostiantyn",
+      "src-enwiki-ostrogski-konstanty",
+      "src-ukma-zatyliuk-orsha",
+      "src-enwiki-orsha"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "vasyl-kostiantyn-ostrozkyi",
+    "name": {
+      "value": "Vasyl-Kostiantyn Ostrozkyi",
+      "display": "Василь-Костянтин Острозький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "name_variants": [
+      "Konstanty Wasyl Ostrogski",
+      "Kostiantyn Vasyl Ostrozky"
+    ],
+    "born": {
+      "value": "1526",
+      "display": "1526 (за іншими даними 1524–1527)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "died": {
+      "value": "1608-02-23",
+      "display": "23 лютого 1608 (за іншими даними 29 лютого)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "birth_place": {
+      "value": "Dubno",
+      "display": "Дубно (за іншою версією — Турів)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "death_place": {
+      "value": "Ostroh",
+      "display": "Острог",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "магнат",
+      "князь",
+      "меценат",
+      "освіта",
+      "книгодрукування"
+    ],
+    "epochs": [
+      "lithuanian-ruthenian-state",
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Син Костянтина Івановича Острозького. Київський воєвода (1559–1608), один із наймогутніших магнатів Речі Посполитої. Заснував Острозьку академію (бл. 1576) і друкарню (бл. 1578); під його патронатом Іван Федоров видав Острозьку Біблію (1580–1581).",
+      "display": "Син Костянтина Івановича Острозького. Київський воєвода (1559–1608), один із наймогутніших магнатів Речі Посполитої. Заснував Острозьку академію (бл. 1576) і друкарню (бл. 1578); під його патронатом Іван Федоров видав Острозьку Біблію (1580–1581).",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "староста володимирський, маршалок Волинської землі",
+          "display": "староста володимирський, маршалок Волинської землі",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1550",
+          "display": "1550",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "воєвода київський",
+          "display": "воєвода київський",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1559",
+          "display": "1559",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": "1608",
+          "display": "1608",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-ostrogski-wasyl",
+            "src-eou-ostrozkyi-kostiantyn-vasyl"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "засновник Острозької академії",
+          "display": "засновник Острозької академії",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1576",
+          "display": "бл. 1576",
+          "precision": "approximate",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "покровитель видання Острозької Біблії (друкар — Іван Федоров)",
+          "display": "покровитель видання Острозької Біблії (друкар — Іван Федоров)",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "from": {
+          "value": "1580",
+          "display": "1580–1581",
+          "precision": "approximate",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "to": {
+          "value": "1581",
+          "display": "1581",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-ostrozkyi-kostiantyn-vasyl",
+      "src-enwiki-ostrogski-wasyl"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "ivan-cheliadnin",
+    "name": {
+      "value": "Ivan Cheliadnin",
+      "display": "Іван Андрійович Челяднін",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-cheliadnin",
+        "src-enwiki-orsha"
+      ]
+    },
+    "name_variants": [
+      "Ivan Andreyevich Chelyadnin",
+      "Иван Андреевич Челяднин"
+    ],
+    "born": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "died": {
+      "value": "1514",
+      "display": "1514 (за даними одного джерела)",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-cheliadnin"
+      ]
+    },
+    "birth_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_place": {
+      "value": "Vilnius",
+      "display": "Вільно, у литовському полоні",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-cheliadnin"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "воєвода",
+      "боярин"
+    ],
+    "epochs": [
+      "lithuanian-ruthenian-state"
+    ],
+    "summary": {
+      "value": "Московський боярин, конюший при дворі Василя III. Головний московський воєвода в битві під Оршею 1514 р.; після поразки потрапив у литовський полон і помер у в'язниці у Вільні.",
+      "display": "Московський боярин, конюший при дворі Василя III. Головний московський воєвода в битві під Оршею 1514 р.; після поразки потрапив у литовський полон і помер у в'язниці у Вільні.",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-cheliadnin",
+        "src-enwiki-orsha",
+        "src-ukma-zatyliuk-orsha"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "конюший при дворі Василя III",
+          "display": "конюший при дворі Василя III",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-cheliadnin"
+          ]
+        },
+        "from": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "воєвода",
+          "display": "воєвода",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-cheliadnin"
+          ]
+        },
+        "from": {
+          "value": "1508",
+          "display": "1508",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-cheliadnin"
+          ]
+        },
+        "to": {
+          "value": "1509",
+          "display": "1509",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-cheliadnin"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "головний воєвода московського війська під Оршею",
+          "display": "головний воєвода московського війська під Оршею",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-ukma-zatyliuk-orsha"
+          ]
+        },
+        "from": {
+          "value": "1514-09-08",
+          "display": "8 вересня 1514",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-ukma-zatyliuk-orsha"
+          ]
+        },
+        "to": {
+          "value": "1514-09-08",
+          "display": "8 вересня 1514 (полон)",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-orsha",
+            "src-enwiki-cheliadnin"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-cheliadnin",
+      "src-enwiki-orsha",
+      "src-ukma-zatyliuk-orsha"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "id": "yurii-radzyvil",
+    "name": {
+      "value": "Yurii Radzyvil",
+      "display": "Юрій Радзивіл «Геркулес»",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-radziwill-jerzy",
+        "src-enwiki-orsha"
+      ]
+    },
+    "name_variants": [
+      "Jerzy Radziwiłł",
+      "Jurgis Radvila"
+    ],
+    "born": {
+      "value": "1480",
+      "display": "1480",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-radziwill-jerzy"
+      ]
+    },
+    "died": {
+      "value": "1541-04",
+      "display": "квітень 1541",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-radziwill-jerzy"
+      ]
+    },
+    "birth_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "полководець",
+      "магнат"
+    ],
+    "epochs": [
+      "lithuanian-ruthenian-state"
+    ],
+    "summary": {
+      "value": "Литовський магнат і полководець на прізвисько «Геркулес». Один із командирів литовського війська під Оршею 1514 р. Згодом польний гетьман литовський (1521), каштелян троцький (1522) і віленський (1527), великий гетьман литовський (з 1531).",
+      "display": "Литовський магнат і полководець на прізвисько «Геркулес». Один із командирів литовського війська під Оршею 1514 р. Згодом польний гетьман литовський (1521), каштелян троцький (1522) і віленський (1527), великий гетьман литовський (з 1531).",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-radziwill-jerzy",
+        "src-enwiki-orsha"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "командир у литовському війську під Оршею (за W-Orsha — уже як польний гетьман)",
+          "display": "командир у литовському війську під Оршею (за W-Orsha — уже як польний гетьман)",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-orsha"
+          ]
+        },
+        "from": {
+          "value": "1514-09-08",
+          "display": "8 вересня 1514",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-orsha"
+          ]
+        },
+        "to": {
+          "value": "1514-09-08",
+          "display": "8 вересня 1514",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-orsha"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "польний гетьман литовський",
+          "display": "польний гетьман литовський",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "from": {
+          "value": "1521",
+          "display": "1521 (за іншим джерелом — уже 1514)",
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy",
+            "src-enwiki-orsha"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "каштелян троцький",
+          "display": "каштелян троцький",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "from": {
+          "value": "1522",
+          "display": "1522",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "каштелян віленський",
+          "display": "каштелян віленський",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "from": {
+          "value": "1527",
+          "display": "1527",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "великий гетьман литовський",
+          "display": "великий гетьман литовський",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "from": {
+          "value": "1531",
+          "display": "1531",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-radziwill-jerzy",
+      "src-enwiki-orsha"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]

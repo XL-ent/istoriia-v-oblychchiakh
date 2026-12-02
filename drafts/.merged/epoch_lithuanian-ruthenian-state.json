@@ -1,0 +1,48 @@
+{
+  "id": "lithuanian-ruthenian-state",
+  "name": {
+    "value": "lithuanian-ruthenian-state",
+    "display": "Литовсько-Руська держава (Велике князівство Литовське)",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-lithuanian-ruthenian-state"
+    ]
+  },
+  "from": {
+    "value": "1300",
+    "display": "XIV ст. (приєднання українських земель за Гедиміна й Ольгерда)",
+    "precision": "century",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-lithuanian-ruthenian-state"
+    ]
+  },
+  "to": {
+    "value": "1569",
+    "display": "1569 (Люблінська унія)",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-lithuanian-ruthenian-state",
+      "src-eou-lublin-union"
+    ]
+  },
+  "summary": {
+    "value": "Феодальна держава XIII–XVI ст.; за великих князів Гедиміна (1316–1341) і Ольгерда (1345–1377) приєднала більшість українських земель, зокрема Київщину, Чернігово-Сіверщину, Переяславщину й Поділля. За Люблінською унією 1569 р. Волинь, Поділля, Брацлавщина і Київщина відійшли до Польської Корони.",
+    "display": "Феодальна держава XIII–XVI ст.; за великих князів Гедиміна (1316–1341) і Ольгерда (1345–1377) приєднала більшість українських земель, зокрема Київщину, Чернігово-Сіверщину, Переяславщину й Поділля. За Люблінською унією 1569 р. Волинь, Поділля, Брацлавщина і Київщина відійшли до Польської Корони.",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-lithuanian-ruthenian-state",
+      "src-eou-lublin-union"
+    ]
+  },
+  "parent_epoch": null,
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "kind": "epoch"
+  }
+}

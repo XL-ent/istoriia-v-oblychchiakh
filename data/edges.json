@@ -250,5 +250,134 @@
       "src-zvyagel-ukrainka-shevchenko"
     ],
     "updated_at": "2026-09-10"
+  },
+  {
+    "from": "kostiantyn-ostrozkyi",
+    "to": "vasyl-kostiantyn-ostrozkyi",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1526",
+        "display": "1526 (народження сина; дата спірна)",
+        "precision": "disputed",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-ostrogski-konstanty",
+          "src-enwiki-ostrogski-wasyl"
+        ]
+      },
+      "to": {
+        "value": "1530",
+        "display": "1530 (смерть батька)",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-ostrogski-konstanty",
+          "src-eou-ostrozkyi-kostiantyn"
+        ]
+      }
+    },
+    "description": {
+      "value": "Батько і син: Василь-Костянтин — син Костянтина Івановича від другого шлюбу з Олександрою Слуцькою. Син продовжив роль роду як православного магната-мецената (Острозька академія, Острозька Біблія).",
+      "display": "Батько і син: Василь-Костянтин — син Костянтина Івановича від другого шлюбу з Олександрою Слуцькою. Син продовжив роль роду як православного магната-мецената (Острозька академія, Острозька Біблія).",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-ostrogski-konstanty",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-ostrogski-konstanty",
+      "src-enwiki-ostrogski-wasyl",
+      "src-eou-ostrozkyi-kostiantyn"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "kostiantyn-ostrozkyi",
+    "to": "ivan-cheliadnin",
+    "type": "конфлікт",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-ukma-zatyliuk-orsha"
+        ]
+      },
+      "to": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-ukma-zatyliuk-orsha"
+        ]
+      }
+    },
+    "description": {
+      "value": "Битва під Оршею 8 вересня 1514 р. (після взяття Москвою Смоленська в липні 1514): литовсько-польське військо під командуванням великого гетьмана Острозького розбило московське військо Челядніна; Челяднін потрапив у полон. Оцінки чисельності армій дуже різняться — від ~10–12 тис. до 80 тис. з московського боку.",
+      "display": "Битва під Оршею 8 вересня 1514 р. (після взяття Москвою Смоленська в липні 1514): литовсько-польське військо під командуванням великого гетьмана Острозького розбило московське військо Челядніна; Челяднін потрапив у полон. Оцінки чисельності армій дуже різняться — від ~10–12 тис. до 80 тис. з московського боку.",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-orsha",
+        "src-ukma-zatyliuk-orsha"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-orsha",
+      "src-ukma-zatyliuk-orsha"
+    ],
+    "updated_at": "2026-12-02"
+  },
+  {
+    "from": "kostiantyn-ostrozkyi",
+    "to": "yurii-radzyvil",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      },
+      "to": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-orsha"
+        ]
+      }
+    },
+    "description": {
+      "value": "Битва під Оршею 1514 р.: Юрій Радзивіл командував частиною литовського війська під загальним проводом великого гетьмана Острозького.",
+      "display": "Битва під Оршею 1514 р.: Юрій Радзивіл командував частиною литовського війська під загальним проводом великого гетьмана Острозького.",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-orsha"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-orsha"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
