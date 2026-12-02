@@ -492,8 +492,8 @@
     },
     "to": {
       "value": "1657",
-      "display": "1657 (смерть Хмельницького; частина джерел — 1654)",
-      "precision": "disputed",
+      "display": "1657 (смерть Хмельницького)",
+      "precision": "exact",
       "confidence": "green",
       "sources": [
         "src-eou-cossack-polish-war",
