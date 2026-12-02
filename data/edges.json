@@ -861,5 +861,46 @@
       "src-enwiki-kulish"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "taras-shevchenko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1843",
+        "display": "1843",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kulish",
+          "src-enwiki-kulish"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружилися в Києві 1843–1845; це коло стало ядром Кирило-Мефодіївського братства. У 1860–70-х Куліш критикував Шевченка.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
