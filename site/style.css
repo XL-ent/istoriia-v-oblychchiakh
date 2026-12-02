@@ -359,3 +359,65 @@ html, body {
   fill: var(--bg);
   fill-opacity: 0.92;
 }
+
+/* ---------- Домени ---------- */
+.domain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.domain-chip .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--domain-color);
+}
+
+.domain-chip.active {
+  border-color: var(--domain-color);
+  background: color-mix(in srgb, var(--domain-color) 22%, transparent);
+}
+
+.domain-chip.unused {
+  opacity: 0.5;
+}
+
+.node-pie path {
+  stroke: #0f1216;
+  stroke-width: 1px;
+  pointer-events: none;
+}
+
+.node.filtered-out,
+.lifeline.filtered-out {
+  opacity: 0.15;
+}
+
+.link-group.filtered-out {
+  opacity: 0.08;
+}
+
+.card-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+
+.card-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  border: 1px solid var(--domain-color);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.card-domain .swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--domain-color);
+}

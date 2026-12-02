@@ -4,6 +4,7 @@
 
 const DATA_DIR = "../data/";
 
+// Кольори достовірності — лише для карток фактів, на графі не використовуються.
 const COLORS = {
   green: "#3ecf6a",
   yellow: "#e0b83e",
@@ -18,6 +19,10 @@ const HIDDEN_EDGE_TYPES = new Set(["сучасники"]);
 // Типи зв'язків, підпис яких видно завжди, навіть без фокусу.
 const ALWAYS_LABELED_TYPES = new Set(["родина"]);
 
+// Колір ребер на графі: нейтральний, щоб не конкурувати з кольорами доменів.
+const EDGE_COLOR = "#8a93a3";
+const NO_DOMAIN_COLOR = "#5b6272";
+
 const state = {
   persons: [],
   edges: [],
@@ -25,8 +30,8 @@ const state = {
   sources: [],
   sourcesById: new Map(),
   personsById: new Map(),
-  activeEpochs: new Set(),
-  activeTags: new Set(),
+  domains: [],          // data/domains.json: домени та теги, що до них ведуть
+  activeDomains: new Set(),
   focusId: null,      // людина, на якій зараз фокус (наведення або відкрита картка)
   pinnedFocusId: null, // фокус, закріплений кліком (поки відкрита картка)
   showEdgeLabels: false,
@@ -47,12 +52,25 @@ function isFieldFilled(field) {
 }
 
 async function loadData() {
-  const [persons, edges, epochs, sources] = await Promise.all([
+  const [persons, edges, epochs, sources, domains] = await Promise.all([
     fetch(DATA_DIR + "persons.json").then(r => r.json()),
     fetch(DATA_DIR + "edges.json").then(r => r.json()),
     fetch(DATA_DIR + "epochs.json").then(r => r.json()),
     fetch(DATA_DIR + "sources.json").then(r => r.json()),
+    fetch(DATA_DIR + "domains.json").then(r => r.json()),
   ]);
+  state.domains = domains;
+  // домени людини виводяться з її тегів (persons.json не змінюється)
+  const domainByTag = new Map();
+  domains.forEach(d => d.tags.forEach(t => domainByTag.set(t, d.id)));
+  persons.forEach(p => {
+    const ids = new Set();
+    (p.tags || []).forEach(t => { if (domainByTag.has(t)) ids.add(domainByTag.get(t)); });
+    // порядок — як у domains.json, щоб сектори в кружках ішли однаково
+    p.domains = domains.map(d => d.id).filter(id => ids.has(id));
+    const unmapped = (p.tags || []).filter(t => !domainByTag.has(t));
+    if (unmapped.length) console.warn(`Теги без домену (${p.id}):`, unmapped.join(", "));
+  });
   state.persons = persons;
   state.edges = edges.filter(e => !HIDDEN_EDGE_TYPES.has(e.type));
   state.epochs = epochs;
@@ -61,58 +79,24 @@ async function loadData() {
   state.personsById = new Map(persons.map(p => [p.id, p]));
 }
 
+// Кнопки доменів у лівій панелі. Увімкнений домен приглушує всіх, хто до нього не належить.
+// Кілька увімкнених доменів — показуємо тих, хто належить хоча б до одного.
 function buildFilters() {
-  const epochBox = document.getElementById("epoch-filters");
-  const epochById = new Map(state.epochs.map(e => [e.id, e]));
-  const usedEpochIds = new Set();
-  state.persons.forEach(p => (p.epochs || []).forEach(id => usedEpochIds.add(id)));
-
-  const epochList = state.epochs.filter(e => usedEpochIds.has(e.id));
-  // якщо ще нема персон із епохами, показуємо всі відомі епохи, щоб фільтр не був порожнім
-  const epochsToShow = epochList.length ? epochList : state.epochs;
-
-  epochsToShow.forEach(ep => {
+  const box = document.getElementById("domain-filters");
+  const used = new Set(state.persons.flatMap(p => p.domains));
+  state.domains.forEach(dom => {
     const chip = document.createElement("button");
-    chip.className = "chip";
-    chip.textContent = fieldDisplay(ep.name) || ep.id;
-    chip.dataset.id = ep.id;
+    chip.className = "chip domain-chip";
+    chip.style.setProperty("--domain-color", dom.color);
+    chip.innerHTML = `<span class="swatch"></span>${dom.name}`;
+    if (!used.has(dom.id)) chip.classList.add("unused");
     chip.addEventListener("click", () => {
-      if (state.activeEpochs.has(ep.id)) {
-        state.activeEpochs.delete(ep.id);
-        chip.classList.remove("active");
-      } else {
-        state.activeEpochs.add(ep.id);
-        chip.classList.add("active");
-      }
+      if (state.activeDomains.has(dom.id)) state.activeDomains.delete(dom.id);
+      else state.activeDomains.add(dom.id);
+      chip.classList.toggle("active", state.activeDomains.has(dom.id));
       applyFilters();
     });
-    epochBox.appendChild(chip);
-  });
-
-  const tagBox = document.getElementById("tag-filters");
-  const tagSet = new Set();
-  state.persons.forEach(p => (p.tags || []).forEach(t => tagSet.add(t)));
-  if (tagSet.size === 0) {
-    const note = document.createElement("div");
-    note.className = "empty-note";
-    note.textContent = "поки немає тегів у даних";
-    tagBox.appendChild(note);
-  }
-  [...tagSet].sort().forEach(tag => {
-    const chip = document.createElement("button");
-    chip.className = "chip";
-    chip.textContent = tag;
-    chip.addEventListener("click", () => {
-      if (state.activeTags.has(tag)) {
-        state.activeTags.delete(tag);
-        chip.classList.remove("active");
-      } else {
-        state.activeTags.add(tag);
-        chip.classList.add("active");
-      }
-      applyFilters();
-    });
-    tagBox.appendChild(chip);
+    box.appendChild(chip);
   });
 }
 
@@ -128,36 +112,25 @@ const Y = y => zt.applyY(y);
 const width = () => document.getElementById("graph-wrap").clientWidth;
 const height = () => document.getElementById("graph-wrap").clientHeight;
 
-function nodeColor(p) {
-  return COLORS[p.confidence] || COLORS.none;
-}
+const domainById = id => state.domains.find(d => d.id === id);
 
-function edgeColor(e) {
-  return COLORS[e.confidence] || COLORS.none;
+function edgeColor() {
+  return EDGE_COLOR;
 }
 
 function personMatchesFilters(p) {
-  if (state.activeEpochs.size > 0) {
-    const has = (p.epochs || []).some(id => state.activeEpochs.has(id));
-    if (!has) return false;
-  }
-  if (state.activeTags.size > 0) {
-    const has = (p.tags || []).some(t => state.activeTags.has(t));
-    if (!has) return false;
-  }
-  return true;
+  if (state.activeDomains.size === 0) return true;
+  return p.domains.some(id => state.activeDomains.has(id));
 }
 
+// Невідповідні фільтру люди не зникають, а сіріють (як при фокусі).
 function applyFilters() {
-  const visibleIds = new Set(state.persons.filter(personMatchesFilters).map(p => p.id));
-
-  nodeSel.style("display", d => visibleIds.has(d.id) ? null : "none");
-  lifelineSel.style("display", d => visibleIds.has(d.id) ? null : "none");
-  linkGroupSel.style("display", d => {
-    const fromId = typeof d.source === "object" ? d.source.id : d.source;
-    const toId = typeof d.target === "object" ? d.target.id : d.target;
-    return visibleIds.has(fromId) && visibleIds.has(toId) ? null : "none";
-  });
+  const inIds = new Set(state.persons.filter(personMatchesFilters).map(p => p.id));
+  const on = state.activeDomains.size > 0;
+  nodeSel.classed("filtered-out", d => on && !inIds.has(d.id));
+  lifelineSel.classed("filtered-out", d => on && !inIds.has(d.id));
+  linkGroupSel.classed("filtered-out", d =>
+    on && !(inIds.has(endpointId(d.source)) && inIds.has(endpointId(d.target))));
 }
 
 function initGraph() {
@@ -165,9 +138,9 @@ function initGraph() {
     .attr("width", width())
     .attr("height", height());
 
-  // наконечники стрілок для спрямованих зв'язків (directed: true), по одному на колір достовірності
+  // наконечник стрілки для спрямованих зв'язків (directed: true)
   const defs = svg.append("defs");
-  Object.entries({ ...COLORS }).forEach(([key, color]) => {
+  [["edge", EDGE_COLOR]].forEach(([key, color]) => {
     defs.append("marker")
       .attr("id", "arrow-" + key)
       .attr("viewBox", "0 -4 8 8")
@@ -219,10 +192,10 @@ function initGraph() {
 
   // тонка видима лінія
   linkGroup.append("line")
-    .attr("class", d => "link" + (d.confidence === "red" ? " confidence-red" : ""))
+    .attr("class", "link")
     .attr("stroke", d => edgeColor(d))
     .attr("stroke-width", 1.5)
-    .attr("marker-end", d => d.directed ? `url(#arrow-${COLORS[d.confidence] ? d.confidence : "none"})` : null);
+    .attr("marker-end", d => d.directed ? "url(#arrow-edge)" : null);
 
   // невидима широка лінія поверх - зручніша ціль для кліку мишкою
   linkGroup.append("line")
@@ -262,9 +235,18 @@ function initGraph() {
 
   nodeGroup.append("title").text(d => fieldDisplay(d.name) || d.id);
 
+  // кружок із секторів: по сектору на кожен домен людини
+  const arc = d3.arc().innerRadius(0).outerRadius(14);
   nodeGroup.append("circle")
     .attr("r", 14)
-    .attr("fill", d => nodeColor(d));
+    .attr("fill", d => d.domains.length ? domainById(d.domains[0]).color : NO_DOMAIN_COLOR);
+  nodeGroup.filter(d => d.domains.length > 1)
+    .append("g").attr("class", "node-pie")
+    .selectAll("path")
+    .data(d => d3.pie().value(1).sort(null)(d.domains))
+    .join("path")
+    .attr("d", arc)
+    .attr("fill", sl => domainById(sl.data).color);
 
   // ім'я в кілька рядків; уточнення в дужках (справжнє ім'я тощо) — у підказці та картці
   nodeGroup.append("text")
@@ -692,6 +674,10 @@ function showCard(p) {
   content.innerHTML = `
     <h2>${fieldDisplay(p.name) || p.id}${nameSup}</h2>
     <div class="card-sub">${confBadge(p.confidence)}${epochNames ? " · " + epochNames : ""}</div>
+    ${(p.domains || []).length ? `<div class="card-domains">${p.domains.map(id => {
+      const dom = domainById(id);
+      return `<span class="card-domain" style="--domain-color:${dom.color}"><span class="swatch"></span>${dom.name}</span>`;
+    }).join("")}</div>` : ""}
     ${renderCompactRow("", bornText, bornConf, bornSources, null)}
     ${renderCompactRow("", deathText, deathConf, deathSources, null)}
     ${renderField("обставини смерті", p.death_circumstances)}
