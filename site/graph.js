@@ -15,6 +15,9 @@ const COLORS = {
 // "сучасники" зайві: сучасність і так видно на хронології по лініях життя.
 const HIDDEN_EDGE_TYPES = new Set(["сучасники"]);
 
+// Типи зв'язків, підпис яких видно завжди, навіть без фокусу.
+const ALWAYS_LABELED_TYPES = new Set(["родина"]);
+
 const state = {
   persons: [],
   edges: [],
@@ -218,7 +221,7 @@ function initGraph() {
 
   // підпис типу зв'язку посередині ребра (родина, конфлікт, співпраця...)
   linkGroup.append("text")
-    .attr("class", "link-label")
+    .attr("class", d => "link-label" + (ALWAYS_LABELED_TYPES.has(d.type) ? " always" : ""))
     .attr("text-anchor", "middle")
     .attr("dy", -4)
     .text(d => (d.type || "").replace(/_/g, " "));

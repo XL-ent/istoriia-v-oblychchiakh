@@ -331,6 +331,7 @@ html, body {
   opacity: 0;
 }
 
+.link-label.always,
 .edge-labels-always .link-label,
 .has-focus .link-group.focused .link-label {
   opacity: 1;
