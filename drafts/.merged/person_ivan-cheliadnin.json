@@ -1,0 +1,169 @@
+{
+  "id": "ivan-cheliadnin",
+  "name": {
+    "value": "Ivan Cheliadnin",
+    "display": "Іван Андрійович Челяднін",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-cheliadnin",
+      "src-enwiki-orsha"
+    ]
+  },
+  "name_variants": [
+    "Ivan Andreyevich Chelyadnin",
+    "Иван Андреевич Челяднин"
+  ],
+  "born": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "died": {
+    "value": "1514",
+    "display": "1514 (за даними одного джерела)",
+    "precision": "approximate",
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-cheliadnin"
+    ]
+  },
+  "birth_place": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "death_place": {
+    "value": "Vilnius",
+    "display": "Вільно, у литовському полоні",
+    "precision": "exact",
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-cheliadnin"
+    ]
+  },
+  "death_circumstances": {
+    "value": null,
+    "display": null,
+    "precision": null,
+    "confidence": null,
+    "sources": []
+  },
+  "tags": [
+    "воєвода",
+    "боярин"
+  ],
+  "epochs": [
+    "lithuanian-ruthenian-state"
+  ],
+  "summary": {
+    "value": "Московський боярин, конюший при дворі Василя III. Головний московський воєвода в битві під Оршею 1514 р.; після поразки потрапив у литовський полон і помер у в'язниці у Вільні.",
+    "display": "Московський боярин, конюший при дворі Василя III. Головний московський воєвода в битві під Оршею 1514 р.; після поразки потрапив у литовський полон і помер у в'язниці у Вільні.",
+    "precision": "exact",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-cheliadnin",
+      "src-enwiki-orsha",
+      "src-ukma-zatyliuk-orsha"
+    ]
+  },
+  "roles": [
+    {
+      "title": {
+        "value": "конюший при дворі Василя III",
+        "display": "конюший при дворі Василя III",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-cheliadnin"
+        ]
+      },
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    {
+      "title": {
+        "value": "воєвода",
+        "display": "воєвода",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-cheliadnin"
+        ]
+      },
+      "from": {
+        "value": "1508",
+        "display": "1508",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-cheliadnin"
+        ]
+      },
+      "to": {
+        "value": "1509",
+        "display": "1509",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-cheliadnin"
+        ]
+      }
+    },
+    {
+      "title": {
+        "value": "головний воєвода московського війська під Оршею",
+        "display": "головний воєвода московського війська під Оршею",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-ukma-zatyliuk-orsha"
+        ]
+      },
+      "from": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-ukma-zatyliuk-orsha"
+        ]
+      },
+      "to": {
+        "value": "1514-09-08",
+        "display": "8 вересня 1514 (полон)",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-orsha",
+          "src-enwiki-cheliadnin"
+        ]
+      }
+    }
+  ],
+  "confidence": null,
+  "sources": [],
+  "updated_at": null,
+  "_meta": {
+    "requested_name": "Іван Челяднін",
+    "kind": "person"
+  }
+}
