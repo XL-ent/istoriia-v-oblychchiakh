@@ -695,5 +695,46 @@
       "src-enwiki-hrushevsky"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-pavlyk",
+    "to": "ivan-franko",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1878",
+        "display": "1878",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-pavlyk",
+          "src-eou-hromadskyi-druh"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Друзі ще студентами Львівського університету. Разом редагували «Громадського друга», «Дзвін», «Молот» (1878), разом заснували Радикальну партію (1890).",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-pavlyk",
+        "src-eou-hromadskyi-druh"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-pavlyk",
+      "src-eou-hromadskyi-druh"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
