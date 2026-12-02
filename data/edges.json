@@ -462,5 +462,43 @@
       "src-eou-ostroh-press"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "ivan-franko",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Франко — учень і послідовник Драгоманова, листувалися (два томи листування). Переслідування в Галичині зазнали саме «драгоманівці».",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-drahomanov",
+        "src-enwiki-drahomanov"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-drahomanov",
+      "src-enwiki-drahomanov"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
