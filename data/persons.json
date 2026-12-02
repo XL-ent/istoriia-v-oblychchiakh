@@ -2719,5 +2719,123 @@
       "src-eou-cyril-methodius"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "panteleimon-kulish",
+    "name": {
+      "value": "Panteleimon Kulish",
+      "display": "Пантелеймон Куліш",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1819-08-08",
+      "display": "8 серпня 1819 (en.wiki — 7 серпня)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "died": {
+      "value": "1897-02-14",
+      "display": "14 лютого 1897",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "birth_place": {
+      "value": "Voronizh, Chernihiv gubernia",
+      "display": "м. Вороніж, Чернігівська губернія",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "death_place": {
+      "value": "Motronivka",
+      "display": "хутір Мотронівка",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "історик",
+      "етнограф",
+      "перекладач",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Письменник, історик, етнограф і перекладач. Автор роману «Чорна рада» (1857) і правопису «кулішівка». Належав до Кирило-Мефодіївського братства.",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співробітник журналу «Основа»",
+          "display": "у журналі «Основа»",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        },
+        "from": {
+          "value": "1860",
+          "display": "1860",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        },
+        "to": {
+          "value": "1862",
+          "display": "1862",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kulish"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-02"
   }
 ]
