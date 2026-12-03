@@ -552,7 +552,9 @@ body.sidebar-collapsed #sidebar { display: none; }
     top: auto;
     bottom: 8px;
     width: auto;
-    max-height: 60%;
+    max-height: 40vh;
+    max-height: 40dvh;
+    overscroll-behavior: contain;
     z-index: 25;
   }
 }
