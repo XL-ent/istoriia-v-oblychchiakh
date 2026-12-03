@@ -39,6 +39,7 @@ DATA_FILES = {
     "epoch": "epochs.json",
     "work": "works.json",
     "event": "events.json",
+    "group": "groups.json",
 }
 
 
@@ -56,6 +57,7 @@ def load_refs() -> dict:
         "persons": {p.get("id") for p in _load("persons.json")},
         "sources": {s.get("id") for s in _load("sources.json")},
         "domains": {d.get("id") for d in _load("domains.json")},
+        "events": {e.get("id") for e in _load("events.json")},
     }
 
 
@@ -143,6 +145,16 @@ def check_references(draft: dict, kind: str, refs: dict) -> list[str]:
         for end in ("from", "to"):
             if draft.get(end) and draft[end] not in refs["persons"]:
                 errors.append(f"{end}: людини {draft[end]!r} немає в persons.json")
+    if kind == "group":
+        for d in draft.get("domains") or []:
+            if d not in refs["domains"]:
+                errors.append(f"domains: домену {d!r} немає в domains.json")
+        for i, m in enumerate(draft.get("members") or []):
+            if m.get("person") not in refs["persons"]:
+                errors.append(f"members[{i}].person: людини {m.get('person')!r} немає в persons.json")
+        for ev in draft.get("events") or []:
+            if ev not in refs.get("events", set()):
+                errors.append(f"events: події {ev!r} немає в events.json")
     if kind == "event":
         for d in draft.get("domains") or []:
             if d not in refs["domains"]:
@@ -179,6 +191,11 @@ def validate_draft(draft: dict, kind: str | None = None, refs: dict | None = Non
             errors.append("to: обов'язковий")
         if not draft.get("type"):
             errors.append("type: обов'язковий")
+    elif kind == "group":
+        if not draft.get("id"):
+            errors.append("id: обов'язковий (slug)")
+        if not draft.get("members"):
+            errors.append("members: потрібен хоча б один учасник")
     elif kind == "epoch":
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")

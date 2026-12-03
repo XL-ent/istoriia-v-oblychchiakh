@@ -238,6 +238,19 @@ CONTENT_FIELD_PATHS: dict[str, list[tuple]] = {
         ("summary",),
         ("impacts", "*", "description"),
     ],
+    # об'єднання: братство, товариство, партія — люди в групі на період
+    "group": [
+        ("name",),
+        ("from",),
+        ("to",),
+        ("place",),
+        ("goal",),
+        ("documents", "*"),
+        ("members", "*", "role"),
+        ("other_members",),
+        ("end",),
+        ("legacy",),
+    ],
 }
 
 # Типи впливу події на людину (погоджено з Михайлом 2026-12-02).
