@@ -1097,5 +1097,73 @@
       "src-enwiki-mikhnovsky"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "id": "kuindzhi-museum-strike-2022",
+    "name": {
+      "value": "Kuindzhi museum strike",
+      "display": "Удар по музею Куїнджі в Маріуполі",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-kuindzhi-museum",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "from": {
+      "value": "2022-03-21",
+      "display": "21 березня 2022",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-kuindzhi-museum",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "culture"
+    ],
+    "summary": {
+      "value": "Російський авіаудар пошкодив Маріупольський художній музей імені Куїнджі (відкритий 2010). Експозицію заздалегідь перенесли в підвал, але три оригінали Куїнджі потім вивезла Росія; їхнє місцеперебування невідоме. Значна частина збірки згоріла в сусідньому краєзнавчому музеї",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-kuindzhi-museum",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "arkhyp-kuindzhi",
+        "kind": "творчість",
+        "description": {
+          "value": "Три його оригінали з маріупольського музею вивезла Росія; де вони зараз — невідомо",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-kuindzhi-museum",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-03",
+    "_meta": {
+      "kind": "event"
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-kuindzhi-museum",
+      "src-enwiki-kuindzhi"
+    ]
   }
 ]

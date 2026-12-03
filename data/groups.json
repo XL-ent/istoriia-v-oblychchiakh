@@ -163,5 +163,104 @@
       "src-enwiki-cyril-methodius"
     ],
     "updated_at": "2026-12-03"
+  },
+  {
+    "id": "kuindzhi-society",
+    "name": {
+      "value": "Kuindzhi Society",
+      "display": "Товариство художників імені Куїнджі",
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "from": {
+      "value": "1909",
+      "display": "1909",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "to": {
+      "value": "1930",
+      "display": "1930",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi"
+      ]
+    },
+    "place": {
+      "value": "Санкт-Петербург",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi"
+      ]
+    },
+    "domains": [
+      "culture"
+    ],
+    "goal": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "documents": [],
+    "members": [
+      {
+        "person": "arkhyp-kuindzhi",
+        "role": {
+          "value": "ініціатор за en.wiki; Encyclopedia of Ukraine пише, що товариство утворила група художників",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      }
+    ],
+    "other_members": {
+      "value": "Учні його пейзажної майстерні: Аркадій Рилов, Микола Реріх, Костянтин Богаєвський та інші (склад товариства джерела детально не наводять)",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "end": {
+      "value": "Існувало до 1930 року",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi"
+      ]
+    },
+    "events": [],
+    "legacy": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "updated_at": "2026-12-03",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kuindzhi",
+      "src-enwiki-kuindzhi"
+    ]
   }
 ]

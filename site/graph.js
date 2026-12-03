@@ -714,7 +714,7 @@ function showGroupCard(gr) {
     ${docs ? `<div class="card-section">програмні тексти</div>${docs}` : ""}
     ${members ? `<div class="card-section">учасники на дошці</div>${members}` : ""}
     ${others}
-    ${(evHtml || isFieldFilled(gr.end)) ? `<div class="card-section">розгром і наслідки</div>${renderField("", gr.end)}${evHtml}` : ""}
+    ${(evHtml || isFieldFilled(gr.end)) ? `<div class="card-section">кінець і наслідки</div>${renderField("", gr.end)}${evHtml}` : ""}
     ${renderField("значення", gr.legacy)}
     ${renderSourcesFooter()}
   `;
