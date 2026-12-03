@@ -151,10 +151,11 @@ def work_template(id_: str | None = None) -> dict:
         "id": id_,
         "title": labeled_field(),
         "year": labeled_field(),
-        "type": None,
-        "author_id": None,
+        "type": None,  # поема, роман, стаття, журнал...
+        "authors": [],  # [{person, role}] — автор(и), редактор, співзасновник
         "text_url": None,
         "summary": labeled_field(),
+        "mentions": [],  # [{person, note: мічене поле}] — кого твір згадує або хто долучився
         "confidence": None,
         "sources": [],
         "updated_at": None,
@@ -230,6 +231,7 @@ CONTENT_FIELD_PATHS: dict[str, list[tuple]] = {
         ("title",),
         ("year",),
         ("summary",),
+        ("mentions", "*", "note"),
     ],
     "event": [
         ("name",),

@@ -1,1 +1,277 @@
-[]
+[
+  {
+    "id": "hromadskyi-druh",
+    "title": {
+      "value": "«Громадський друг»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-hromadskyi-druh",
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "year": {
+      "value": "1878",
+      "display": "1878",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hromadskyi-druh",
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "type": "журнал",
+    "authors": [
+      {
+        "person": "mykhailo-pavlyk",
+        "role": "редактор"
+      },
+      {
+        "person": "ivan-franko",
+        "role": "співзасновник"
+      }
+    ],
+    "summary": {
+      "value": "Радикальний політично-літературний журнал у Львові, друкований «драгоманівкою». Вийшло лише два числа, обидва конфіскувала австрійська влада; далі Франко й Павлик видали збірники «Дзвін» і «Молот»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-hromadskyi-druh",
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "mentions": [
+      {
+        "person": "mykhailo-drahomanov",
+        "note": {
+          "value": "допомагав виданню",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hromadskyi-druh"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hromadskyi-druh",
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ],
+    "updated_at": "2026-12-03"
+  },
+  {
+    "id": "kameniari",
+    "title": {
+      "value": "«Каменярі»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "year": {
+      "value": "1878",
+      "display": "1878",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-franko"
+      ]
+    },
+    "type": "поема",
+    "authors": [
+      {
+        "person": "ivan-franko",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Політичний вірш, що став патріотичним гімном",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-franko"
+      ]
+    },
+    "mentions": [],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ],
+    "updated_at": "2026-12-03"
+  },
+  {
+    "id": "boryslav-smiietsia",
+    "title": {
+      "value": "«Борислав сміється»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "year": {
+      "value": "1881",
+      "display": "1881–1882",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "type": "роман",
+    "authors": [
+      {
+        "person": "ivan-franko",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Соціальний роман про робітників Борислава і перші форми їхньої боротьби",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ],
+    "updated_at": "2026-12-03"
+  },
+  {
+    "id": "lesia-ukrainka-article",
+    "title": {
+      "value": "«Леся Українка»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-ifranko-lesja-ukrajinka"
+      ]
+    },
+    "year": {
+      "value": "1898",
+      "display": "1898",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-ifranko-lesja-ukrajinka"
+      ]
+    },
+    "type": "стаття",
+    "authors": [
+      {
+        "person": "ivan-franko",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Розбір поезії Лесі Українки в «Літературно-науковому віснику»: «ся хора, слабосильна дівчина – трохи чи не одинокий мужчина на всю новочасну соборну Україну»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-ifranko-lesja-ukrajinka"
+      ]
+    },
+    "mentions": [
+      {
+        "person": "lesia-ukrainka",
+        "note": {
+          "value": "головна тема статті: Франко ставить її поезію найвище в тогочасній Україні",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-ifranko-lesja-ukrajinka"
+          ]
+        }
+      },
+      {
+        "person": "mykhailo-drahomanov",
+        "note": {
+          "value": "згаданий як її дядько й «незабутній сівач живих і широких ідей»",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-ifranko-lesja-ukrajinka"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-ifranko-lesja-ukrajinka"
+    ],
+    "updated_at": "2026-12-03"
+  },
+  {
+    "id": "moisei",
+    "title": {
+      "value": "«Мойсей»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "year": {
+      "value": "1905",
+      "display": "1905",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "type": "поема",
+    "authors": [
+      {
+        "person": "ivan-franko",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "На біблійному сюжеті — конфлікт провідника і народу та ідеал служіння своєму народові",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ],
+    "updated_at": "2026-12-03"
+  }
+]

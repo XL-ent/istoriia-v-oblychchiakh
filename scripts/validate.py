@@ -145,6 +145,13 @@ def check_references(draft: dict, kind: str, refs: dict) -> list[str]:
         for end in ("from", "to"):
             if draft.get(end) and draft[end] not in refs["persons"]:
                 errors.append(f"{end}: людини {draft[end]!r} немає в persons.json")
+    if kind == "work":
+        for i, a in enumerate(draft.get("authors") or []):
+            if a.get("person") not in refs["persons"]:
+                errors.append(f"authors[{i}].person: людини {a.get('person')!r} немає в persons.json")
+        for i, m in enumerate(draft.get("mentions") or []):
+            if m.get("person") not in refs["persons"]:
+                errors.append(f"mentions[{i}].person: людини {m.get('person')!r} немає в persons.json")
     if kind == "group":
         for d in draft.get("domains") or []:
             if d not in refs["domains"]:
@@ -202,6 +209,8 @@ def validate_draft(draft: dict, kind: str | None = None, refs: dict | None = Non
     elif kind == "work":
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")
+        if not draft.get("authors"):
+            errors.append("authors: потрібен хоча б один автор")
     elif kind == "event":
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")
