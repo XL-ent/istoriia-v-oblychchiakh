@@ -573,3 +573,27 @@ body.sidebar-collapsed #sidebar { display: none; }
 .has-group .lifeline:not(.in-group) { opacity: 0.2; }
 .has-group .link-group { opacity: 0.15; }
 .card-person-link, .card-event-link { color: inherit; text-decoration: underline dotted; }
+
+/* --- Твори: значки на лінії життя автора ----------------------------- */
+.work { cursor: pointer; }
+.work rect { fill: var(--bg, #0f1216); stroke: #e6e9ef; stroke-width: 1.2; }
+.work line { stroke: #e6e9ef; stroke-width: 1; }
+.work:hover rect, .work.active rect { fill: #e6e9ef; }
+.work:hover line, .work.active line { stroke: var(--bg, #0f1216); }
+.work-label {
+  fill: var(--text-dim);
+  font-size: 10px;
+  paint-order: stroke;
+  stroke: var(--bg, #0f1216);
+  stroke-width: 3px;
+  pointer-events: none;
+  /* назви творів видно лише при наведенні, у фокусі автора або для вибраного твору */
+  opacity: 0;
+}
+.work.active .work-label, .work:hover .work-label, .work.author-focused .work-label { fill: #e6e9ef; opacity: 1; }
+.work-links path { fill: none; stroke: #e6e9ef; stroke-width: 1.3; stroke-dasharray: 3 3; opacity: 0.8; }
+.has-work .node:not(.in-work),
+.has-work .lifeline:not(.in-work) { opacity: 0.2; }
+.has-work .link-group { opacity: 0.12; }
+.has-work .work:not(.active) { opacity: 0.35; }
+.card-work-link { color: inherit; text-decoration: underline dotted; }

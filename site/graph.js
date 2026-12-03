@@ -35,6 +35,7 @@ const state = {
   events: [],           // data/events.json
   showEvents: true,
   showGroups: true,
+  showWorks: false, // значки творів на графі вимкнені за замовчуванням: на головному графі їх стане забагато
   activeEventId: null,  // подія-прожектор: її вплив показано стрілками
   focusId: null,      // людина, на якій зараз фокус (наведення або відкрита картка)
   pinnedFocusId: null, // фокус, закріплений кліком (поки відкрита картка)
@@ -56,7 +57,7 @@ function isFieldFilled(field) {
 }
 
 async function loadData() {
-  const [persons, edges, epochs, sources, domains, events, groups] = await Promise.all([
+  const [persons, edges, epochs, sources, domains, events, groups, works] = await Promise.all([
     fetch(DATA_DIR + "persons.json", { cache: "no-cache" }).then(r => r.json()),
     fetch(DATA_DIR + "edges.json", { cache: "no-cache" }).then(r => r.json()),
     fetch(DATA_DIR + "epochs.json", { cache: "no-cache" }).then(r => r.json()),
@@ -66,7 +67,10 @@ async function loadData() {
     fetch(DATA_DIR + "events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
     // об'єднання (братства, товариства, партії) — теж необов'язкові
     fetch(DATA_DIR + "groups.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
+    // твори (поеми, романи, статті, журнали) — теж необов'язкові
+    fetch(DATA_DIR + "works.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
+  state.works = works;
   state.events = events;
   state.groups = groups;
   state.domains = domains;
@@ -111,7 +115,7 @@ function buildFilters() {
 }
 
 let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
-let groupLayer;
+let groupLayer, worksLayer, workLinkLayer;
 let timelineLayer, headerLayer, impactLayer, lifelineSel, timeScale, zoomBehavior;
 
 // Смисловий зум: колесо миші розсуває ВІДСТАНІ між людьми, а кружки й текст
@@ -251,6 +255,25 @@ function initGraph() {
     .data(nodes)
     .join("line")
     .attr("class", "lifeline");
+
+  // твори: позначки на лінії життя автора в рік твору (лише в хронології)
+  workLinkLayer = g.append("g").attr("class", "work-links");
+  const workMarks = [];
+  (state.works || []).forEach(w => (w.authors || []).forEach((a, i) => {
+    if (state.personsById.has(a.person)) workMarks.push({ work: w, person: a.person, primary: i === 0 });
+  }));
+  worksLayer = g.append("g").attr("class", "works");
+  const wm = worksLayer.selectAll("g.work")
+    .data(workMarks)
+    .join("g")
+    .attr("class", "work")
+    .on("click", (event, d) => { event.stopPropagation(); selectWork(d.work); });
+  wm.append("title").text(d => `${fieldDisplay(d.work.title)}, ${fieldDisplay(d.work.year)}`);
+  wm.append("rect").attr("x", -5).attr("y", -6).attr("width", 10).attr("height", 12).attr("rx", 1.5);
+  wm.append("line").attr("x1", -2).attr("x2", 3).attr("y1", -2).attr("y2", -2);
+  wm.append("line").attr("x1", -2).attr("x2", 3).attr("y1", 1).attr("y2", 1);
+  wm.append("text").attr("class", "work-label").attr("transform", "translate(3,-9) rotate(-55)")
+    .text(d => fieldDisplay(d.work.title));
 
   const nodeGroup = g.append("g")
     .attr("class", "nodes")
@@ -464,7 +487,132 @@ function render() {
   nodeSel.attr("transform", d => `translate(${X(d.x)},${Y(d.y)})`);
   updateGroupHulls();
   updateLifelines();
+  updateWorkMarks();
   updateImpactArrows();
+}
+
+// ---------------------------------------------------------------------------
+// Твори
+
+function updateWorkMarks() {
+  if (!worksLayer) return;
+  const on = state.layout === "timeline" && timeScale && state.showWorks;
+  worksLayer.attr("display", on ? null : "none");
+  workLinkLayer.attr("display", on ? null : "none");
+  if (!on) return;
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  // твори одного автора, що падають майже в ту саму точку, розсуваємо вправо (мін. 14 px)
+  const marks = [];
+  worksLayer.selectAll("g.work").each(function (d) {
+    const n = nodesById.get(d.person);
+    const y0 = parseYear(d.work.year);
+    if (!n || y0 == null) { d3.select(this).attr("display", "none"); return; }
+    d.sx = X(timeScale.toX(y0)); d.sy = Y(n.y);
+    marks.push([this, d]);
+  });
+  marks.sort((a, b) => a[1].person.localeCompare(b[1].person) || a[1].sx - b[1].sx);
+  marks.forEach(([el, d], i) => {
+    const prev = i > 0 ? marks[i - 1][1] : null;
+    if (prev && prev.person === d.person && d.sx - prev.sx < 14) d.sx = prev.sx + 14;
+    d3.select(el).attr("display", null).attr("transform", `translate(${d.sx},${d.sy})`);
+  });
+  updateWorkLinks();
+}
+
+function updateWorkLinks() {
+  const w = state.activeWorkId && (state.works || []).find(x => x.id === state.activeWorkId);
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  const markNode = w ? worksLayer.selectAll("g.work").filter(d => d.work.id === w.id && d.primary).node() : null;
+  const mark = markNode ? d3.select(markNode).datum() : null;
+  const targets = !w || !mark ? [] : [
+    ...(w.authors || []).slice(1).map(a => ({ person: a.person, kind: a.role })),
+    ...(w.mentions || []).map(m => ({ person: m.person, kind: "згадує" })),
+  ].filter(t => nodesById.has(t.person));
+  workLinkLayer.selectAll("path")
+    .data(targets, t => t.person)
+    .join("path")
+    .attr("d", t => {
+      const n = nodesById.get(t.person);
+      const x1 = X(n.x), y1 = Y(n.y);
+      const mx = (mark.sx + x1) / 2, my = Math.min(mark.sy, y1) - 40;
+      return `M${mark.sx},${mark.sy} Q${mx},${my} ${x1},${y1}`;
+    });
+}
+
+function workIds(w) {
+  return new Set([...(w.authors || []), ...(w.mentions || [])].map(x => x.person));
+}
+
+function selectWork(w) {
+  clearSelection();
+  state.activeWorkId = w.id;
+  const ids = workIds(w);
+  document.getElementById("graph").classList.add("has-work");
+  worksLayer.selectAll("g.work").classed("active", d => d.work.id === w.id);
+  nodeSel.classed("in-work", d => ids.has(d.id));
+  lifelineSel.classed("in-work", d => ids.has(d.id));
+  updateWorkLinks();
+  showWorkCard(w);
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  revealFromCard([...ids].map(id => nodesById.get(id)).filter(Boolean).map(n => X(n.x)));
+}
+
+function clearWorkSelection() {
+  if (!worksLayer) return;
+  state.activeWorkId = null;
+  document.getElementById("graph").classList.remove("has-work");
+  worksLayer.selectAll("g.work").classed("active", false);
+  nodeSel.classed("in-work", false);
+  lifelineSel.classed("in-work", false);
+  updateWorkLinks();
+}
+
+function worksOf(personId) {
+  return (state.works || [])
+    .filter(w => (w.authors || []).some(a => a.person === personId))
+    .sort((a, b) => String(a.year.value).localeCompare(String(b.year.value)));
+}
+
+function worksMentioning(personId) {
+  return (state.works || []).filter(w => (w.mentions || []).some(m => m.person === personId));
+}
+
+function workLink(w) {
+  return `<a href="#" class="card-work-link" data-work="${w.id}">${fieldDisplay(w.title)}</a>`;
+}
+
+function bindCardLinks(content) {
+  content.querySelectorAll(".card-person-link").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const n = simulation.nodes().find(n => n.id === a.dataset.person);
+    if (n) selectPerson(n);
+  }));
+  content.querySelectorAll(".card-work-link").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const w = (state.works || []).find(x => x.id === a.dataset.work);
+    if (w) selectWork(w);
+  }));
+}
+
+function showWorkCard(w) {
+  const card = document.getElementById("card");
+  const content = document.getElementById("card-content");
+  resetSourceRefs();
+  const authors = (w.authors || []).map(a =>
+    `<div class="field-row plain"><span class="field-label">${a.role || "автор"}</span> <span class="field-value"><b>${personLink(a.person)}</b></span></div>`).join("");
+  const mentions = (w.mentions || []).map(m =>
+    renderCompactRow("", `<b>${personLink(m.person)}</b>: ${fieldDisplay(m.note)}`, m.note.confidence, m.note.sources, null)).join("");
+  content.innerHTML = `
+    <h2>${fieldDisplay(w.title)}${srcSup(w.title.sources)}</h2>
+    <div class="card-sub">${confBadge(w.confidence)} · твір${w.type ? " · " + w.type : ""}</div>
+    ${renderCompactRow("рік", fieldDisplay(w.year), w.year.confidence, w.year.sources, null)}
+    ${authors}
+    ${renderField("про що", w.summary)}
+    ${mentions ? `<div class="card-section">пов'язані люди</div>${mentions}` : ""}
+    ${renderSourcesFooter()}
+  `;
+  bindCardLinks(content);
+  card.classList.add("visible");
 }
 
 // ---------------------------------------------------------------------------
@@ -763,6 +911,7 @@ function clearPersonFocus() {
 }
 
 function clearSelection() {
+  clearWorkSelection();
   clearGroupSelection();
   clearEventSpotlight();
   clearPersonFocus();
@@ -783,6 +932,7 @@ function revealFromCard(screenXs) {
 }
 
 function selectPerson(d) {
+  clearWorkSelection();
   clearGroupSelection();
   clearEventSpotlight();
   state.pinnedFocusId = d.id;
@@ -792,6 +942,7 @@ function selectPerson(d) {
 }
 
 function selectEdge(d) {
+  clearWorkSelection();
   clearGroupSelection();
   clearEventSpotlight();
   clearPersonFocus();
@@ -800,6 +951,7 @@ function selectEdge(d) {
 
 function toggleEvent(id) {
   if (state.activeEventId === id) { clearSelection(); return; }
+  clearWorkSelection();
   clearGroupSelection();
   clearPersonFocus();
   state.activeEventId = id;
@@ -1042,6 +1194,16 @@ function showCard(p) {
         null)).join("")
     : "";
 
+  // твори людини і твори, що про неї згадують
+  const own = worksOf(p.id), about = worksMentioning(p.id);
+  const worksHtml = (own.length || about.length) ? `<div class="card-section-title">твори</div>` +
+    own.map(w => renderCompactRow(fieldDisplay(w.year), `${workLink(w)}${w.type ? ` <span class="precision-tag">${w.type}</span>` : ""}`, w.confidence, [], null)).join("") +
+    (about.length ? `<div class="field-row plain"><span class="field-label">згадують</span> <span class="field-value">${about.map(w => {
+      const a = (w.authors || [])[0];
+      return `${workLink(w)}${a ? " — " + personLink(a.person) : ""}`;
+    }).join("; ")}</span></div>` : "")
+    : "";
+
   const epochNames = (p.epochs || []).map(id => {
     const ep = state.epochs.find(e => e.id === id);
     return ep ? fieldDisplay(ep.name) : id;
@@ -1062,9 +1224,11 @@ function showCard(p) {
     ${renderField("опис", p.summary)}
     ${rolesHtml}
     ${factsHtml}
+    ${worksHtml}
     ${(p.tags || []).length ? `<div class="field-row plain"><span class="field-label">теги</span> <span class="field-value">${p.tags.join(", ")}</span></div>` : ""}
     ${renderSourcesFooter()}
   `;
+  bindCardLinks(content);
   card.classList.add("visible");
 }
 
@@ -1110,6 +1274,13 @@ document.getElementById("events-toggle").addEventListener("click", ev => {
   drawTimelineAxis();
 });
 
+document.getElementById("works-toggle").addEventListener("click", ev => {
+  state.showWorks = !state.showWorks;
+  ev.currentTarget.classList.toggle("active", state.showWorks);
+  if (!state.showWorks && state.activeWorkId) clearSelection();
+  updateWorkMarks();
+});
+
 document.getElementById("groups-toggle").addEventListener("click", ev => {
   state.showGroups = !state.showGroups;
   ev.currentTarget.classList.toggle("active", state.showGroups);
@@ -1144,6 +1315,7 @@ function endpointId(end) {
 function setFocus(id) {
   state.focusId = id;
   if (!nodeSel) return;
+  if (worksLayer) worksLayer.selectAll("g.work").classed("author-focused", d => !!id && d.person === id);
   const svgEl = document.getElementById("graph");
   if (!id) {
     svgEl.classList.remove("has-focus");
