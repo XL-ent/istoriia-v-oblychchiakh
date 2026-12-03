@@ -273,5 +273,95 @@
       "src-enwiki-franko"
     ],
     "updated_at": "2026-12-03"
+  },
+  {
+    "id": "ukrainska-nich",
+    "title": {
+      "value": "«Українська ніч»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi"
+      ]
+    },
+    "year": {
+      "value": "1876",
+      "display": "1876",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi"
+      ]
+    },
+    "type": "картина",
+    "authors": [
+      {
+        "person": "arkhyp-kuindzhi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Український нічний пейзаж",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi"
+      ]
+    },
+    "mentions": [],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kuindzhi"
+    ],
+    "updated_at": "2026-12-03"
+  },
+  {
+    "id": "misiachna-nich-na-dnipri",
+    "title": {
+      "value": "«Місячна ніч на Дніпрі»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "year": {
+      "value": "1880",
+      "display": "1880",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "type": "картина",
+    "authors": [
+      {
+        "person": "arkhyp-kuindzhi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Найвідоміша картина Куїнджі: місячне світло над Дніпром",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-kuindzhi",
+      "src-enwiki-kuindzhi"
+    ],
+    "updated_at": "2026-12-03"
   }
 ]

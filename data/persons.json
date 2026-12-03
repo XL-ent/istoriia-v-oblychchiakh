@@ -4704,5 +4704,288 @@
       "src-enwiki-kulish"
     ],
     "updated_at": "2026-12-03"
+  },
+  {
+    "id": "arkhyp-kuindzhi",
+    "name": {
+      "value": "Arkhyp Kuindzhi",
+      "display": "Архип Іванович Куїнджі",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "name_variants": [
+      "Архип Куїнджі"
+    ],
+    "born": {
+      "value": "1841-01",
+      "display": "січень 1841 або 1842",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "died": {
+      "value": "1910-07-24",
+      "display": "24 липня 1910",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "birth_place": {
+      "value": "Маріуполь",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "death_place": {
+      "value": "Санкт-Петербург",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "художник"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Художник-пейзажист грецького походження з Маріуполя; автор «Місячної ночі на Дніпрі» та українських пейзажів; керівник пейзажної майстерні Академії мистецтв; з його ініціативи виникло Товариство художників, назване його іменем",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "дійсний член Академії мистецтв",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "from": {
+          "value": "1893",
+          "display": "1893",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      },
+      {
+        "title": {
+          "value": "керівник пейзажної майстерні Академії мистецтв",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "from": {
+          "value": "1894",
+          "display": "1894",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "to": {
+          "value": "1897",
+          "display": "1897",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1841",
+          "display": "1841",
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Рік народження спірний: Encyclopedia of Ukraine — січень 1842, en.wiki за архівними знахідками — 1841",
+          "display": "Рік народження спірний: Encyclopedia of Ukraine — січень 1842, en.wiki за архівними знахідками — 1841",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1868",
+          "display": "1868",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Почав навчання в Петербурзькій академії мистецтв; згодом приєднався до передвижників",
+          "display": "Почав навчання в Петербурзькій академії мистецтв; згодом приєднався до передвижників",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1880",
+          "display": "1880",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Написав «Місячну ніч на Дніпрі»",
+          "display": "Написав «Місячну ніч на Дніпрі»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1897",
+          "display": "1897",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Звільнений з Академії за підтримку студентського протесту",
+          "display": "Звільнений з Академії за підтримку студентського протесту",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1909",
+          "display": "1909",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Створено Товариство художників, згодом назване його іменем; за en.wiki — з ініціативи Куїнджі",
+          "display": "Створено Товариство художників, згодом назване його іменем; за en.wiki — з ініціативи Куїнджі",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "2022-03-21",
+          "display": "21 березня 2022",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-kuindzhi",
+            "src-enwiki-kuindzhi-museum"
+          ]
+        },
+        "text": {
+          "value": "Російський авіаудар пошкодив Маріупольський художній музей його імені; три оригінали Куїнджі вивезла Росія",
+          "display": "Російський авіаудар пошкодив Маріупольський художній музей його імені; три оригінали Куїнджі вивезла Росія",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-kuindzhi",
+            "src-enwiki-kuindzhi-museum"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-03",
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kuindzhi",
+      "src-enwiki-kuindzhi",
+      "src-enwiki-kuindzhi-museum"
+    ]
   }
 ]

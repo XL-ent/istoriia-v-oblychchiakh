@@ -406,5 +406,23 @@
     "url": "https://www.encyclopediaofukraine.com/pages/U/K/UkrainkaLesia.htm",
     "title": "Encyclopedia of Ukraine — Ukrainka, Lesia",
     "accessed": "2026-12-03"
+  },
+  {
+    "id": "src-eou-kuindzhi",
+    "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CK%5CU%5CKuindzhiArkhyp.htm",
+    "title": "Encyclopedia of Ukraine — Kuindzhi, Arkhyp",
+    "accessed": "2026-12-03"
+  },
+  {
+    "id": "src-enwiki-kuindzhi",
+    "url": "https://en.wikipedia.org/wiki/Arkhip_Kuindzhi",
+    "title": "Wikipedia (EN) — Arkhip Kuindzhi",
+    "accessed": "2026-12-03"
+  },
+  {
+    "id": "src-enwiki-kuindzhi-museum",
+    "url": "https://en.wikipedia.org/wiki/Kuindzhi_Art_Museum",
+    "title": "Wikipedia (EN) — Kuindzhi Art Museum",
+    "accessed": "2026-12-03"
   }
 ]
