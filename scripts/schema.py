@@ -71,6 +71,14 @@ def role_template() -> dict:
     }
 
 
+def fact_template() -> dict:
+    """Ключовий факт біографії: коли (мічене поле) + що сталося (мічене поле)."""
+    return {
+        "when": labeled_field(),
+        "text": labeled_field(),
+    }
+
+
 def person_template(id_: str | None = None, requested_name: str | None = None) -> dict:
     """Порожній каркас чернетки Person. Без вигаданих значень."""
     return {
@@ -86,6 +94,7 @@ def person_template(id_: str | None = None, requested_name: str | None = None) -
         "epochs": [],
         "summary": labeled_field(),
         "roles": [],
+        "facts": [],  # ключові факти: [{when, text}], див. fact_template()
         "confidence": None,  # обчислюється автоматично merge.py, вручну не редагувати
         "sources": [],  # автоматично зведений список джерел по всіх полях
         "updated_at": None,
@@ -203,6 +212,8 @@ CONTENT_FIELD_PATHS: dict[str, list[tuple]] = {
         ("roles", "*", "title"),
         ("roles", "*", "from"),
         ("roles", "*", "to"),
+        ("facts", "*", "when"),
+        ("facts", "*", "text"),
     ],
     "edge": [
         ("period", "from"),

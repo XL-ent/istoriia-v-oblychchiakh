@@ -174,12 +174,196 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1891",
+          "display": "1891",
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Братство тарасівців: за Encyclopedia of Ukraine — один з ініціаторів, за en.wiki — згодом його ідеолог",
+          "display": "Братство тарасівців: за Encyclopedia of Ukraine — один з ініціаторів, за en.wiki — згодом його ідеолог",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1895",
+          "display": "1895",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Закінчив юридичний факультет Київського університету",
+          "display": "Закінчив юридичний факультет Київського університету",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-esu"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Переїхав до Харкова, адвокатська практика",
+          "display": "Переїхав до Харкова, адвокатська практика",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1917-03",
+          "display": "березень 1917",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Заснував і очолив Український військовий клуб імені гетьмана Полуботка",
+          "display": "Заснував і очолив Український військовий клуб імені гетьмана Полуботка",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1917-05",
+          "display": "травень 1917",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Член президії Першого всеукраїнського військового з'їзду",
+          "display": "Член президії Першого всеукраїнського військового з'їзду",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-esu"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1917-07",
+          "display": "липень 1917",
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Після виступу полуботківців відправлений на Румунський фронт; його участь у виступі оцінюють по-різному",
+          "display": "Після виступу полуботківців відправлений на Румунський фронт; його участь у виступі оцінюють по-різному",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-mikhnovsky",
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1920",
+          "display": "1920",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu",
+            "src-eou-mikhnovsky"
+          ]
+        },
+        "text": {
+          "value": "Переніс тиф, виїхав на Кубань, де вчителював",
+          "display": "Переніс тиф, виїхав на Кубань, де вчителював",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu",
+            "src-eou-mikhnovsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1924-05-03",
+          "display": "3 травня 1924",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        },
+        "text": {
+          "value": "Після арешту й допитів ДПУ знайдений повішеним у Києві; обставини смерті не з'ясовані",
+          "display": "Після арешту й допитів ДПУ знайдений повішеним у Києві; обставини смерті не з'ясовані",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-mikhnovsky",
+            "src-esu"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-toronto",
-      "src-esu"
+      "src-esu",
+      "src-eou-mikhnovsky",
+      "src-enwiki-mikhnovsky"
     ],
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "ivan-franko",
@@ -350,12 +534,196 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1875",
+          "display": "1875",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko",
+            "src-ifranko-biography"
+          ]
+        },
+        "text": {
+          "value": "Закінчив Дрогобицьку гімназію і вступив до Львівського університету",
+          "display": "Закінчив Дрогобицьку гімназію і вступив до Львівського університету",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko",
+            "src-ifranko-biography"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1886-05",
+          "display": "травень 1886",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        },
+        "text": {
+          "value": "Одружився з Ольгою Хоружинською з Києва",
+          "display": "Одружився з Ольгою Хоружинською з Києва",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1890",
+          "display": "1890",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-ifranko-biography",
+            "src-eou-pavlyk"
+          ]
+        },
+        "text": {
+          "value": "За підтримки Драгоманова разом із Михайлом Павликом заснував Русько-українську радикальну партію",
+          "display": "За підтримки Драгоманова разом із Михайлом Павликом заснував Русько-українську радикальну партію",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-ifranko-biography",
+            "src-eou-pavlyk"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1893-07-01",
+          "display": "1 липня 1893",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        },
+        "text": {
+          "value": "Здобув ступінь доктора у Віденському університеті під керівництвом Ватрослава Ягича",
+          "display": "Здобув ступінь доктора у Віденському університеті під керівництвом Ватрослава Ягича",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1894",
+          "display": "1894",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        },
+        "text": {
+          "value": "Став лектором Львівського університету, але кафедри не отримав через спротив намісника Казимира Бадені",
+          "display": "Став лектором Львівського університету, але кафедри не отримав через спротив намісника Казимира Бадені",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1902",
+          "display": "1902",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-franko"
+          ]
+        },
+        "text": {
+          "value": "Власний будинок у Львові; за en.wiki, його купили для Франка студенти й громадськість",
+          "display": "Власний будинок у Львові; за en.wiki, його купили для Франка студенти й громадськість",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1905",
+          "display": "1905",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko",
+            "src-ifranko-biography"
+          ]
+        },
+        "text": {
+          "value": "Поема «Мойсей», яку Encyclopedia of Ukraine називає його найвизначнішим твором",
+          "display": "Поема «Мойсей», яку Encyclopedia of Ukraine називає його найвизначнішим твором",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko",
+            "src-ifranko-biography"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1916",
+          "display": "1916",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-franko"
+          ]
+        },
+        "text": {
+          "value": "Висунутий на Нобелівську премію з літератури, але помер до розгляду",
+          "display": "Висунутий на Нобелівську премію з літератури, але помер до розгляду",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-franko"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-toronto",
-      "src-ukwiki-franko"
+      "src-ukwiki-franko",
+      "src-enwiki-franko",
+      "src-eou-franko",
+      "src-ifranko-biography",
+      "src-eou-pavlyk"
     ],
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "lesia-ukrainka",
@@ -500,12 +868,187 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1881",
+          "display": "1881",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Після застуди почався туберкульоз кісток і суглобів, що супроводжував її все життя",
+          "display": "Після застуди почався туберкульоз кісток і суглобів, що супроводжував її все життя",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1882",
+          "display": "1882",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Родина оселилася в Колодяжному на Волині",
+          "display": "Родина оселилася в Колодяжному на Волині",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-ukwiki-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1893",
+          "display": "1893",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "У Львові вийшла перша збірка «На крилах пісень»",
+          "display": "У Львові вийшла перша збірка «На крилах пісень»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1894",
+          "display": "1894",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Близько року (1894–1895) жила в дядька Михайла Драгоманова в Софії; він помітно вплинув на її погляди",
+          "display": "Близько року (1894–1895) жила в дядька Михайла Драгоманова в Софії; він помітно вплинув на її погляди",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1907",
+          "display": "1907",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Шлюб із фольклористом Климентом Квіткою",
+          "display": "Шлюб із фольклористом Климентом Квіткою",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1909",
+          "display": "1909",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Лікувалася в Єгипті (Хелуан), між поїздками жила в Грузії",
+          "display": "Лікувалася в Єгипті (Хелуан), між поїздками жила в Грузії",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1911",
+          "display": "1911",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Написала драму-феєрію «Лісова пісня»",
+          "display": "Написала драму-феєрію «Лісова пісня»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1913-08-01",
+          "display": "1 серпня 1913",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        },
+        "text": {
+          "value": "Померла в Сурамі (Грузія)",
+          "display": "Померла в Сурамі (Грузія)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ukwiki-ukrainka",
+            "src-eou-ukrainka"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-toronto",
-      "src-ukwiki-ukrainka"
+      "src-ukwiki-ukrainka",
+      "src-eou-ukrainka"
     ],
-    "updated_at": "2026-09-10"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "olena-pchilka",
@@ -683,12 +1226,155 @@
         }
       }
     ],
-    "confidence": "green",
+    "facts": [
+      {
+        "when": {
+          "value": "1868",
+          "display": "1868",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "Вийшла заміж за Петра Косача; жили в Новограді-Волинському (Звягелі), де народилася Леся",
+          "display": "Вийшла заміж за Петра Косача; жили в Новограді-Волинському (Звягелі), де народилася Леся",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1883",
+          "display": "1883",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "Почала друкуватися у львівському журналі «Зоря»; перша збірка поезій — 1886",
+          "display": "Почала друкуватися у львівському журналі «Зоря»; перша збірка поезій — 1886",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1887",
+          "display": "1887",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "Оповідання «Товаришки»; брат Михайло Драгоманов критикував його як нереалістичне",
+          "display": "Оповідання «Товаришки»; брат Михайло Драгоманов критикував його як нереалістичне",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1890",
+          "display": "1890-ті",
+          "precision": "approximate",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "У Києві разом із Михайлом Старицьким і Миколою Лисенком діяла в українському літературно-мистецькому середовищі",
+          "display": "У Києві разом із Михайлом Старицьким і Миколою Лисенком діяла в українському літературно-мистецькому середовищі",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1906",
+          "display": "1906",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "Видавала в Полтаві журнал «Рідний край», з 1908 — дитячий додаток «Молода Україна»; у 1914 видання закрито",
+          "display": "Видавала в Полтаві журнал «Рідний край», з 1908 — дитячий додаток «Молода Україна»; у 1914 видання закрито",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1920",
+          "display": "1920",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "Заарештована, зокрема за синьо-жовтий прапор; звільнена завдяки знайомому з боротьбистів",
+          "display": "Заарештована, зокрема за синьо-жовтий прапор; звільнена завдяки знайомому з боротьбистів",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1929",
+          "display": "1929",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        },
+        "text": {
+          "value": "Її зятя засудили в процесі «Спілки визволення України»; сама була тяжко хвора",
+          "display": "Її зятя засудили в процесі «Спілки визволення України»; сама була тяжко хвора",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-pchilka"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
     "sources": [
       "src-eou-toronto",
-      "src-ukwiki-pchilka"
+      "src-ukwiki-pchilka",
+      "src-enwiki-pchilka"
     ],
-    "updated_at": "2026-09-10"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "taras-shevchenko",
@@ -863,12 +1549,211 @@
         }
       }
     ],
-    "confidence": "green",
+    "facts": [
+      {
+        "when": {
+          "value": "1832",
+          "display": "1832",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "Знайомство з художником Карлом Брюлловим, який згодом допоміг викупити його з кріпацтва",
+          "display": "Знайомство з художником Карлом Брюлловим, який згодом допоміг викупити його з кріпацтва",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-shevchenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1840",
+          "display": "1840",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "У Петербурзі вийшов «Кобзар»; рукопис до цензури подав Євген Гребінка",
+          "display": "У Петербурзі вийшов «Кобзар»; рукопис до цензури подав Євген Гребінка",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1843",
+          "display": "1843",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "Перша з трьох поїздок в Україну (1843, 1845, 1846); у Яготині здружився з родиною Рєпніних, зокрема з Варварою Рєпніною",
+          "display": "Перша з трьох поїздок в Україну (1843, 1845, 1846); у Яготині здружився з родиною Рєпніних, зокрема з Варварою Рєпніною",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1846",
+          "display": "1845–1846",
+          "precision": "disputed",
+          "confidence": "green",
+          "sources": [
+            "src-shevchenko-ca-exile",
+            "src-eou-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "У Києві познайомився з Миколою Костомаровим і вступив до Кирило-Мефодіївського братства",
+          "display": "У Києві познайомився з Миколою Костомаровим і вступив до Кирило-Мефодіївського братства",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-shevchenko-ca-exile",
+            "src-eou-shevchenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1848",
+          "display": "1848",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko",
+            "src-shevchenko-ca-exile"
+          ]
+        },
+        "text": {
+          "value": "Учасник Аральської експедиції Олексія Бутакова (1848–1849) як художник",
+          "display": "Учасник Аральської експедиції Олексія Бутакова (1848–1849) як художник",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko",
+            "src-shevchenko-ca-exile"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1850",
+          "display": "1850",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-shevchenko",
+            "src-shevchenko-ca-exile"
+          ]
+        },
+        "text": {
+          "value": "Переведений до Новопетровського укріплення",
+          "display": "Переведений до Новопетровського укріплення",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-shevchenko",
+            "src-shevchenko-ca-exile"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1857",
+          "display": "1857",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "Звільнений із заслання без права жити в Україні; пів року в Нижньому Новгороді, далі Петербург",
+          "display": "Звільнений із заслання без права жити в Україні; пів року в Нижньому Новгороді, далі Петербург",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-shevchenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1859",
+          "display": "1859",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "Приїхав в Україну, був затриманий, допитаний і висланий назад до Петербурга",
+          "display": "Приїхав в Україну, був затриманий, допитаний і висланий назад до Петербурга",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-shevchenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1861-03-10",
+          "display": "10 березня 1861",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko"
+          ]
+        },
+        "text": {
+          "value": "Помер у Петербурзі у 47 років",
+          "display": "Помер у Петербурзі у 47 років",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-shevchenko",
+            "src-eou-shevchenko"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
     "sources": [
       "src-eou-toronto",
-      "src-ukwiki-shevchenko"
+      "src-ukwiki-shevchenko",
+      "src-enwiki-shevchenko",
+      "src-eou-shevchenko",
+      "src-shevchenko-ca-exile"
     ],
-    "updated_at": "2026-09-10"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "kostiantyn-ostrozkyi",
@@ -1132,6 +2017,92 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1507",
+          "display": "1507",
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "text": {
+          "value": "Утік із московського полону (за Encyclopedia of Ukraine — 1507, за en.wiki — 1503)",
+          "display": "Утік із московського полону (за Encyclopedia of Ukraine — 1507, за en.wiki — 1503)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1512",
+          "display": "1512",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "text": {
+          "value": "Розбив татар у битві під Вишнівцем",
+          "display": "Розбив татар у битві під Вишнівцем",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1527",
+          "display": "1527",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        },
+        "text": {
+          "value": "Перемога над татарами під Ольшаницею на Київщині; близько 25 тис. звільнених полонених поселено біля Острога",
+          "display": "Перемога над татарами під Ольшаницею на Київщині; близько 25 тис. звільнених полонених поселено біля Острога",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1530-08-10",
+          "display": "10 серпня 1530",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        },
+        "text": {
+          "value": "Помер у Вільні; похований в Успенському соборі Києво-Печерської лаври",
+          "display": "Помер у Вільні; похований в Успенському соборі Києво-Печерської лаври",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn",
+            "src-enwiki-ostrogski-konstanty"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-ostrozkyi-kostiantyn",
@@ -1139,7 +2110,7 @@
       "src-ukma-zatyliuk-orsha",
       "src-enwiki-orsha"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "vasyl-kostiantyn-ostrozkyi",
@@ -1349,12 +2320,142 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1569",
+          "display": "1569",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "text": {
+          "value": "Люблінський сейм: за Encyclopedia of Ukraine — фактичний лідер України, що вимагав рівності Русі; за en.wiki — не підтримав сепаратизму литовських магнатів",
+          "display": "Люблінський сейм: за Encyclopedia of Ukraine — фактичний лідер України, що вимагав рівності Русі; за en.wiki — не підтримав сепаратизму литовських магнатів",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1572",
+          "display": "1572",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl"
+          ]
+        },
+        "text": {
+          "value": "Заснував школи в Турові (1572), Володимирі (1577) та Острозі (1590)",
+          "display": "Заснував школи в Турові (1572), Володимирі (1577) та Острозі (1590)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1574",
+          "display": "1574",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "text": {
+          "value": "Переніс резиденцію з Дубна до Острога",
+          "display": "Переніс резиденцію з Дубна до Острога",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1593",
+          "display": "1593",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "text": {
+          "value": "За Encyclopedia of Ukraine допоміг придушити повстання Криштофа Косинського; en.wiki називає Косинського його слугою",
+          "display": "За Encyclopedia of Ukraine допоміг придушити повстання Криштофа Косинського; en.wiki називає Косинського його слугою",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1596",
+          "display": "1596",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "text": {
+          "value": "Організував і очолив опір Берестейській унії",
+          "display": "Організував і очолив опір Берестейській унії",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1608-02",
+          "display": "лютий 1608",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        },
+        "text": {
+          "value": "Помер в Острозі",
+          "display": "Помер в Острозі",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-ostrozkyi-kostiantyn-vasyl",
       "src-enwiki-ostrogski-wasyl"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "ivan-cheliadnin",
@@ -1517,13 +2618,35 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1514",
+          "display": "1514",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-cheliadnin"
+          ]
+        },
+        "text": {
+          "value": "Після поразки під Оршею потрапив у полон; помер у в'язниці у Вільні",
+          "display": "Після поразки під Оршею потрапив у полон; помер у в'язниці у Вільні",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-cheliadnin"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-enwiki-cheliadnin",
       "src-enwiki-orsha",
       "src-ukma-zatyliuk-orsha"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "yurii-radzyvil",
@@ -1737,12 +2860,114 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1510",
+          "display": "1510",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "text": {
+          "value": "Підчаший литовський",
+          "display": "Підчаший литовський",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1526",
+          "display": "1526",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "text": {
+          "value": "Безуспішно просив Сигізмунда I відновити Литовське королівство для Сигізмунда Августа",
+          "display": "Безуспішно просив Сигізмунда I відновити Литовське королівство для Сигізмунда Августа",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1530",
+          "display": "1530-ті",
+          "precision": "approximate",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "text": {
+          "value": "Разом із братом Яном фактично контролював внутрішні справи Литви",
+          "display": "Разом із братом Яном фактично контролював внутрішні справи Литви",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1541-04",
+          "display": "квітень 1541",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "text": {
+          "value": "Помер; маєтки успадкував єдиний син Миколай Рудий",
+          "display": "Помер; маєтки успадкував єдиний син Миколай Рудий",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1548",
+          "display": "1548",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        },
+        "text": {
+          "value": "Його дочка Барбара таємно вийшла за Сигізмунда Августа і стала королевою, що посилило Радзивілів",
+          "display": "Його дочка Барбара таємно вийшла за Сигізмунда Августа і стала королевою, що посилило Радзивілів",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-radziwill-jerzy"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-enwiki-radziwill-jerzy",
       "src-enwiki-orsha"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "bohdan-khmelnytskyi",
@@ -1886,12 +3111,81 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1637",
+          "display": "1637",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "text": {
+          "value": "Підписав капітуляцію повсталих козаків під Боровицею",
+          "display": "Підписав капітуляцію повсталих козаків під Боровицею",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1654",
+          "display": "1654",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-cossack-polish-war",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "text": {
+          "value": "Переяславська угода: протекторат царя; за Encyclopedia of Ukraine — зі збереженням повної автономії",
+          "display": "Переяславська угода: протекторат царя; за Encyclopedia of Ukraine — зі збереженням повної автономії",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-cossack-polish-war",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1657-08",
+          "display": "серпень 1657",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        },
+        "text": {
+          "value": "Помер у Чигирині; похований у збудованій ним Іллінській церкві в Суботові",
+          "display": "Помер у Чигирині; похований у збудованій ним Іллінській церкві в Суботові",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-khmelnytsky",
+            "src-wikiwand-khmelnytsky"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-khmelnytsky",
-      "src-wikiwand-khmelnytsky"
+      "src-wikiwand-khmelnytsky",
+      "src-eou-cossack-polish-war"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "herasym-smotrytskyi",
@@ -1996,13 +3290,79 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1576",
+          "display": "1576",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-smotrytsky-herasym"
+          ]
+        },
+        "text": {
+          "value": "На запрошення князя Василя-Костянтина Острозького переїхав до Острога",
+          "display": "На запрошення князя Василя-Костянтина Острозького переїхав до Острога",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-smotrytsky-herasym"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1587",
+          "display": "1587",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-oa-history"
+          ]
+        },
+        "text": {
+          "value": "Видав полемічні твори «Ключ царства небесного» і «Календар римський новий»",
+          "display": "Видав полемічні твори «Ключ царства небесного» і «Календар римський новий»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-herasym",
+            "src-oa-history"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1619",
+          "display": "1619",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-oa-history",
+            "src-eou-ostroh-academy"
+          ]
+        },
+        "text": {
+          "value": "Син Мелетій, випускник Острозької академії, видав «Граматику»",
+          "display": "Син Мелетій, випускник Острозької академії, видав «Граматику»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-oa-history",
+            "src-eou-ostroh-academy"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-smotrytsky-herasym",
       "src-eou-ostroh-academy",
       "src-oa-history"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "ivan-fedorov",
@@ -2144,13 +3504,123 @@
         }
       }
     ],
-    "confidence": "green",
+    "facts": [
+      {
+        "when": {
+          "value": "1564",
+          "display": "1564",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        },
+        "text": {
+          "value": "У 1564–1565 разом із Петром Мстиславцем друкував богослужбові книги в Москві",
+          "display": "У 1564–1565 разом із Петром Мстиславцем друкував богослужбові книги в Москві",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1569",
+          "display": "1569",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        },
+        "text": {
+          "value": "Заблудів під патронатом Григорія Ходкевича: Учительне Євангеліє (1569), Псалтир (1570); став підписуватися Федорович",
+          "display": "Заблудів під патронатом Григорія Ходкевича: Учительне Євангеліє (1569), Псалтир (1570); став підписуватися Федорович",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1572",
+          "display": "1572",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        },
+        "text": {
+          "value": "Переїхав до Львова; з 1573 друкував в Онуфріївському монастирі",
+          "display": "Переїхав до Львова; з 1573 друкував в Онуфріївському монастирі",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1578",
+          "display": "1578",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostroh-press"
+          ]
+        },
+        "text": {
+          "value": "В Острозі вийшов «Буквар» — перший український буквар",
+          "display": "В Острозі вийшов «Буквар» — перший український буквар",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-ostroh-press"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1583",
+          "display": "1583",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        },
+        "text": {
+          "value": "Після сварки з князем Острозьким повернувся до Львова, де помер; похований в Онуфріївському монастирі",
+          "display": "Після сварки з князем Острозьким повернувся до Львова, де помер; похований в Онуфріївському монастирі",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-fedorov",
+            "src-enwiki-fedorov"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
     "sources": [
       "src-eou-fedorov",
       "src-enwiki-fedorov",
       "src-eou-ostroh-press"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "mykhailo-drahomanov",
@@ -2293,12 +3763,58 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1864",
+          "display": "1864",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        },
+        "text": {
+          "value": "Приват-доцент Київського університету, з 1873 — доцент",
+          "display": "Приват-доцент Київського університету, з 1873 — доцент",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1875",
+          "display": "1875",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        },
+        "text": {
+          "value": "Звільнений з університету за наказом Олександра II",
+          "display": "Звільнений з університету за наказом Олександра II",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-drahomanov",
+            "src-enwiki-drahomanov"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-drahomanov",
       "src-enwiki-drahomanov"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "mykhailo-hrushevskyi",
@@ -2446,12 +3962,125 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1894",
+          "display": "1894",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-cius-hrushevsky"
+          ]
+        },
+        "text": {
+          "value": "Професор новоствореної кафедри історії України у Львівському університеті",
+          "display": "Професор новоствореної кафедри історії України у Львівському університеті",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-cius-hrushevsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hrushevsky"
+          ]
+        },
+        "text": {
+          "value": "Вийшов перший том «Історії України-Руси»",
+          "display": "Вийшов перший том «Історії України-Руси»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hrushevsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1919",
+          "display": "1919",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "text": {
+          "value": "Емігрував до Відня",
+          "display": "Емігрував до Відня",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1924",
+          "display": "1924",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        },
+        "text": {
+          "value": "Повернувся до Києва після обрання академіком ВУАН",
+          "display": "Повернувся до Києва після обрання академіком ВУАН",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1931-03",
+          "display": "березень 1931",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky",
+            "src-cius-hrushevsky"
+          ]
+        },
+        "text": {
+          "value": "Заарештований і висланий до Москви",
+          "display": "Заарештований і висланий до Москви",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-hrushevsky",
+            "src-enwiki-hrushevsky",
+            "src-cius-hrushevsky"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-hrushevsky",
-      "src-enwiki-hrushevsky"
+      "src-enwiki-hrushevsky",
+      "src-cius-hrushevsky"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "mykhailo-pavlyk",
@@ -2559,13 +4188,115 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1874",
+          "display": "1874",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "text": {
+          "value": "Дописував до студентського журналу «Друг» (1874–1877)",
+          "display": "Дописував до студентського журналу «Друг» (1874–1877)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1879",
+          "display": "1879",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "text": {
+          "value": "Утік до Женеви від ув'язнення за оповідання «Ребенщукова Тетяна»; працював із Драгомановим і Подолинським над «Громадою»",
+          "display": "Утік до Женеви від ув'язнення за оповідання «Ребенщукова Тетяна»; працював із Драгомановим і Подолинським над «Громадою»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1882",
+          "display": "1882",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "text": {
+          "value": "Повернувся до Галичини й відбув покарання; загалом був під судом майже 30 разів",
+          "display": "Повернувся до Галичини й відбув покарання; загалом був під судом майже 30 разів",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1897",
+          "display": "1897",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "text": {
+          "value": "Перший бібліотекар Наукового товариства імені Шевченка (1897–1904)",
+          "display": "Перший бібліотекар Наукового товариства імені Шевченка (1897–1904)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1914",
+          "display": "1914",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        },
+        "text": {
+          "value": "Заступник голови Головної української ради",
+          "display": "Заступник голови Головної української ради",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-pavlyk"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-pavlyk",
       "src-eou-hromadskyi-druh",
       "src-enwiki-anna-pavlyk"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "mykola-kostomarov",
@@ -2712,13 +4443,59 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        },
+        "text": {
+          "value": "Автор «Книг буття українського народу» — програми Кирило-Мефодіївського братства; надруковані лише посмертно",
+          "display": "Автор «Книг буття українського народу» — програми Кирило-Мефодіївського братства; надруковані лише посмертно",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1862",
+          "display": "1862",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        },
+        "text": {
+          "value": "Змушений залишити Петербурзький університет; за en.wiki — через співчуття до студентського руху",
+          "display": "Змушений залишити Петербурзький університет; за en.wiki — через співчуття до студентського руху",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kostomarov",
+            "src-enwiki-kostomarov"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-kostomarov",
       "src-enwiki-kostomarov",
       "src-eou-cyril-methodius"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   },
   {
     "id": "panteleimon-kulish",
@@ -2831,11 +4608,101 @@
         }
       }
     ],
+    "facts": [
+      {
+        "when": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        },
+        "text": {
+          "value": "Одружився з Олександрою Білозерською (письменниця Ганна Барвінок)",
+          "display": "Одружився з Олександрою Білозерською (письменниця Ганна Барвінок)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1856",
+          "display": "1856",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        },
+        "text": {
+          "value": "Запровадив правопис «кулішівку» в «Записках о Южной Руси»",
+          "display": "Запровадив правопис «кулішівку» в «Записках о Южной Руси»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1871",
+          "display": "1871",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        },
+        "text": {
+          "value": "У Галичині вийшов його переклад Псалтиря; повну Біблію з Іваном Пулюєм та Іваном Нечуєм-Левицьким видано після його смерті (Відень, 1903)",
+          "display": "У Галичині вийшов його переклад Псалтиря; повну Біблію з Іваном Пулюєм та Іваном Нечуєм-Левицьким видано після його смерті (Відень, 1903)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1874",
+          "display": "1874",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        },
+        "text": {
+          "value": "«Історія возз'єднання Русі»; різкі оцінки Шевченка і козацтва відштовхнули багатьох читачів",
+          "display": "«Історія возз'єднання Русі»; різкі оцінки Шевченка і козацтва відштовхнули багатьох читачів",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-eou-kulish",
       "src-enwiki-kulish"
     ],
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-03"
   }
 ]

@@ -205,6 +205,16 @@ html, body {
 .field-row.conf-yellow { border-color: var(--yellow); }
 .field-row.conf-red { border-color: var(--red); }
 
+.card-section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  margin: 12px 0 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border, rgba(127,127,127,.25));
+}
+
 .field-label {
   font-size: 10px;
   text-transform: uppercase;

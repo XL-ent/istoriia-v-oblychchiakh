@@ -165,6 +165,13 @@ def validate_draft(draft: dict, kind: str | None = None, refs: dict | None = Non
     if kind == "person":
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")
+        facts = draft.get("facts", [])
+        if not isinstance(facts, list):
+            errors.append("facts: має бути списком")
+            facts = []
+        for i, f in enumerate(facts):
+            if not isinstance(f, dict) or not is_field_filled(f.get("when") or {}) or not is_field_filled(f.get("text") or {}):
+                errors.append(f"facts[{i}]: факт потребує заповнених when і text")
     elif kind == "edge":
         if not draft.get("from"):
             errors.append("from: обов'язковий")

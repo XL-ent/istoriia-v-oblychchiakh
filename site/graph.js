@@ -893,6 +893,20 @@ function showCard(p) {
     rolesHtml += renderCompactRow("роль", text, conf, sources, null);
   });
 
+  // ключові факти — хронологічно, рік як мітка рядка
+  const facts = (p.facts || [])
+    .filter(f => isFieldFilled(f.when) && isFieldFilled(f.text))
+    .slice()
+    .sort((a, b) => String(a.when.value).localeCompare(String(b.when.value)));
+  const factsHtml = facts.length
+    ? `<div class="card-section-title">ключові факти</div>` + facts.map(f => renderCompactRow(
+        fieldDisplay(f.when),
+        fieldDisplay(f.text),
+        worstConfidence([f.when.confidence, f.text.confidence]),
+        unionSources([f.when, f.text]),
+        null)).join("")
+    : "";
+
   const epochNames = (p.epochs || []).map(id => {
     const ep = state.epochs.find(e => e.id === id);
     return ep ? fieldDisplay(ep.name) : id;
@@ -912,6 +926,7 @@ function showCard(p) {
     ${renderField("обставини смерті", p.death_circumstances)}
     ${renderField("опис", p.summary)}
     ${rolesHtml}
+    ${factsHtml}
     ${(p.tags || []).length ? `<div class="field-row plain"><span class="field-label">теги</span> <span class="field-value">${p.tags.join(", ")}</span></div>` : ""}
     ${renderSourcesFooter()}
   `;
