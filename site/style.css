@@ -548,3 +548,28 @@ body.sidebar-collapsed #sidebar { display: none; }
     z-index: 25;
   }
 }
+
+/* --- Об'єднання: контур навколо учасників ---------------------------- */
+.group { cursor: pointer; }
+.group-hull {
+  fill: var(--group-color);
+  fill-opacity: 0.08;
+  stroke: var(--group-color);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.group:hover .group-hull { fill-opacity: 0.14; }
+.group.active .group-hull { fill-opacity: 0.18; stroke-dasharray: none; stroke-opacity: 0.9; }
+.group-label {
+  fill: var(--group-color);
+  font-size: 11px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg, #0f1115);
+  stroke-width: 3px;
+}
+.has-group .node:not(.in-group),
+.has-group .lifeline:not(.in-group) { opacity: 0.2; }
+.has-group .link-group { opacity: 0.15; }
+.card-person-link, .card-event-link { color: inherit; text-decoration: underline dotted; }

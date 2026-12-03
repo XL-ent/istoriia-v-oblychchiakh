@@ -34,6 +34,7 @@ const state = {
   activeDomains: new Set(),
   events: [],           // data/events.json
   showEvents: true,
+  showGroups: true,
   activeEventId: null,  // подія-прожектор: її вплив показано стрілками
   focusId: null,      // людина, на якій зараз фокус (наведення або відкрита картка)
   pinnedFocusId: null, // фокус, закріплений кліком (поки відкрита картка)
@@ -55,7 +56,7 @@ function isFieldFilled(field) {
 }
 
 async function loadData() {
-  const [persons, edges, epochs, sources, domains, events] = await Promise.all([
+  const [persons, edges, epochs, sources, domains, events, groups] = await Promise.all([
     fetch(DATA_DIR + "persons.json", { cache: "no-cache" }).then(r => r.json()),
     fetch(DATA_DIR + "edges.json", { cache: "no-cache" }).then(r => r.json()),
     fetch(DATA_DIR + "epochs.json", { cache: "no-cache" }).then(r => r.json()),
@@ -63,8 +64,11 @@ async function loadData() {
     fetch(DATA_DIR + "domains.json", { cache: "no-cache" }).then(r => r.json()),
     // події необов'язкові: якщо файлу немає, граф працює без них
     fetch(DATA_DIR + "events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
+    // об'єднання (братства, товариства, партії) — теж необов'язкові
+    fetch(DATA_DIR + "groups.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
   state.events = events;
+  state.groups = groups;
   state.domains = domains;
   // домени людини виводяться з її тегів (persons.json не змінюється)
   const domainByTag = new Map();
@@ -107,6 +111,7 @@ function buildFilters() {
 }
 
 let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
+let groupLayer;
 let timelineLayer, headerLayer, impactLayer, lifelineSel, timeScale, zoomBehavior;
 
 // Смисловий зум: колесо миші розсуває ВІДСТАНІ між людьми, а кружки й текст
@@ -194,6 +199,17 @@ function initGraph() {
     .force("collide", d3.forceCollide(30));
 
   applyLayout(nodes);
+
+  // об'єднання: напівпрозорий контур навколо учасників — під зв'язками й вузлами
+  groupLayer = g.append("g").attr("class", "groups");
+  const groupSel = groupLayer.selectAll("g.group")
+    .data(state.groups || [])
+    .join("g")
+    .attr("class", "group")
+    .style("--group-color", d => groupColor(d))
+    .on("click", (event, d) => { event.stopPropagation(); selectGroup(d); });
+  groupSel.append("path").attr("class", "group-hull");
+  groupSel.append("text").attr("class", "group-label");
 
   const linkGroup = g.append("g")
     .attr("class", "links")
@@ -446,8 +462,123 @@ function render() {
     .attr("x", d => X((d.source.x + d.target.x) / 2))
     .attr("y", d => Y((d.source.y + d.target.y) / 2));
   nodeSel.attr("transform", d => `translate(${X(d.x)},${Y(d.y)})`);
+  updateGroupHulls();
   updateLifelines();
   updateImpactArrows();
+}
+
+// ---------------------------------------------------------------------------
+// Об'єднання (групи людей на період)
+
+function groupColor(gr) {
+  const dom = (gr.domains || []).map(domainById).find(Boolean);
+  return dom ? dom.color : NO_DOMAIN_COLOR;
+}
+
+function groupMemberIds(gr) {
+  return (gr.members || []).map(m => m.person).filter(id => state.personsById.has(id));
+}
+
+const hullLine = d3.line().curve(d3.curveCatmullRomClosed.alpha(0.6));
+
+function updateGroupHulls() {
+  if (!groupLayer) return;
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  groupLayer.selectAll("g.group").each(function (gr) {
+    const pts = [];
+    groupMemberIds(gr).forEach(id => {
+      const n = nodesById.get(id);
+      if (!n) return;
+      const cx = X(n.x), cy = Y(n.y);
+      // коло навколо вузла з підписом: трохи нижче центру, бо під кружком ім'я
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
+        pts.push([cx + Math.cos(a) * 46, cy + 12 + Math.sin(a) * 46]);
+      }
+    });
+    const sel = d3.select(this);
+    const hull = pts.length >= 3 ? d3.polygonHull(pts) : null;
+    if (!hull) { sel.attr("display", "none"); return; }
+    sel.attr("display", null);
+    sel.select("path.group-hull").attr("d", hullLine(hull));
+    const top = hull.reduce((a, b) => (b[1] < a[1] ? b : a));
+    const minX = d3.min(hull, p => p[0]), maxX = d3.max(hull, p => p[0]);
+    sel.select("text.group-label")
+      .attr("x", (minX + maxX) / 2)
+      .attr("y", top[1] - 6)
+      .text(`${fieldDisplay(gr.name)} · ${[fieldDisplay(gr.from), fieldDisplay(gr.to)].filter(Boolean).join("–")}`);
+  });
+}
+
+function selectGroup(gr) {
+  clearEventSpotlight();
+  clearPersonFocus();
+  groupLayer.selectAll("g.group").classed("active", d => d.id === gr.id);
+  const ids = new Set(groupMemberIds(gr));
+  document.getElementById("graph").classList.add("has-group");
+  nodeSel.classed("in-group", d => ids.has(d.id));
+  lifelineSel.classed("in-group", d => ids.has(d.id));
+  showGroupCard(gr);
+  const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
+  revealFromCard([...ids].map(id => nodesById.get(id)).filter(Boolean).map(n => X(n.x)));
+}
+
+function clearGroupSelection() {
+  if (!groupLayer) return;
+  groupLayer.selectAll("g.group").classed("active", false);
+  document.getElementById("graph").classList.remove("has-group");
+  nodeSel.classed("in-group", false);
+  lifelineSel.classed("in-group", false);
+}
+
+function personLink(id) {
+  const p = state.personsById.get(id);
+  return p ? `<a href="#" class="card-person-link" data-person="${id}">${fieldDisplay(p.name) || id}</a>` : id;
+}
+
+function showGroupCard(gr) {
+  const card = document.getElementById("card");
+  const content = document.getElementById("card-content");
+  resetSourceRefs();
+  const periodText = [fieldDisplay(gr.from), fieldDisplay(gr.to)].filter(Boolean).join("–");
+  const members = (gr.members || []).map(m => {
+    const who = state.personsById.has(m.person) ? `<b>${personLink(m.person)}</b>` : `<b>${m.person}</b>`;
+    const role = isFieldFilled(m.role) ? " — " + fieldDisplay(m.role) : "";
+    return renderCompactRow("", who + role, m.role && m.role.confidence, m.role && m.role.sources, null);
+  }).join("");
+  const others = isFieldFilled(gr.other_members) ? renderField("інші учасники", gr.other_members) : "";
+  const docs = (gr.documents || []).map(d => renderCompactRow("", fieldDisplay(d), d.confidence, d.sources, null)).join("");
+  const evs = (gr.events || []).map(id => state.events.find(e => e.id === id)).filter(Boolean);
+  const evHtml = evs.map(ev => {
+    const consequences = ev.impacts.filter(i => i.kind === "життя").map(i =>
+      renderCompactRow("", `<b>${personLink(i.person)}</b>: ${fieldDisplay(i.description)}`, i.description.confidence, i.description.sources, null)).join("");
+    return `<div class="field-row plain"><a href="#" class="card-event-link" data-event="${ev.id}">◆ ${fieldDisplay(ev.name)}, ${fieldDisplay(ev.from)}</a></div>${consequences}`;
+  }).join("");
+  content.innerHTML = `
+    <h2>${fieldDisplay(gr.name)}${srcSup(gr.name.sources)}</h2>
+    <div class="card-sub">${confBadge(gr.confidence)} · об'єднання</div>
+    ${(gr.domains || []).length ? `<div class="card-domains">${gr.domains.map(id => {
+      const dom = domainById(id);
+      return dom ? `<span class="card-domain" style="--domain-color:${dom.color}"><span class="swatch"></span>${dom.name}</span>` : "";
+    }).join("")}</div>` : ""}
+    ${renderCompactRow("коли", periodText, worstConfidence([gr.from.confidence, gr.to && gr.to.confidence]), unionSources([gr.from, gr.to]), null)}
+    ${renderField("де", gr.place)}
+    ${renderField("мета", gr.goal)}
+    ${docs ? `<div class="card-section">програмні тексти</div>${docs}` : ""}
+    ${members ? `<div class="card-section">учасники на дошці</div>${members}` : ""}
+    ${others}
+    ${(evHtml || isFieldFilled(gr.end)) ? `<div class="card-section">розгром і наслідки</div>${renderField("", gr.end)}${evHtml}` : ""}
+    ${renderField("значення", gr.legacy)}
+    ${renderSourcesFooter()}
+  `;
+  content.querySelectorAll(".card-person-link").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const n = simulation.nodes().find(n => n.id === a.dataset.person);
+    if (n) { clearGroupSelection(); selectPerson(n); }
+  }));
+  content.querySelectorAll(".card-event-link").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); clearGroupSelection(); toggleEvent(a.dataset.event);
+  }));
+  card.classList.add("visible");
 }
 
 function resetZoom() {
@@ -632,6 +763,7 @@ function clearPersonFocus() {
 }
 
 function clearSelection() {
+  clearGroupSelection();
   clearEventSpotlight();
   clearPersonFocus();
   document.getElementById("card").classList.remove("visible");
@@ -651,6 +783,7 @@ function revealFromCard(screenXs) {
 }
 
 function selectPerson(d) {
+  clearGroupSelection();
   clearEventSpotlight();
   state.pinnedFocusId = d.id;
   setFocus(d.id);
@@ -659,6 +792,7 @@ function selectPerson(d) {
 }
 
 function selectEdge(d) {
+  clearGroupSelection();
   clearEventSpotlight();
   clearPersonFocus();
   showEdgeCard(d);
@@ -666,6 +800,7 @@ function selectEdge(d) {
 
 function toggleEvent(id) {
   if (state.activeEventId === id) { clearSelection(); return; }
+  clearGroupSelection();
   clearPersonFocus();
   state.activeEventId = id;
   drawTimelineAxis();
@@ -973,6 +1108,13 @@ document.getElementById("events-toggle").addEventListener("click", ev => {
   ev.currentTarget.classList.toggle("active", state.showEvents);
   if (!state.showEvents && state.activeEventId) toggleEvent(state.activeEventId);
   drawTimelineAxis();
+});
+
+document.getElementById("groups-toggle").addEventListener("click", ev => {
+  state.showGroups = !state.showGroups;
+  ev.currentTarget.classList.toggle("active", state.showGroups);
+  if (groupLayer) groupLayer.attr("display", state.showGroups ? null : "none");
+  if (!state.showGroups && document.getElementById("graph").classList.contains("has-group")) clearSelection();
 });
 
 // ---------------------------------------------------------------------------

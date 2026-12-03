@@ -1,0 +1,167 @@
+[
+  {
+    "id": "cyril-methodius-brotherhood",
+    "name": {
+      "value": "Cyril and Methodius Brotherhood",
+      "display": "Кирило-Мефодіївське братство",
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "from": {
+      "value": "1845-12",
+      "display": "1845/46",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "to": {
+      "value": "1847-03",
+      "display": "1847",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "place": {
+      "value": "Київ",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "domains": [
+      "ideology"
+    ],
+    "goal": {
+      "value": "Скасування кріпацтва, рівні права для всіх станів, освіта для широких мас, федерація слов'янських народів; за Encyclopedia of Ukraine — з провідною роллю України й столицею в Києві",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "documents": [
+      {
+        "value": "«Книги буття українського народу» — Микола Костомаров",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-eou-cyril-methodius",
+          "src-enwiki-cyril-methodius"
+        ]
+      },
+      {
+        "value": "«Статут Слов'янського товариства св. Кирила і Мефодія. Головні ідеї» — Микола Костомаров",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-cyril-methodius"
+        ]
+      },
+      {
+        "value": "Пояснювальна записка до статуту — Василь Білозерський",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-cyril-methodius"
+        ]
+      }
+    ],
+    "members": [
+      {
+        "person": "mykola-kostomarov",
+        "role": {
+          "value": "ініціатор, автор програмних текстів",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-cyril-methodius",
+            "src-enwiki-cyril-methodius"
+          ]
+        }
+      },
+      {
+        "person": "panteleimon-kulish",
+        "role": {
+          "value": "учасник; за Encyclopedia of Ukraine членство довго ставили під сумнів, але дослідження його підтвердили",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-cyril-methodius",
+            "src-enwiki-cyril-methodius"
+          ]
+        }
+      },
+      {
+        "person": "taras-shevchenko",
+        "role": {
+          "value": "учасник за Encyclopedia of Ukraine; en.wiki згадує його лише через арешт: його вірші знайшли в паперах учасників",
+          "display": null,
+          "precision": "disputed",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-cyril-methodius",
+            "src-enwiki-cyril-methodius"
+          ]
+        }
+      }
+    ],
+    "other_members": {
+      "value": "Василь Білозерський, Микола Гулак, Олександр Навроцький, Дмитро Пильчиков, Опанас Маркович, Юрій Андрузький, Іван Посяда та інші; формального членства не було, тож точний склад невідомий",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "end": {
+      "value": "Донос О. Петрова; у березні 1847 учасників заарештували й покарали без суду засланням або ув'язненням",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "events": [
+      "cyril-methodius-brotherhood-arrests-1847"
+    ],
+    "legacy": {
+      "value": "Попередник українського національного відродження, вплинув на подальший український рух; наступник — Громада",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-cyril-methodius",
+        "src-enwiki-cyril-methodius"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-cyril-methodius",
+      "src-enwiki-cyril-methodius"
+    ],
+    "updated_at": "2026-12-03"
+  }
+]
