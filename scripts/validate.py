@@ -142,6 +142,9 @@ def check_references(draft: dict, kind: str, refs: dict) -> list[str]:
         if s not in refs["sources"]:
             errors.append(f"sources: джерела {s!r} немає в sources.json")
     if kind == "person":
+        pd = draft.get("primary_domain")
+        if pd and pd not in refs["domains"]:
+            errors.append(f"primary_domain: домену {pd!r} немає в domains.json")
         for key in ("inspirations", "seen_by"):
             for i, it in enumerate(draft.get(key) or []):
                 pid = (it or {}).get("person")
