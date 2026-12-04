@@ -902,5 +902,163 @@
       "src-enwiki-kulish"
     ],
     "updated_at": "2026-12-02"
+  },
+  {
+    "from": "arkhyp-kuindzhi",
+    "to": "kostiantyn-bohaievsky",
+    "type": "учитель_учень",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1891",
+        "display": "1891",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-esu-bohaievsky",
+          "src-enwiki-bohaievsky"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Учився в майстерні Куїнджі в Академії мистецтв 1891–1897; Куїнджі заступився за нього, коли його відраховували «за брак таланту»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-esu-bohaievsky",
+      "src-enwiki-bohaievsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "arkhyp-kuindzhi",
+    "to": "mykola-roerich",
+    "type": "учитель_учень",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Учень Куїнджі в Академії мистецтв (згадують en.wiki про Куїнджі та ЕСУ)",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-kuindzhi",
+        "src-esu-kuindzhi"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-kuindzhi",
+      "src-esu-kuindzhi"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "arkhyp-kuindzhi",
+    "to": "arkadii-rylov",
+    "type": "учитель_учень",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1894",
+        "display": "1894",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-rylov",
+          "src-enwiki-kuindzhi"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Учився в пейзажній майстерні Куїнджі 1894–1897; згодом очолював Товариство імені Куїнджі",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-rylov",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-rylov",
+      "src-enwiki-kuindzhi"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "arkhyp-kuindzhi",
+    "to": "viktor-zarubin",
+    "type": "учитель_учень",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1896",
+        "display": "1896",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-esu-zarubin"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "З 1896 навчався в майстерні Куїнджі; 1912 отримав премію імені Куїнджі",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-esu-zarubin"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]

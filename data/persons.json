@@ -4987,5 +4987,517 @@
       "src-enwiki-kuindzhi",
       "src-enwiki-kuindzhi-museum"
     ]
+  },
+  {
+    "id": "kostiantyn-bohaievsky",
+    "name": {
+      "value": "Kostiantyn Bohaievsky",
+      "display": "Костянтин Федорович Богаєвський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky",
+        "src-enwiki-kuindzhi",
+        "src-esu-kuindzhi"
+      ]
+    },
+    "name_variants": [
+      "Костянтин Богаєвський"
+    ],
+    "born": {
+      "value": "1872-01-24",
+      "display": "24 січня 1872",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "died": {
+      "value": "1943-02-17",
+      "display": "17 лютого 1943",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "birth_place": {
+      "value": "Феодосія",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "death_place": {
+      "value": "Феодосія",
+      "display": null,
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "death_circumstances": {
+      "value": "Загинув у Феодосії від осколка під час радянського авіанальоту",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "tags": [
+      "художник"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Кримський художник-пейзажист із Феодосії, учень Куїнджі; символістські пейзажі Криму, серед пізніх робіт — «Дніпробуд» (1930)",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-esu-bohaievsky",
+        "src-enwiki-bohaievsky"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1891",
+          "display": "1891",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-esu-bohaievsky",
+            "src-enwiki-bohaievsky"
+          ]
+        },
+        "text": {
+          "value": "Вступив до Петербурзької академії мистецтв, навчався в майстерні Куїнджі до 1897; за en.wiki, його тимчасово відраховували «за брак таланту», а Куїнджі заступився",
+          "display": "Вступив до Петербурзької академії мистецтв, навчався в майстерні Куїнджі до 1897; за en.wiki, його тимчасово відраховували «за брак таланту», а Куїнджі заступився",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-esu-bohaievsky",
+            "src-enwiki-bohaievsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1930",
+          "display": "1930",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-esu-bohaievsky"
+          ]
+        },
+        "text": {
+          "value": "Написав «Дніпробуд»",
+          "display": "Написав «Дніпробуд»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-esu-bohaievsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1943",
+          "display": "1943",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-bohaievsky"
+          ]
+        },
+        "text": {
+          "value": "Загинув у Феодосії під час радянського авіанальоту",
+          "display": "Загинув у Феодосії під час радянського авіанальоту",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-bohaievsky"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "confidence": "green",
+    "sources": [
+      "src-esu-bohaievsky",
+      "src-enwiki-bohaievsky",
+      "src-enwiki-kuindzhi",
+      "src-esu-kuindzhi"
+    ]
+  },
+  {
+    "id": "mykola-roerich",
+    "name": {
+      "value": "Nicholas Roerich",
+      "display": "Микола Костянтинович Реріх",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-roerich",
+        "src-enwiki-kuindzhi",
+        "src-esu-kuindzhi"
+      ]
+    },
+    "name_variants": [
+      "Микола Реріх",
+      "Nicholas Roerich"
+    ],
+    "born": {
+      "value": "1874-10-09",
+      "display": "9 жовтня 1874",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-roerich"
+      ]
+    },
+    "died": {
+      "value": "1947-12-13",
+      "display": "13 грудня 1947",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-roerich"
+      ]
+    },
+    "birth_place": {
+      "value": "Санкт-Петербург",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-roerich"
+      ]
+    },
+    "death_place": {
+      "value": "Долина Кулу, Індія",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-roerich"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "художник"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Художник, письменник, археолог і філософ; серед учнів Куїнджі; ініціатор Пакту Реріха про захист культурних цінностей (1935)",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-roerich",
+        "src-enwiki-kuindzhi",
+        "src-esu-kuindzhi"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1893",
+          "display": "1893",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-roerich",
+            "src-enwiki-kuindzhi",
+            "src-esu-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Вступив одночасно до Петербурзького університету та Академії мистецтв; за en.wiki про Куїнджі та ЕСУ — його учень",
+          "display": "Вступив одночасно до Петербурзького університету та Академії мистецтв; за en.wiki про Куїнджі та ЕСУ — його учень",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-roerich",
+            "src-enwiki-kuindzhi",
+            "src-esu-kuindzhi"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1935",
+          "display": "1935",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-roerich"
+          ]
+        },
+        "text": {
+          "value": "Підписано Пакт Реріха — договір про захист культурних цінностей (США та країни Панамериканського союзу)",
+          "display": "Підписано Пакт Реріха — договір про захист культурних цінностей (США та країни Панамериканського союзу)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-roerich"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-roerich",
+      "src-enwiki-kuindzhi",
+      "src-esu-kuindzhi"
+    ]
+  },
+  {
+    "id": "arkadii-rylov",
+    "name": {
+      "value": "Arkady Rylov",
+      "display": "Аркадій Олександрович Рилов",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-rylov",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "name_variants": [
+      "Аркадій Рилов"
+    ],
+    "born": {
+      "value": "1870-01-29",
+      "display": "29 січня 1870",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-rylov"
+      ]
+    },
+    "died": {
+      "value": "1939-06-22",
+      "display": "22 червня 1939",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-rylov"
+      ]
+    },
+    "birth_place": {
+      "value": "Істобенськ, В'ятська губернія",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-rylov"
+      ]
+    },
+    "death_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "художник"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Художник-пейзажист, учень Куїнджі в Академії мистецтв (1894–1897); згодом голова Товариства імені Куїнджі",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-rylov"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1894",
+          "display": "1894",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-rylov",
+            "src-enwiki-kuindzhi"
+          ]
+        },
+        "text": {
+          "value": "Почав навчання в пейзажній майстерні Куїнджі в Академії мистецтв (до 1897)",
+          "display": "Почав навчання в пейзажній майстерні Куїнджі в Академії мистецтв (до 1897)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-rylov",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-rylov",
+      "src-enwiki-kuindzhi"
+    ]
+  },
+  {
+    "id": "viktor-zarubin",
+    "name": {
+      "value": "Viktor Zarubin",
+      "display": "Віктор Іванович Зарубін",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "name_variants": [
+      "Віктор Зарубін"
+    ],
+    "born": {
+      "value": "1866-11-13",
+      "display": "13 листопада 1866",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "died": {
+      "value": "1928-11-05",
+      "display": "5 листопада 1928",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "birth_place": {
+      "value": "Харків",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "death_place": {
+      "value": "Ленінград (нині Санкт-Петербург)",
+      "display": null,
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "художник"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Харків'янин, живописець і графік; закінчив фізико-математичний факультет Харківського університету, з 1896 навчався в майстерні Куїнджі; картини «В Україні» (1917), «Український пейзаж»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-esu-zarubin"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1896",
+          "display": "1896",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-esu-zarubin"
+          ]
+        },
+        "text": {
+          "value": "Вступив до Петербурзької академії мистецтв, майстерня Куїнджі",
+          "display": "Вступив до Петербурзької академії мистецтв, майстерня Куїнджі",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-esu-zarubin"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1912",
+          "display": "1912",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-esu-zarubin"
+          ]
+        },
+        "text": {
+          "value": "Отримав 1-шу премію імені Куїнджі за картину «Дружини рибалок (Тривога)»",
+          "display": "Отримав 1-шу премію імені Куїнджі за картину «Дружини рибалок (Тривога)»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-esu-zarubin"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "confidence": "green",
+    "sources": [
+      "src-esu-zarubin"
+    ]
   }
 ]

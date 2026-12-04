@@ -207,6 +207,13 @@ def validate_draft(draft: dict, kind: str | None = None, refs: dict | None = Non
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")
     elif kind == "work":
+        for i, ln in enumerate(draft.get("links") or []):
+            url = (ln or {}).get("url") or ""
+            if not url.startswith("https://") or not (ln or {}).get("label"):
+                errors.append(f"links[{i}]: потрібні label і url з https://")
+            host = url.split("/")[2].lower() if url.count("/") >= 2 else ""
+            if host.endswith(".ru") or host.endswith(".su"):
+                errors.append(f"links[{i}]: російські ресурси заборонені ({host})")
         if not draft.get("id"):
             errors.append("id: обов'язковий (slug)")
         if not draft.get("authors"):

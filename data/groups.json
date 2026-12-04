@@ -228,6 +228,18 @@
             "src-enwiki-kuindzhi"
           ]
         }
+      },
+      {
+        "person": "arkadii-rylov",
+        "role": {
+          "value": "голова товариства",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-rylov"
+          ]
+        }
       }
     ],
     "other_members": {
@@ -256,7 +268,7 @@
       "confidence": null,
       "sources": []
     },
-    "updated_at": "2026-12-03",
+    "updated_at": "2026-12-04",
     "confidence": "yellow",
     "sources": [
       "src-eou-kuindzhi",

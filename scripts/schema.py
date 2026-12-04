@@ -153,7 +153,7 @@ def work_template(id_: str | None = None) -> dict:
         "year": labeled_field(),
         "type": None,  # поема, роман, стаття, журнал...
         "authors": [],  # [{person, role}] — автор(и), редактор, співзасновник
-        "text_url": None,
+        "links": [],  # [{label, url}] — де прочитати/подивитися (без російських ресурсів)
         "summary": labeled_field(),
         "mentions": [],  # [{person, note: мічене поле}] — кого твір згадує або хто долучився
         "confidence": None,

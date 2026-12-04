@@ -104,6 +104,12 @@
         "src-eou-franko"
       ]
     },
+    "links": [
+      {
+        "label": "Повний текст — УкрЛіб",
+        "url": "https://www.ukrlib.com.ua/books/printit.php?tid=647"
+      }
+    ],
     "mentions": [],
     "confidence": "yellow",
     "sources": [
@@ -151,6 +157,12 @@
         "src-enwiki-franko"
       ]
     },
+    "links": [
+      {
+        "label": "Повний текст (кілька сторінок) — УкрЛіб",
+        "url": "https://www.ukrlib.com.ua/books/printit.php?tid=625"
+      }
+    ],
     "mentions": [],
     "confidence": "green",
     "sources": [
@@ -195,6 +207,12 @@
         "src-ifranko-lesja-ukrajinka"
       ]
     },
+    "links": [
+      {
+        "label": "Текст статті — Вікіджерела",
+        "url": "https://uk.wikisource.org/wiki/%D0%9B%D0%B5%D1%81%D1%8F_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%BA%D0%B0_(%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D0%BE)"
+      }
+    ],
     "mentions": [
       {
         "person": "lesia-ukrainka",
@@ -266,6 +284,12 @@
         "src-enwiki-franko"
       ]
     },
+    "links": [
+      {
+        "label": "Повний текст (4 сторінки) — УкрЛіб",
+        "url": "https://www.ukrlib.com.ua/books/printit.php?tid=633"
+      }
+    ],
     "mentions": [],
     "confidence": "green",
     "sources": [
@@ -310,6 +334,12 @@
         "src-eou-kuindzhi"
       ]
     },
+    "links": [
+      {
+        "label": "Зображення — Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Ukrainian_night_1876.jpg"
+      }
+    ],
     "mentions": [],
     "confidence": "yellow",
     "sources": [
@@ -356,6 +386,12 @@
         "src-enwiki-kuindzhi"
       ]
     },
+    "links": [
+      {
+        "label": "Зображення — Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg"
+      }
+    ],
     "mentions": [],
     "confidence": "green",
     "sources": [
