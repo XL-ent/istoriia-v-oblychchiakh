@@ -83,9 +83,10 @@
       "value": "1878",
       "display": "1878",
       "precision": "exact",
-      "confidence": "yellow",
+      "confidence": "green",
       "sources": [
-        "src-eou-franko"
+        "src-eou-franko",
+        "src-ifranko-kameniari"
       ]
     },
     "type": "поема",
@@ -104,6 +105,67 @@
         "src-eou-franko"
       ]
     },
+    "context": [
+      {
+        "value": "Написаний 1878 року — того ж року, коли Франко вийшов із в'язниці. 11 червня 1877 його заарештували у справі «таємного соціалістичного товариства» (за листування з Драгомановим); 21 січня 1878 суд засудив, 5 березня 1878 звільнили. Слідчий арешт у термін не зарахували",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-ifranko-biography",
+          "src-ifranko-kameniari"
+        ]
+      },
+      {
+        "value": "Після вироку Франко втратив стипендію і, маючи судимість, не міг стати вчителем; у в'язниці застудився, і хвороба стала хронічною. Батько Ольги Рошкевич, священник, відмовив йому у сватанні й заборонив доньці бачитися з «злочинцем» — шлюб не відбувся",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-biography"
+        ]
+      },
+      {
+        "value": "Уперше надрукований у збірці «Дзвін» (Львів, серпень 1878). Франко з Павликом видали її замість журналу «Громадський друг», числа якого конфіскувала поліція. «Дзвін» теж конфіскували, суд наказав знищити наклад, але більшість його вже встигла розійтися",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-zbruc-dzvin",
+          "src-ifranko-kameniari"
+        ]
+      },
+      {
+        "value": "Сам Франко 1911 року писав, що вірш не автобіографічний: його навіяли робітники, які товкли каміння на дорозі, та розповідь про прокладання залізничного тунелю в Карпатах біля Дуклі. Він назвав вірш «пластичною проекцією того настрою, який у ту пору переживав не тільки я сам»",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-kameniari"
+        ]
+      },
+      {
+        "value": "За Збручем, вірш написано під враженням від брукування вулиці Кляйнівської у Львові, де була друкарня; згодом її перейменували на вулицю Каменярів",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-zbruc-dzvin"
+        ]
+      },
+      {
+        "value": "Образ тисяч молотів, що розбивають скелю, дав назву наступній збірці Франка й Павлика — «Молот» (грудень 1878)",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-zbruc-molot"
+        ]
+      }
+    ],
+    "events": [
+      "franko-arrest-1877"
+    ],
     "links": [
       {
         "label": "Повний текст — УкрЛіб",
@@ -113,10 +175,14 @@
     "mentions": [],
     "confidence": "yellow",
     "sources": [
+      "src-enwiki-franko",
       "src-eou-franko",
-      "src-enwiki-franko"
+      "src-ifranko-biography",
+      "src-ifranko-kameniari",
+      "src-zbruc-dzvin",
+      "src-zbruc-molot"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "boryslav-smiietsia",

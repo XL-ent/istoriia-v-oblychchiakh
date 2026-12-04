@@ -592,6 +592,21 @@ function bindCardLinks(content) {
     const w = (state.works || []).find(x => x.id === a.dataset.work);
     if (w) selectWork(w);
   }));
+  content.querySelectorAll(".card-event-link").forEach(a => {
+    if (a.dataset.bound) return;
+    a.dataset.bound = "1";
+    a.addEventListener("click", e => { e.preventDefault(); clearSelection(); toggleEvent(a.dataset.event); });
+  });
+}
+
+// Контекст появи твору: події на графі + обставини (поле context у works.json)
+function workContext(w) {
+  const evs = (w.events || []).map(id => state.events.find(e => e.id === id)).filter(Boolean);
+  const evHtml = evs.map(ev =>
+    `<div class="field-row plain"><a href="#" class="card-event-link" data-event="${ev.id}">◆ ${fieldDisplay(ev.name)}, ${fieldDisplay(ev.from)}</a></div>`).join("");
+  const ctx = (w.context || []).map(f => renderCompactRow("", fieldDisplay(f), f.confidence, f.sources, null)).join("");
+  if (!evHtml && !ctx) return "";
+  return `<div class="card-section">контекст</div>${evHtml}${ctx}`;
 }
 
 // Посилання «де прочитати / подивитися» (поле links у works.json)
@@ -617,6 +632,7 @@ function showWorkCard(w) {
     ${renderCompactRow("рік", fieldDisplay(w.year), w.year.confidence, w.year.sources, null)}
     ${authors}
     ${renderField("про що", w.summary)}
+    ${workContext(w)}
     ${workLinks(w)}
     ${mentions ? `<div class="card-section">пов'язані люди</div>${mentions}` : ""}
     ${renderSourcesFooter()}
