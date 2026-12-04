@@ -799,7 +799,7 @@ function updateGroupHulls() {
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   groupLayer.selectAll("g.group").each(function (gr) {
     const pts = [];
-    if (!state.expandedGroups.has(gr.id)) { d3.select(this).attr("display", "none"); return; }
+    if (gr.repId && !state.expandedGroups.has(gr.id)) { d3.select(this).attr("display", "none"); return; }
     groupMemberIds(gr).forEach(id => {
       const n = nodesById.get(id);
       if (!n || isHidden(n)) return;
@@ -824,7 +824,7 @@ function updateGroupHulls() {
 }
 
 function selectGroup(gr) {
-  if (!state.expandedGroups.has(gr.id)) toggleGroup(gr.id, true);
+  if (gr.repId && !state.expandedGroups.has(gr.id)) toggleGroup(gr.id, true);
   clearEventSpotlight();
   clearPersonFocus();
   groupLayer.selectAll("g.group").classed("active", d => d.id === gr.id);
@@ -1679,6 +1679,7 @@ function updateLabelVisibility() {
 
 // Листки: люди з одним-єдиним зв'язком. Якщо в хаба таких 3+, вони за замовчуванням
 // згорнуті в значок «+N» біля хаба (напр. учні Куїнджі).
+const GROUP_COLLAPSE_MAX_DEGREE = 3; // учасник із більшою кількістю зв'язків не ховається в «+N»
 function computeCollapsible(nodes, links) {
   const deg = new Map(), nb = new Map();
   links.forEach(l => {
@@ -1707,10 +1708,13 @@ function computeCollapsible(nodes, links) {
     const members = groupMemberIds(gr).map(id => byId.get(id)).filter(Boolean);
     if (members.length < 2) return;
     const rep = members.reduce((a, b) => (b.degree > a.degree ? b : a));
+    // згортаємо лише «другорядних» учасників; добре пов'язані (Шевченко, Куліш…) лишаються на графі
+    const minor = members.filter(m => m !== rep && m.degree <= GROUP_COLLAPSE_MAX_DEGREE);
+    if (!minor.length) return;
     gr.repId = rep.id;
-    gr.otherIds = members.filter(m => m !== rep).map(m => m.id);
+    gr.otherIds = minor.map(m => m.id);
     (rep.repGroups = rep.repGroups || []).push(gr.id);
-    members.forEach(m => { if (m !== rep) (m.collapseGroups = m.collapseGroups || []).push(gr.id); });
+    minor.forEach(m => { (m.collapseGroups = m.collapseGroups || []).push(gr.id); });
   });
 }
 
