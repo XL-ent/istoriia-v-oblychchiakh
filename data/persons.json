@@ -7986,5 +7986,782 @@
       "src-enwiki-kosinski-uprising"
     ],
     "updated_at": "2026-12-04"
+  },
+  {
+    "id": "ivan-puluj",
+    "name": {
+      "value": "Ivan Puluj",
+      "display": "Іван Пулюй",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-puluj",
+        "src-enwiki-puluj"
+      ]
+    },
+    "name_variants": [
+      "Johann Puluj"
+    ],
+    "born": {
+      "value": "1845-02-02",
+      "display": "2 лютого 1845",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-puluj",
+        "src-enwiki-puluj"
+      ]
+    },
+    "died": {
+      "value": "1918-01-31",
+      "display": "31 січня 1918",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-puluj",
+        "src-enwiki-puluj"
+      ]
+    },
+    "birth_place": {
+      "value": "Hrymailiv, Galicia",
+      "display": "Гримайлів, Галичина",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-puluj",
+        "src-enwiki-puluj"
+      ]
+    },
+    "death_place": {
+      "value": "Prague",
+      "display": "Прага",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-puluj",
+        "src-enwiki-puluj"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "фізик",
+      "науковець",
+      "перекладач",
+      "громадський діяч"
+    ],
+    "epochs": [
+      "galicia-austro-hungarian"
+    ],
+    "summary": {
+      "value": "Фізик і винахідник із Галичини, професор Празької політехніки; досліджував катодні промені й, за EoU, спостерігав «невидимі промені» ще до Рентгена. Разом із Кулішем і Нечуєм-Левицьким перекладав Біблію українською.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-puluj",
+        "src-enwiki-puluj"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "професор Німецької політехніки в Празі",
+          "display": "професор Німецької політехніки в Празі",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-puluj",
+            "src-enwiki-puluj"
+          ]
+        },
+        "from": {
+          "value": "1884",
+          "display": "1884",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-puluj",
+            "src-enwiki-puluj"
+          ]
+        },
+        "to": {
+          "value": "1916",
+          "display": "1916",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-puluj",
+            "src-enwiki-puluj"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1865",
+          "display": "1865",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-puluj"
+          ]
+        },
+        "text": {
+          "value": "Заснував у Відні Товариство українських богословів (з 1868 — студентське товариство «Січ»)",
+          "display": "Заснував у Відні Товариство українських богословів (з 1868 — студентське товариство «Січ»)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-puluj"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1871",
+          "display": "1871",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-puluj"
+          ]
+        },
+        "text": {
+          "value": "З Кулішем переклав Євангеліє; видав у Відні перший молитовник живою українською",
+          "display": "З Кулішем переклав Євангеліє; видав у Відні перший молитовник живою українською",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-puluj"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1881",
+          "display": "1881",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-puluj"
+          ]
+        },
+        "text": {
+          "value": "Створив «лампу Пулюя»; 1880–1883 — праці про катодні промені",
+          "display": "Створив «лампу Пулюя»; 1880–1883 — праці про катодні промені",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-puluj"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1896",
+          "display": "1896",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-puluj",
+            "src-enwiki-puluj"
+          ]
+        },
+        "text": {
+          "value": "Опублікував працю про походження Х-променів; за en.wiki — через шість тижнів після Рентгена, за EoU — спостерігав ці промені на кілька років раніше, але не публікував",
+          "display": "Опублікував працю про походження Х-променів; за en.wiki — через шість тижнів після Рентгена, за EoU — спостерігав ці промені на кілька років раніше, але не публікував",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-puluj",
+            "src-enwiki-puluj"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-puluj",
+      "src-enwiki-puluj"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "ivan-nechui-levytskyi",
+    "name": {
+      "value": "Ivan Nechui-Levytsky",
+      "display": "Іван Нечуй-Левицький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "name_variants": [
+      "Іван Семенович Левицький"
+    ],
+    "born": {
+      "value": "1838-11-25",
+      "display": "25 (13) листопада 1838",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "died": {
+      "value": "1918-04",
+      "display": "квітень 1918 (EoU — 15 квітня, en.wiki — 2 квітня)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "birth_place": {
+      "value": "Stebliv, Kyiv gubernia",
+      "display": "Стеблів, Київщина",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "death_place": {
+      "value": "Kyiv",
+      "display": "Київ",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "драматург",
+      "педагог"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Прозаїк-реаліст і драматург, автор «Кайдашевої сім'ї» та «Миколи Джері». Через цензуру друкувався здебільшого в галицьких виданнях; допомагав Кулішеві з першим повним перекладом Біблії українською.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1865",
+          "display": "1865",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-nechui",
+            "src-enwiki-nechui"
+          ]
+        },
+        "text": {
+          "value": "Закінчив Київську духовну академію й почав писати",
+          "display": "Закінчив Київську духовну академію й почав писати",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-nechui",
+            "src-enwiki-nechui"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1874",
+          "display": "1874",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-nechui"
+          ]
+        },
+        "text": {
+          "value": "Повість «Хмари» — за EoU, перший український прозовий твір про національне визволення",
+          "display": "Повість «Хмари» — за EoU, перший український прозовий твір про національне визволення",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-nechui"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1875",
+          "display": "1875",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-nechui",
+            "src-enwiki-nechui"
+          ]
+        },
+        "text": {
+          "value": "Комедія «На Кожум'яках» — її Старицький переробив на «За двома зайцями»",
+          "display": "Комедія «На Кожум'яках» — її Старицький переробив на «За двома зайцями»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-nechui",
+            "src-enwiki-nechui"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1878",
+          "display": "1878",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-nechui"
+          ]
+        },
+        "text": {
+          "value": "Повість «Микола Джеря»",
+          "display": "Повість «Микола Джеря»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-nechui"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1918",
+          "display": "1918",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-nechui"
+          ]
+        },
+        "text": {
+          "value": "Помер у київській богадільні від голоду й хвороб",
+          "display": "Помер у київській богадільні від голоду й хвороб",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-nechui"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-nechui",
+      "src-enwiki-nechui"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "ahatanhel-krymskyi",
+    "name": {
+      "value": "Ahatanhel Krymsky",
+      "display": "Агатангел Кримський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-krymsky",
+        "src-enwiki-krymsky"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1871-01-15",
+      "display": "15 (3) січня 1871",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-krymsky",
+        "src-enwiki-krymsky"
+      ]
+    },
+    "died": {
+      "value": "1942-01-25",
+      "display": "25 січня 1942",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-krymsky",
+        "src-enwiki-krymsky"
+      ]
+    },
+    "birth_place": {
+      "value": "Volodymyr-Volynskyi",
+      "display": "Володимир-Волинський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-krymsky",
+        "src-enwiki-krymsky"
+      ]
+    },
+    "death_place": {
+      "value": "Kustanai prison, Kazakhstan",
+      "display": "в'язниця Кустанаю, Казахстан",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-krymsky",
+        "src-enwiki-krymsky"
+      ]
+    },
+    "death_circumstances": {
+      "value": "Помер у в'язниці; офіційно — від виснаження, за іншою версією — від катувань",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-krymsky"
+      ]
+    },
+    "tags": [
+      "сходознавець",
+      "мовознавець",
+      "письменник",
+      "перекладач",
+      "науковець"
+    ],
+    "epochs": [
+      "russian-empire-period",
+      "soviet-ukraine"
+    ],
+    "summary": {
+      "value": "Сходознавець, мовознавець і письменник-поліглот, один із засновників Української академії наук і її перший неодмінний секретар. На його політичні погляди найбільше вплинули Франко й Драгоманов; 1941 заарештований НКВС, помер у в'язниці в Казахстані.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-krymsky",
+        "src-enwiki-krymsky"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "неодмінний секретар Всеукраїнської академії наук",
+          "display": "неодмінний секретар Всеукраїнської академії наук",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        },
+        "from": {
+          "value": "1918",
+          "display": "1918",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        },
+        "to": {
+          "value": "1929",
+          "display": "1929",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1896",
+          "display": "1896",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        },
+        "text": {
+          "value": "Закінчив Московський університет; 1896–1898 досліджував Сирію й Ліван",
+          "display": "Закінчив Московський університет; 1896–1898 досліджував Сирію й Ліван",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1901",
+          "display": "1901",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-krymsky"
+          ]
+        },
+        "text": {
+          "value": "Збірка поезій «Пальмове гілля»",
+          "display": "Збірка поезій «Пальмове гілля»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-krymsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1918",
+          "display": "1918",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        },
+        "text": {
+          "value": "Переїхав до Києва, став одним із засновників ВУАН",
+          "display": "Переїхав до Києва, став одним із засновників ВУАН",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1930",
+          "display": "1930",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        },
+        "text": {
+          "value": "Відсторонений від наукової роботи; праці заборонені",
+          "display": "Відсторонений від наукової роботи; праці заборонені",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-krymsky",
+            "src-enwiki-krymsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1941",
+          "display": "1941",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-krymsky"
+          ]
+        },
+        "text": {
+          "value": "У липні заарештований НКВС за «антирадянську націоналістичну діяльність»; помер у в'язниці 25 січня 1942. Реабілітований 1960",
+          "display": "У липні заарештований НКВС за «антирадянську націоналістичну діяльність»; помер у в'язниці 25 січня 1942. Реабілітований 1960",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-krymsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-krymsky",
+      "src-enwiki-krymsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "olha-franko",
+    "name": {
+      "value": "Olha Franko",
+      "display": "Ольга Франко (Хоружинська)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-boell-olha-franko"
+      ]
+    },
+    "name_variants": [
+      "Ольга Хоружинська"
+    ],
+    "born": {
+      "value": "1864",
+      "display": "1864",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-boell-olha-franko"
+      ]
+    },
+    "died": {
+      "value": "1941-07",
+      "display": "липень 1941",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-boell-olha-franko"
+      ]
+    },
+    "birth_place": {
+      "value": "Bibrky, Poltava gubernia",
+      "display": "с. Бібрки, Полтавщина",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-boell-olha-franko"
+      ]
+    },
+    "death_place": {
+      "value": "Lviv",
+      "display": "Львів",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-boell-olha-franko"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "перекладачка",
+      "етнографка",
+      "громадська діячка"
+    ],
+    "epochs": [
+      "galicia-austro-hungarian"
+    ],
+    "summary": {
+      "value": "Дружина й співробітниця Івана Франка, родом із Полтавщини, навчалася на Вищих жіночих курсах у Києві. Перекладала, публікувала фольклорні записи, на кошти з її маєтку виходив журнал «Житє і слово»; одна з перших діячок жіночого руху в Галичині.",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-boell-olha-franko"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1885",
+          "display": "1885",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-boell-olha-franko"
+          ]
+        },
+        "text": {
+          "value": "Взимку познайомилася з Франком у Києві; у вересні він освідчився листом",
+          "display": "Взимку познайомилася з Франком у Києві; у вересні він освідчився листом",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-boell-olha-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1886",
+          "display": "1886",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-boell-olha-franko",
+            "src-eou-franko"
+          ]
+        },
+        "text": {
+          "value": "4 травня вийшла заміж за Франка в Києві",
+          "display": "4 травня вийшла заміж за Франка в Києві",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-boell-olha-franko",
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1941",
+          "display": "1941",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-boell-olha-franko"
+          ]
+        },
+        "text": {
+          "value": "Померла у Львові, похована на Личаківському цвинтарі біля чоловіка",
+          "display": "Померла у Львові, похована на Личаківському цвинтарі біля чоловіка",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-boell-olha-franko"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-boell-olha-franko"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]

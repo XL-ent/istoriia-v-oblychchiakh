@@ -1390,5 +1390,109 @@
       "src-eou-kosynsky",
       "src-eou-ostrozkyi-kostiantyn-vasyl"
     ]
+  },
+  {
+    "id": "ukrainian-bible-1903",
+    "name": {
+      "value": "First complete Ukrainian Bible",
+      "display": "Перша повна Біблія українською",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish",
+        "src-enwiki-nechui"
+      ]
+    },
+    "from": {
+      "value": "1903",
+      "display": "1903",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-kulish",
+        "src-eou-puluj",
+        "src-enwiki-nechui"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "church",
+      "culture"
+    ],
+    "summary": {
+      "value": "Британське і закордонне біблійне товариство видало у Відні перший повний переклад Біблії сучасною українською мовою. Працю почав Куліш (Євангеліє 1871 разом із Пулюєм), завершили після його смерті 1897 Пулюй і Нечуй-Левицький",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish",
+        "src-eou-puluj",
+        "src-enwiki-nechui"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "panteleimon-kulish",
+        "kind": "творчість",
+        "description": {
+          "value": "Почав переклад; вийшов уже посмертно",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kulish",
+            "src-enwiki-kulish"
+          ]
+        }
+      },
+      {
+        "person": "ivan-puluj",
+        "kind": "творчість",
+        "description": {
+          "value": "Співперекладач: Євангеліє й Новий Заповіт із Кулішем, Старий Заповіт із Нечуєм",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-puluj"
+          ]
+        }
+      },
+      {
+        "person": "ivan-nechui-levytskyi",
+        "kind": "творчість",
+        "description": {
+          "value": "Допомагав завершити переклад",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-nechui",
+            "src-eou-puluj"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "_meta": {
+      "kind": "event"
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-kulish",
+      "src-enwiki-nechui",
+      "src-enwiki-puluj",
+      "src-eou-kulish",
+      "src-eou-nechui",
+      "src-eou-puluj"
+    ]
   }
 ]

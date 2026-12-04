@@ -1029,7 +1029,22 @@
         "url": "https://osvita.ua/school/literature/s/75358/"
       }
     ],
-    "mentions": [],
+    "mentions": [
+      {
+        "person": "ivan-nechui-levytskyi",
+        "note": {
+          "value": "Автор комедії «На Кожум'яках», на якій побудована п'єса",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-nechui",
+            "src-enwiki-nechui",
+            "src-enwiki-starytsky"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
       "src-enwiki-starytsky"
@@ -1295,6 +1310,176 @@
     "sources": [
       "src-eou-zabludow-gospel",
       "src-eou-fedorov"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "kaidasheva-simia",
+    "title": {
+      "value": "«Кайдашева сім'я»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "year": {
+      "value": "1879",
+      "display": "1879 (en.wiki — 1878)",
+      "precision": "disputed",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "type": "повість",
+    "authors": [
+      {
+        "person": "ivan-nechui-levytskyi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Найвідоміша повість Нечуя-Левицького; за нею зняли міні-серіал (1993–1996) і серіал «Спіймати Кайдаша» (2020)",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "context": [],
+    "events": [],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/n/63590/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-nechui",
+      "src-enwiki-nechui"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "mykola-dzheria",
+    "title": {
+      "value": "«Микола Джеря»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "year": {
+      "value": "1878",
+      "display": "1878",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "type": "повість",
+    "authors": [
+      {
+        "person": "ivan-nechui-levytskyi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Одна з найвідоміших повістей Нечуя-Левицького",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "context": [
+      {
+        "value": "Через імперську цензуру твори Нечуя виходили здебільшого в галицьких виданнях («Правда», «Діло», «Зоря»)",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-nechui"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/n/71947/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-nechui",
+      "src-enwiki-nechui"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "na-kozhumiakakh",
+    "title": {
+      "value": "«На Кожум'яках»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "year": {
+      "value": "1875",
+      "display": "1875",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "type": "комедія",
+    "authors": [
+      {
+        "person": "ivan-nechui-levytskyi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Комедія з київського міщанського життя; Старицький переробив її на «За двома зайцями»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui"
+      ]
+    },
+    "context": [],
+    "events": [],
+    "links": [],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-nechui",
+      "src-enwiki-nechui"
     ],
     "updated_at": "2026-12-04"
   }
