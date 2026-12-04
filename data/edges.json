@@ -1614,5 +1614,277 @@
       "src-enwiki-ostrogski-wasyl"
     ],
     "updated_at": "2026-12-04"
+  },
+  {
+    "from": "ivan-franko",
+    "to": "olha-franko",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1886",
+        "display": "1886",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-boell-olha-franko",
+          "src-eou-franko",
+          "src-enwiki-franko"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружжя з 4 травня 1886; вона допомагала в літературній роботі, вела листування й справи з видавцями",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-boell-olha-franko",
+        "src-eou-franko",
+        "src-enwiki-franko"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-boell-olha-franko",
+      "src-eou-franko",
+      "src-enwiki-franko"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "ivan-puluj",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1871",
+        "display": "1871",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-puluj"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Разом переклали Євангеліє (1871) і Новий Заповіт (1880)",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-puluj"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-puluj"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "ivan-nechui-levytskyi",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Нечуй-Левицький допомагав Кулішеві з першим повним перекладом Біблії, виданим 1903 у Відні",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-nechui",
+        "src-enwiki-puluj"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-nechui",
+      "src-enwiki-puluj"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "ivan-puluj",
+    "to": "ivan-nechui-levytskyi",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Разом перекладали Старий Заповіт для Біблії 1903 року",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-puluj"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-puluj"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "ivan-nechui-levytskyi",
+    "to": "mykhailo-starytsky",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1883",
+        "display": "1883",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-nechui",
+          "src-enwiki-nechui",
+          "src-enwiki-starytsky"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Старицький переробив комедію Нечуя «На Кожум'яках» (1875) на «За двома зайцями»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-nechui",
+        "src-enwiki-nechui",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-nechui",
+      "src-enwiki-nechui",
+      "src-enwiki-starytsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "ivan-franko",
+    "to": "ahatanhel-krymskyi",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "За EoU, Франко дуже вплинув на політичні погляди Кримського; той писав статті й рецензії про Франка",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-krymsky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-krymsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "mykhailo-drahomanov",
+    "to": "ahatanhel-krymskyi",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "За EoU, Драгоманов дуже вплинув на політичні погляди Кримського; той написав статтю про Драгоманова-етнографа",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-krymsky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-krymsky"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]
