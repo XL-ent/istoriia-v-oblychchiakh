@@ -141,6 +141,12 @@ def check_references(draft: dict, kind: str, refs: dict) -> list[str]:
     for s in sorted(set(srcs)):
         if s not in refs["sources"]:
             errors.append(f"sources: джерела {s!r} немає в sources.json")
+    if kind == "person":
+        for key in ("inspirations", "seen_by"):
+            for i, it in enumerate(draft.get(key) or []):
+                pid = (it or {}).get("person")
+                if pid and pid not in refs["persons"]:
+                    errors.append(f"{key}[{i}].person: людини {pid!r} немає в persons.json")
     if kind == "edge":
         for end in ("from", "to"):
             if draft.get(end) and draft[end] not in refs["persons"]:

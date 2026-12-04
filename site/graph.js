@@ -1262,6 +1262,24 @@ function showCard(p) {
         null)).join("")
     : "";
 
+  // ідеї в часі; чим надихався; яким бачили сучасники
+  const ideas = (p.ideas || []).filter(f => isFieldFilled(f.when) && isFieldFilled(f.text))
+    .slice().sort((a, b) => String(a.when.value).localeCompare(String(b.when.value)));
+  const ideasHtml = ideas.length
+    ? `<div class="card-section-title">ідеї та погляди</div>` + ideas.map(f => renderCompactRow(
+        fieldDisplay(f.when), fieldDisplay(f.text),
+        worstConfidence([f.when.confidence, f.text.confidence]), unionSources([f.when, f.text]), null)).join("")
+    : "";
+  const peopleRows = (list, title) => {
+    const rows = (list || []).filter(x => isFieldFilled(x.text));
+    if (!rows.length) return "";
+    return `<div class="card-section-title">${title}</div>` + rows.map(x => renderCompactRow("",
+      `${x.person && state.personsById.has(x.person) ? `<b>${personLink(x.person)}</b>: ` : ""}${fieldDisplay(x.text)}`,
+      x.text.confidence, x.text.sources, null)).join("");
+  };
+  const inspHtml = peopleRows(p.inspirations, "чим надихався");
+  const seenHtml = peopleRows(p.seen_by, "яким його бачили");
+
   // твори людини і твори, що про неї згадують
   const own = worksOf(p.id), about = worksMentioning(p.id);
   const worksHtml = (own.length || about.length) ? `<div class="card-section-title">твори</div>` +
@@ -1292,6 +1310,9 @@ function showCard(p) {
     ${renderField("опис", p.summary)}
     ${rolesHtml}
     ${factsHtml}
+    ${ideasHtml}
+    ${inspHtml}
+    ${seenHtml}
     ${worksHtml}
     ${(p.tags || []).length ? `<div class="field-row plain"><span class="field-label">теги</span> <span class="field-value">${p.tags.join(", ")}</span></div>` : ""}
     ${renderSourcesFooter()}

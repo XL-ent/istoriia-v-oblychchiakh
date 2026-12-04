@@ -714,16 +714,386 @@
         }
       }
     ],
+    "ideas": [
+      {
+        "when": {
+          "value": "1876",
+          "display": "1876",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-ifranko-biography-uk",
+            "src-zbruc-nakhlik-franko"
+          ]
+        },
+        "text": {
+          "value": "Під впливом Драгоманова переймає раціоналізм і позитивізм; самовизначається як український діяч «виразно прогресивного, соціалістичного напрямку»",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-ifranko-biography-uk",
+            "src-zbruc-nakhlik-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1878",
+          "display": "1878",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        },
+        "text": {
+          "value": "Після в'язниці вивчає Маркса й Енгельса",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1890",
+          "display": "1890",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-ifranko-biography-uk"
+          ]
+        },
+        "text": {
+          "value": "Разом із Павликом за підтримки Драгоманова засновує Русько-українську радикальну партію і пише її програму; очолює її до 1898",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-ifranko-biography-uk"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1897",
+          "display": "1897",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-zbruc-nakhlik-franko"
+          ]
+        },
+        "text": {
+          "value": "«Мій руський патріотизм – то не сентимент, не національна гордість, то тяжке ярмо, покладене долею на мої плечі» (стаття «Дещо про себе самого»)",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-zbruc-nakhlik-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1898",
+          "display": "1898",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        },
+        "text": {
+          "value": "«Соціалізм і соціал-демократизм» — гостра критика української соціал-демократії та соціалізму Маркса й Енгельса. Марксизм для нього — релігія, заснована на догмах ненависті й класової боротьби; суб'єктами історії він вважає нації, а не класи",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1899",
+          "display": "1899",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko",
+            "src-ifranko-biography-uk",
+            "src-zbruc-nakhlik-franko"
+          ]
+        },
+        "text": {
+          "value": "Виходить із Радикальної партії і разом із Грушевським засновує Національно-демократичну, де лишається до 1904. За Нахліком, у другій половині 1890-х — на початку 1900-х переходить на державницькі позиції",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko",
+            "src-ifranko-biography-uk",
+            "src-zbruc-nakhlik-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1903",
+          "display": "1903",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-franko"
+          ]
+        },
+        "text": {
+          "value": "«Що таке поступ?» — критика комуністичного уявлення про державу",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1906",
+          "display": "1906",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        },
+        "text": {
+          "value": "Дорікає Драгоманову, що той пов'язував долю України з долею Росії; критикує його федералізм",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      }
+    ],
+    "inspirations": [
+      {
+        "person": "mykhailo-drahomanov",
+        "text": {
+          "value": "Зустріч із Драгомановим у Львівському університеті справила на Франка величезне враження; той став його наставником, але згодом їхні погляди на соціалізм і національне питання розійшлися",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-eou-franko",
+            "src-zbruc-nakhlik-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "Література: «головним моїм взірцем був Золя, потрохи Діккенс, Брет-Гарт, Марк Твен і Щедрін… Зрештою, я шукав собі сам дороги» (лист до Агатангела Кримського, 1898)",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-zbruc-nakhlik-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "Фольклор — від самого початку: перший запис казки надрукував 1876; згодом «Галицько-руські народні приповідки» та «Студії над українськими народними піснями»",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ifranko-biography-uk",
+            "src-eou-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "Світова культура: теми брав «від свого народу і з джерел світової культури» — Схід, антика, Ренесанс; перекладав із 14 мов (Гете, Гейне, Данте, Шекспір та інші)",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "Старий Заповіт: знайомство з євреями спонукало його читати й перекладати частини Біблії",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-franko"
+          ]
+        }
+      }
+    ],
+    "seen_by": [
+      {
+        "person": null,
+        "text": {
+          "value": "«Каменярі» стали патріотичним гімном і вплинули на світогляд цілого покоління; від вірша пішло прізвисько «Каменяр»",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "person": "mykhailo-hrushevskyi",
+        "text": {
+          "value": "Із приїздом Грушевського до Львова 1894 вони разом перетворили Наукове товариство ім. Шевченка на подобу академії і редагували «Літературно-науковий вісник»; Франко допомагав із німецьким перекладом «Історії України-Руси»",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-ifranko-biography-uk"
+          ]
+        }
+      },
+      {
+        "person": "lesia-ukrainka",
+        "text": {
+          "value": "1901 року записала кілька народних пісень із його співу",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-ifranko-biography-uk"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "Народовці побоювалися його радикальних і соціалістичних ідей; частина сучасників називала його «єврейським найманцем» за солідарність із євреями",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "1897: стаття про Міцкевича як «поета зради» викликала «безприкладні напади» польської преси і коштувала йому місця в «Kurjer Lwowski»; Романчук у «Ділі» закидав йому «нелюбов до русинів». Нахлік називає 1897 морально найважчим роком поета",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ifranko-cv1909",
+            "src-eou-franko",
+            "src-zbruc-nakhlik-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "1898: громада відзначила 25-ліття його творчості. На банкеті він сказав: «Зробили мене гетьманом, яким я ніколи не був і не хотів бути»",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-franko",
+            "src-ifranko-banket-1898"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "1902: за en.wiki, будинок у Львові купили студенти й громадськість, засоромлені його бідністю; за автобіографією 1909, його збудували за національний дарунок і віно дружини, а позику погашав син",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-franko",
+            "src-ifranko-cv1909",
+            "src-ifranko-biography-uk"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "Після 1908, коли хвороба паралізувала руки, громада зібрала кошти через «Складки на хорого письменника»; писати йому допомагали сини",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-ifranko-khvoroba",
+            "src-enwiki-franko"
+          ]
+        }
+      },
+      {
+        "person": null,
+        "text": {
+          "value": "1906 — почесний доктор Харківського університету; царський уряд відхилив пропозицію прийняти його до Російської академії наук",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-franko"
+          ]
+        }
+      }
+    ],
     "confidence": "yellow",
     "sources": [
-      "src-eou-toronto",
-      "src-ukwiki-franko",
       "src-enwiki-franko",
       "src-eou-franko",
+      "src-eou-pavlyk",
+      "src-eou-toronto",
+      "src-ifranko-banket-1898",
       "src-ifranko-biography",
-      "src-eou-pavlyk"
+      "src-ifranko-biography-uk",
+      "src-ifranko-cv1909",
+      "src-ifranko-khvoroba",
+      "src-ukwiki-franko",
+      "src-zbruc-nakhlik-franko"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "lesia-ukrainka",

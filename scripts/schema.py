@@ -95,6 +95,9 @@ def person_template(id_: str | None = None, requested_name: str | None = None) -
         "summary": labeled_field(),
         "roles": [],
         "facts": [],  # ключові факти: [{when, text}], див. fact_template()
+        "ideas": [],  # ідеї та погляди в часі: [{when, text}] — як змінювались
+        "inspirations": [],  # чим/ким надихався: [{person: id|None, text}]
+        "seen_by": [],  # яким його бачили сучасники: [{person: id|None, text}]
         "confidence": None,  # обчислюється автоматично merge.py, вручну не редагувати
         "sources": [],  # автоматично зведений список джерел по всіх полях
         "updated_at": None,
@@ -217,6 +220,10 @@ CONTENT_FIELD_PATHS: dict[str, list[tuple]] = {
         ("roles", "*", "to"),
         ("facts", "*", "when"),
         ("facts", "*", "text"),
+        ("ideas", "*", "when"),
+        ("ideas", "*", "text"),
+        ("inspirations", "*", "text"),
+        ("seen_by", "*", "text"),
     ],
     "edge": [
         ("period", "from"),
