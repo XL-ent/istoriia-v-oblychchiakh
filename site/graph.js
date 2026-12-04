@@ -43,6 +43,8 @@ const state = {
   showLifelines: true,
   showLinks: true,
   expandedHubs: new Set(), // вузли-«хаби», чиї листки (напр. учні) розгорнуті
+  magnet: "domain",          // за чим тягнемо людей одне до одного: domain | тип зв'язку | group | off
+  expandedGroups: new Set(), // об'єднання, показані повністю (за замовчуванням згорнуті в «+N»)
   sel: null,               // що відкрито в картці: {kind, id} — для запам'ятовування
   layout: "timeline", // "timeline" — вузли по десятиліттях зліва направо; "free" — вільний граф
 };
@@ -86,6 +88,10 @@ async function loadData() {
     (p.tags || []).forEach(t => { if (domainByTag.has(t)) ids.add(domainByTag.get(t)); });
     // порядок — як у domains.json, щоб сектори в кружках ішли однаково
     p.domains = domains.map(d => d.id).filter(id => ids.has(id));
+    // головний домен — той, до якого веде найбільше тегів (нічия — за порядком domains.json)
+    const cnt = new Map();
+    (p.tags || []).forEach(t => { const d = domainByTag.get(t); if (d) cnt.set(d, (cnt.get(d) || 0) + 1); });
+    p.primaryDomain = p.domains.reduce((best, id) => (cnt.get(id) > (cnt.get(best) || 0) ? id : best), p.domains[0] || null);
     const unmapped = (p.tags || []).filter(t => !domainByTag.has(t));
     if (unmapped.length) console.warn(`Теги без домену (${p.id}):`, unmapped.join(", "));
   });
@@ -190,8 +196,12 @@ function initGraph() {
     zt = event.transform;
     render();
     drawTimelineAxis();
-    // зіткнення рахуються в пікселях екрана: після зміни масштабу трохи «струшуємо» розкладку
-    if (kChanged && simulation) simulation.alpha(Math.max(simulation.alpha(), 0.3)).restart();
+    // зіткнення рахуються в пікселях екрана, тож після зміни масштабу розкладку треба підправити.
+    // Робимо це один раз, коли зум зупинився, і м'яко — інакше вузли «стрибають» під час прокручування.
+    if (kChanged && simulation) {
+      clearTimeout(zoomSettleTimer);
+      zoomSettleTimer = setTimeout(settleAfterZoom, 250);
+    }
     saveViewSoon();
   });
   svg.call(zoomBehavior).on("dblclick.zoom", null);
@@ -329,6 +339,23 @@ function initGraph() {
   badge.append("text").attr("text-anchor", "middle").attr("dy", "0.35em");
   badge.append("title");
 
+  // об'єднання, згорнуте в цю людину: пунктирне кільце + значок «+N» ліворуч угорі
+  nodeGroup.filter(d => d.repGroups).each(function (d) {
+    d.repGroups.forEach((gid, i) => {
+      const gr = state.groups.find(x => x.id === gid);
+      const sel = d3.select(this);
+      sel.insert("circle", "circle").attr("class", "group-ring").attr("r", 19 + i * 4).datum(gr)
+        .style("--group-color", groupColor(gr));
+      const b = sel.append("g").attr("class", "group-badge").datum(gr)
+        .style("--group-color", groupColor(gr))
+        .attr("transform", `translate(-16,${-15 - i * 20})`)
+        .on("click", (event, gr) => { event.stopPropagation(); toggleGroup(gr.id); });
+      b.append("rect").attr("x", -12).attr("y", -9).attr("width", 24).attr("height", 18).attr("rx", 4);
+      b.append("text").attr("text-anchor", "middle").attr("dy", "0.35em");
+      b.append("title");
+    });
+  });
+
   nodeSel = nodeGroup;
   applyEdgeLabelMode();
   applyCollapse();
@@ -448,11 +475,44 @@ function buildTimeScale(nodes) {
   return { slots, toX, left, right: x, hasUndated, undatedX: TIMELINE_MARGIN + UNDATED_PX / 2, min, max: max + 10 };
 }
 
+let zoomSettleTimer = null;
+let zoomSettleRestore = null;
+
+// Після зуму розсуваємо лише ті підписи, що наклались: решту сил (магніт, зв'язки,
+// відштовхування) на хвилинку вимикаємо — інакше вся розкладка «перетікає» на сотні пікселів.
+function settleAfterZoom() {
+  if (!simulation) return;
+  if (simulation.alpha() > 0.1) return; // розкладка й так ще рухається
+  if (!zoomSettleRestore) {
+    const saved = {};
+    ["y", "link", "charge", "groupPull"].forEach(f => { saved[f] = simulation.force(f); simulation.force(f, null); });
+    zoomSettleRestore = () => {
+      Object.entries(saved).forEach(([f, v]) => simulation.force(f, v));
+      zoomSettleRestore = null;
+    };
+    simulation.on("end.zoomSettle", () => { simulation.on("end.zoomSettle", null); if (zoomSettleRestore) zoomSettleRestore(); });
+  }
+  simulation.alpha(0.12).restart();
+}
+function restoreForces() { if (zoomSettleRestore) { simulation.on("end.zoomSettle", null); zoomSettleRestore(); } }
+
+// М'яке тяжіння: люди з однаковим головним доменом тягнуться до «своєї» висоти.
+// Це не смуги: сила слабка, зіткнення й зв'язки сильніші, тож люди лише сортуються поруч.
+const DOMAIN_GAP = 70; // відстань між «висотами» сусідніх доменів, у світових px
+function domainAnchorY(n) {
+  const order = state.domains.map(d => d.id);
+  const i = n.primaryDomain ? order.indexOf(n.primaryDomain) : -1;
+  const mid = Math.max(height() / 2, TIMELINE_TOP + (order.length / 2) * DOMAIN_GAP);
+  if (i < 0) return mid;
+  return mid + (i - (order.length - 1) / 2) * DOMAIN_GAP;
+}
+
 function isPinned(d) {
   return state.layout === "timeline" && d.timeX != null;
 }
 
 function applyLayout(nodes) {
+  if (simulation) restoreForces();
   nodes.forEach(n => { if (!n.years) n.years = personYears(n); });
 
   if (state.layout === "timeline") {
@@ -466,7 +526,6 @@ function applyLayout(nodes) {
     });
     simulation
       .force("center", null)
-      .force("y", d3.forceY(height() / 2).strength(0.03))
       .force("collide", labelCollide())
       // не пускаємо вузли під смуги епох угорі
       .force("top", () => simulation.nodes().forEach(n => { if (n.y < TIMELINE_TOP) { n.y = TIMELINE_TOP; n.vy = 0; } }));
@@ -478,10 +537,61 @@ function applyLayout(nodes) {
       .force("collide", labelCollide())
       .force("center", d3.forceCenter(width() / 2, height() / 2));
   }
+  applyMagnet();
   drawTimelineAxis();
   updateLifelines();
   simulation.alpha(0.8).restart();
 }
+
+// «Магніт»: перемикач, за чим люди тягнуться одне до одного.
+//   domain — за головним доменом діяльності (м'яко, без смуг);
+//   тип зв'язку (родина, вплив_ідей…) — зв'язки цього типу стягують сильно, решта ледь-ледь;
+//   group — учасники одного об'єднання тягнуться до спільного центру; off — нічого зайвого.
+const MAGNETS = ["domain", "родина", "вплив_ідей", "учитель_учень", "співпраця", "group", "off"];
+function applyMagnet() {
+  if (!simulation) return;
+  restoreForces();
+  const m = state.magnet;
+  const timeline = state.layout === "timeline";
+  simulation.force("y", !timeline ? null
+    : m === "domain" ? d3.forceY(domainAnchorY).strength(0.05)
+    : d3.forceY(domainAnchorY({})).strength(0.02));
+  const edgeMagnet = m !== "domain" && m !== "group" && m !== "off";
+  const lf = simulation.force("link");
+  if (lf) {
+    lf.distance(l => edgeMagnet && l.type === m ? 45 : 130)
+      .strength(l => !edgeMagnet ? 0.4 : l.type === m ? 1 : 0.08);
+  }
+  simulation.force("groupPull", m === "group" ? groupPull() : null);
+  document.querySelectorAll("#magnet-switch .chip").forEach(ch =>
+    ch.classList.toggle("active", ch.dataset.magnet === m));
+}
+
+function groupPull() {
+  function force(alpha) {
+    const byId = new Map(simulation.nodes().map(n => [n.id, n]));
+    (state.groups || []).forEach(gr => {
+      const ms = groupMemberIds(gr).map(id => byId.get(id)).filter(n => n && !isHidden(n));
+      if (ms.length < 2) return;
+      const cx = d3.mean(ms, n => n.x), cy = d3.mean(ms, n => n.y);
+      ms.forEach(n => {
+        n.vy += (cy - n.y) * 0.12 * alpha;
+        if (!isPinned(n)) n.vx += (cx - n.x) * 0.12 * alpha;
+      });
+    });
+  }
+  return force;
+}
+
+function setMagnet(m) {
+  if (!MAGNETS.includes(m)) return;
+  state.magnet = m;
+  applyMagnet();
+  if (simulation) simulation.alpha(0.6).restart();
+  saveViewSoon();
+}
+document.querySelectorAll("#magnet-switch .chip").forEach(ch =>
+  ch.addEventListener("click", () => setMagnet(ch.dataset.magnet)));
 
 function updateLifelines() {
   if (!lifelineSel) return;
@@ -613,9 +723,14 @@ function bindCardLinks(content) {
     const w = (state.works || []).find(x => x.id === a.dataset.work);
     if (w) selectWork(w);
   }));
-  content.querySelectorAll(".hub-toggle").forEach(a => a.addEventListener("click", e => {
+  content.querySelectorAll(".hub-toggle[data-hub]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); toggleHub(a.dataset.hub);
   }));
+  content.querySelectorAll(".hub-toggle[data-group]").forEach(a => {
+    if (a.dataset.bound) return;
+    a.dataset.bound = "1";
+    a.addEventListener("click", e => { e.preventDefault(); toggleGroup(a.dataset.group); });
+  });
   content.querySelectorAll(".card-event-link").forEach(a => {
     if (a.dataset.bound) return;
     a.dataset.bound = "1";
@@ -684,6 +799,7 @@ function updateGroupHulls() {
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   groupLayer.selectAll("g.group").each(function (gr) {
     const pts = [];
+    if (!state.expandedGroups.has(gr.id)) { d3.select(this).attr("display", "none"); return; }
     groupMemberIds(gr).forEach(id => {
       const n = nodesById.get(id);
       if (!n || isHidden(n)) return;
@@ -708,6 +824,7 @@ function updateGroupHulls() {
 }
 
 function selectGroup(gr) {
+  if (!state.expandedGroups.has(gr.id)) toggleGroup(gr.id, true);
   clearEventSpotlight();
   clearPersonFocus();
   groupLayer.selectAll("g.group").classed("active", d => d.id === gr.id);
@@ -759,6 +876,7 @@ function showGroupCard(gr) {
       const dom = domainById(id);
       return dom ? `<span class="card-domain" style="--domain-color:${dom.color}"><span class="swatch"></span>${dom.name}</span>` : "";
     }).join("")}</div>` : ""}
+    ${groupToggleHtml(gr)}
     ${renderCompactRow("коли", periodText, worstConfidence([gr.from.confidence, gr.to && gr.to.confidence]), unionSources([gr.from, gr.to]), null)}
     ${renderField("де", gr.place)}
     ${renderField("мета", gr.goal)}
@@ -776,6 +894,12 @@ function showGroupCard(gr) {
   }));
   content.querySelectorAll(".card-event-link").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); clearGroupSelection(); toggleEvent(a.dataset.event);
+  }));
+  content.querySelectorAll(".hub-toggle[data-group]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const open = state.expandedGroups.has(a.dataset.group);
+    if (open) { clearSelection(); toggleGroup(a.dataset.group); }
+    else selectGroup(state.groups.find(x => x.id === a.dataset.group));
   }));
   card.classList.add("visible");
 }
@@ -1019,7 +1143,7 @@ function focusOn(pts, center) {
 const nodeById = id => simulation.nodes().find(n => n.id === id);
 
 function selectPerson(d) {
-  if (isHidden(d)) expandHub(d.collapseHub);
+  if (isHidden(d)) revealNode(d);
   clearWorkSelection();
   clearGroupSelection();
   clearEventSpotlight();
@@ -1095,7 +1219,7 @@ function updateImpactArrows() {
   if (!impactLayer) return;
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   impactLayer.selectAll("g.impact").each(function (d) {
-    const n = nodesById.get(d.person);
+    const n = visNode(nodesById.get(d.person), nodesById);
     const x0 = eventX(d.ev), y0 = state.headerBottom || 0;
     const sel = d3.select(this);
     if (!n || x0 == null || state.layout !== "timeline") { sel.attr("display", "none"); return; }
@@ -1149,6 +1273,7 @@ document.querySelectorAll("#layout-switch .chip").forEach(ch =>
 
 function drag(sim) {
   function dragstarted(event, d) {
+    restoreForces();
     if (!event.active) sim.alphaTarget(0.3).restart();
     d.fx = d.x;
     d.fy = d.y;
@@ -1341,6 +1466,7 @@ function showCard(p) {
     ${renderField("опис", p.summary)}
     ${rolesHtml}
     ${hubToggleHtml(p)}
+    ${(state.groups || []).filter(gr => gr.repId === p.id).map(groupToggleHtml).join("")}
     ${factsHtml}
     ${ideasHtml}
     ${inspHtml}
@@ -1407,6 +1533,10 @@ document.getElementById("groups-toggle").addEventListener("click", ev => {
   ev.currentTarget.classList.toggle("active", state.showGroups);
   if (groupLayer) groupLayer.attr("display", state.showGroups ? null : "none");
   if (!state.showGroups && document.getElementById("graph").classList.contains("has-group")) clearSelection();
+  // без оверлею об'єднань ніхто не згорнутий у групу
+  applyCollapse();
+  if (simulation) { simulation.alpha(0.3).restart(); render(); }
+  if (state.focusId) setFocus(state.focusId);
 });
 
 // ---------------------------------------------------------------------------
@@ -1572,10 +1702,75 @@ function computeCollapsible(nodes, links) {
     hub.leafIds = ids;
     ids.forEach(id => { byId.get(id).collapseHub = hubId; });
   });
+  // об'єднання: згортаються в учасника з найбільшою кількістю зв'язків («представника»)
+  (state.groups || []).forEach(gr => {
+    const members = groupMemberIds(gr).map(id => byId.get(id)).filter(Boolean);
+    if (members.length < 2) return;
+    const rep = members.reduce((a, b) => (b.degree > a.degree ? b : a));
+    gr.repId = rep.id;
+    gr.otherIds = members.filter(m => m !== rep).map(m => m.id);
+    (rep.repGroups = rep.repGroups || []).push(gr.id);
+    members.forEach(m => { if (m !== rep) (m.collapseGroups = m.collapseGroups || []).push(gr.id); });
+  });
 }
 
+// Прихований, якщо його згорнуто кудись (у хаб чи об'єднання) і жодне з них не розгорнуте.
 function isHidden(n) {
-  return !!(n && n.collapseHub && !state.expandedHubs.has(n.collapseHub));
+  if (!n) return false;
+  const open = [];
+  if (n.collapseHub) open.push(state.expandedHubs.has(n.collapseHub));
+  if (state.showGroups && n.collapseGroups) n.collapseGroups.forEach(id => open.push(state.expandedGroups.has(id)));
+  return open.length > 0 && !open.some(Boolean);
+}
+
+// Хто «представляє» прихованого на графі: учасник-представник об'єднання або хаб.
+function visNode(n, byId) {
+  if (!n || !isHidden(n)) return n;
+  byId = byId || new Map(simulation.nodes().map(x => [x.id, x]));
+  const gid = state.showGroups && (n.collapseGroups || [])[0];
+  const gr = gid && state.groups.find(x => x.id === gid);
+  return (gr && byId.get(gr.repId)) || byId.get(n.collapseHub) || n;
+}
+
+// Показати прихованого: розгорнути його об'єднання (або хаб).
+function revealNode(n) {
+  const gid = state.showGroups && (n.collapseGroups || [])[0];
+  if (gid) toggleGroup(gid, true); else expandHub(n.collapseHub);
+}
+
+function toggleGroup(id, quiet) {
+  restoreForces();
+  const gr = state.groups.find(x => x.id === id);
+  if (!gr || !gr.repId) return;
+  const byId = new Map(simulation.nodes().map(n => [n.id, n]));
+  const rep = byId.get(gr.repId);
+  const opening = !state.expandedGroups.has(id);
+  if (opening) {
+    // ті, хто зараз прихований, з'являються біля представника
+    const appearing = gr.otherIds.map(x => byId.get(x)).filter(n => n && isHidden(n));
+    state.expandedGroups.add(id);
+    appearing.forEach((n, i) => { n.y = rep.y + (i + 1) * 34 / (zt.k || 1) * (i % 2 ? -1 : 1); });
+  } else {
+    state.expandedGroups.delete(id);
+    if (state.sel && state.sel.kind === "group" && state.sel.id === id) clearGroupSelection();
+  }
+  applyCollapse();
+  simulation.alpha(0.4).restart();
+  if (state.focusId) setFocus(state.focusId);
+  if (!quiet && opening) {
+    setTimeout(() => focusOn([rep, ...gr.otherIds.map(x => byId.get(x))], rep), 350);
+  }
+  if (state.sel && state.sel.kind === "group" && state.sel.id === id) showGroupCard(gr);
+  if (state.sel && state.sel.kind === "person" && state.sel.id === gr.repId) showCard(rep);
+  saveViewSoon();
+}
+
+// Кнопка в картці об'єднання та в картці представника
+function groupToggleHtml(gr) {
+  if (!gr.repId || !state.showGroups) return "";
+  const open = state.expandedGroups.has(gr.id);
+  const names = gr.otherIds.map(id => fieldDisplay(state.personsById.get(id).name)).join(", ");
+  return `<div class="field-row plain"><a href="#" class="hub-toggle" data-group="${gr.id}">${open ? "▾ Згорнути об'єднання на графі" : "▸ Показати учасників на графі"} (${gr.otherIds.length}): ${names}</a></div>`;
 }
 
 function applyCollapse() {
@@ -1591,6 +1786,15 @@ function applyCollapse() {
   nodeSel.select(".collapse-badge title").text(d => state.expandedHubs.has(d.id)
     ? "Згорнути пов'язаних" : `Показати ще ${d.leafIds.length}: ` + d.leafIds.map(id => fieldDisplay(state.personsById.get(id).name)).join(", "));
   nodeSel.classed("hub-expanded", d => state.expandedHubs.has(d.id));
+  nodeSel.selectAll(".group-badge")
+    .attr("display", state.showGroups ? null : "none")
+    .classed("open", gr => state.expandedGroups.has(gr.id));
+  nodeSel.selectAll(".group-badge text").text(gr => state.expandedGroups.has(gr.id) ? "−" : "+" + gr.otherIds.length);
+  nodeSel.selectAll(".group-badge title").text(gr => state.expandedGroups.has(gr.id)
+    ? `Згорнути: ${fieldDisplay(gr.name)}`
+    : `${fieldDisplay(gr.name)}: показати ще ${gr.otherIds.length} — ` + gr.otherIds.map(id => fieldDisplay(state.personsById.get(id).name)).join(", "));
+  nodeSel.selectAll(".group-ring")
+    .attr("display", gr => state.showGroups && !state.expandedGroups.has(gr.id) ? null : "none");
 }
 
 function expandHub(id) {
@@ -1599,6 +1803,7 @@ function expandHub(id) {
 }
 
 function toggleHub(id, quiet) {
+  restoreForces();
   const hub = simulation.nodes().find(n => n.id === id);
   if (!hub) return;
   const opening = !state.expandedHubs.has(id);
@@ -1666,6 +1871,8 @@ function saveViewSoon() {
         layout: state.layout,
         sel: state.sel,
         expanded: [...state.expandedHubs],
+        groups: [...state.expandedGroups],
+        magnet: state.magnet,
         lifelines: state.showLifelines,
         links: state.showLinks,
       }));
@@ -1682,6 +1889,8 @@ function restoreView() {
     if (typeof v.links === "boolean") state.showLinks = v.links;
     applyLineToggles();
     (v.expanded || []).forEach(id => { if (simulation.nodes().some(n => n.id === id && n.leafIds)) state.expandedHubs.add(id); });
+    if (MAGNETS.includes(v.magnet) && v.magnet !== state.magnet) { state.magnet = v.magnet; applyMagnet(); }
+    (v.groups || []).forEach(id => { if ((state.groups || []).some(g => g.id === id && g.repId)) state.expandedGroups.add(id); });
     applyCollapse();
     if (v.layout === "free" || v.layout === "timeline") { if (v.layout !== state.layout) setLayout(v.layout); }
     if (v.t && [v.t.x, v.t.y, v.t.k].every(Number.isFinite)) {
