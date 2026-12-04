@@ -123,10 +123,49 @@
             "src-enwiki-cyril-methodius"
           ]
         }
+      },
+      {
+        "person": "vasyl-bilozersky",
+        "role": {
+          "value": "поміркований, автор записки-пояснення до статуту",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-eou-cyril-methodius"
+          ]
+        }
+      },
+      {
+        "person": "mykola-hulak",
+        "role": {
+          "value": "співзасновник, республіканець, автор програмних текстів",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-hulak",
+            "src-eou-cyril-methodius"
+          ]
+        }
+      },
+      {
+        "person": "opanas-markovych",
+        "role": {
+          "value": "учасник",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-markovych",
+            "src-eou-cyril-methodius"
+          ]
+        }
       }
     ],
     "other_members": {
-      "value": "Василь Білозерський, Микола Гулак, Олександр Навроцький, Дмитро Пильчиков, Опанас Маркович, Юрій Андрузький, Іван Посяда та інші; формального членства не було, тож точний склад невідомий",
+      "value": "Олександр Навроцький, Дмитро Пильчиков, Юрій Андрузький, Іван Посяда та інші; формального членства не було, тож точний склад невідомий",
       "display": null,
       "precision": null,
       "confidence": "yellow",
@@ -162,7 +201,7 @@
       "src-eou-cyril-methodius",
       "src-enwiki-cyril-methodius"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "kuindzhi-society",

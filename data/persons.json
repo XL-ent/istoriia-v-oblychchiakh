@@ -5869,5 +5869,1464 @@
     "sources": [
       "src-esu-zarubin"
     ]
+  },
+  {
+    "id": "vasyl-bilozersky",
+    "name": {
+      "value": "Vasyl Bilozersky",
+      "display": "Василь Білозерський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-bilozersky",
+        "src-enwiki-bilozersky",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1825",
+      "display": "1825",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-bilozersky",
+        "src-enwiki-bilozersky"
+      ]
+    },
+    "died": {
+      "value": "1899-03-04",
+      "display": "4 березня 1899",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-bilozersky",
+        "src-enwiki-bilozersky"
+      ]
+    },
+    "birth_place": {
+      "value": "Motronivka, Chernihiv gubernia",
+      "display": "хутір Мотронівка, Чернігівщина",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-bilozersky"
+      ]
+    },
+    "death_place": {
+      "value": "Saint Petersburg",
+      "display": "Санкт-Петербург (за EoU; en.wiki — Мотронівка)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-bilozersky"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "громадський діяч",
+      "публіцист",
+      "педагог",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Громадський діяч, публіцист і педагог, член поміркованого крила Кирило-Мефодіївського братства й автор записки-пояснення до його статуту. Після заслання редагував у Петербурзі перший український журнал «Основа».",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-bilozersky",
+        "src-enwiki-bilozersky",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "член Кирило-Мефодіївського братства",
+          "display": "член Кирило-Мефодіївського братства",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "from": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "to": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky",
+            "src-eou-cyril-methodius"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "редактор журналу «Основа»",
+          "display": "редактор журналу «Основа»",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        },
+        "from": {
+          "value": "1861",
+          "display": "1861",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        },
+        "to": {
+          "value": "1862",
+          "display": "1862",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-bilozersky"
+          ]
+        },
+        "text": {
+          "value": "Закінчив Київський університет, викладав у Полтавському кадетському корпусі",
+          "display": "Закінчив Київський університет, викладав у Полтавському кадетському корпусі",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-bilozersky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        },
+        "text": {
+          "value": "Після розгрому братства засланий до Петрозаводська (Олонецька губернія), служив у канцелярії губернатора",
+          "display": "Після розгрому братства засланий до Петрозаводська (Олонецька губернія), служив у канцелярії губернатора",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1856",
+          "display": "1856",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-bilozersky"
+          ]
+        },
+        "text": {
+          "value": "Звільнений із заслання, переїхав до Петербурга",
+          "display": "Звільнений із заслання, переїхав до Петербурга",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-bilozersky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1861",
+          "display": "1861",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        },
+        "text": {
+          "value": "Редактор журналу «Основа» (1861–1862)",
+          "display": "Редактор журналу «Основа» (1861–1862)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-bilozersky",
+      "src-enwiki-bilozersky",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "mykola-hulak",
+    "name": {
+      "value": "Mykola Hulak",
+      "display": "Микола Гулак",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-hulak",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1822-05-25",
+      "display": "25 травня 1822",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hulak"
+      ]
+    },
+    "died": {
+      "value": "1899-06-08",
+      "display": "8 червня 1899",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hulak"
+      ]
+    },
+    "birth_place": {
+      "value": "Warsaw",
+      "display": "Варшава",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hulak"
+      ]
+    },
+    "death_place": {
+      "value": "Yelisavetpol (Ganja)",
+      "display": "Єлисаветполь (нині Гянджа, Азербайджан)",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hulak"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "науковець",
+      "педагог",
+      "громадський діяч",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Учений-поліглот і педагог, співзасновник Кирило-Мефодіївського братства й один з авторів його програмних текстів, республіканець. Після ув'язнення і заслання вчителював у Грузії; серед його учнів був Михайло Грушевський.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-hulak",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "співзасновник Кирило-Мефодіївського братства",
+          "display": "співзасновник Кирило-Мефодіївського братства",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hulak",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "from": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hulak",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "to": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-hulak",
+            "src-eou-cyril-methodius"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1843",
+          "display": "1843",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        },
+        "text": {
+          "value": "Закінчив Дерптський (Тартуський) університет",
+          "display": "Закінчив Дерптський (Тартуський) університет",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1845",
+          "display": "1845",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        },
+        "text": {
+          "value": "Перекладач Київської археографічної комісії (1845–1847)",
+          "display": "Перекладач Київської археографічної комісії (1845–1847)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        },
+        "text": {
+          "value": "Після розгрому братства — Шліссельбурзька фортеця (1847–1850), потім заслання до Пермі (1850–1855)",
+          "display": "Після розгрому братства — Шліссельбурзька фортеця (1847–1850), потім заслання до Пермі (1850–1855)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1863",
+          "display": "1863",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        },
+        "text": {
+          "value": "Учителює в гімназіях Кутаїсі та Тифліса; серед учнів — Михайло Грушевський",
+          "display": "Учителює в гімназіях Кутаїсі та Тифліса; серед учнів — Михайло Грушевський",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1884",
+          "display": "1884",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        },
+        "text": {
+          "value": "Видав дослідження про поему Руставелі «Витязь у тигровій шкурі»",
+          "display": "Видав дослідження про поему Руставелі «Витязь у тигровій шкурі»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-hulak",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "opanas-markovych",
+    "name": {
+      "value": "Opanas Markovych",
+      "display": "Опанас Маркович",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-markovych",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1822-02-08",
+      "display": "8 лютого 1822",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-markovych"
+      ]
+    },
+    "died": {
+      "value": "1867-09-01",
+      "display": "1 вересня 1867",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-markovych"
+      ]
+    },
+    "birth_place": {
+      "value": "Kulazhyntsi, Poltava gubernia",
+      "display": "с. Кулажинці, Полтавщина",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-markovych"
+      ]
+    },
+    "death_place": {
+      "value": "Chernihiv",
+      "display": "Чернігів",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-markovych"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "етнограф",
+      "фольклорист",
+      "композитор",
+      "громадський діяч",
+      "кирило-мефодіївець"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Етнограф, фольклорист і композитор, член Кирило-Мефодіївського братства, засланий до Орла. Збирав фольклор, написав музику до «Наталки Полтавки» Котляревського; чоловік Марка Вовчка.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-markovych",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "член Кирило-Мефодіївського братства",
+          "display": "член Кирило-Мефодіївського братства",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-markovych",
+            "src-eou-cyril-methodius"
+          ]
+        },
+        "from": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1846",
+          "display": "1846",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        },
+        "text": {
+          "value": "Закінчив Київський університет; за членство в братстві заарештований і засланий до Орла (EoU ставить арешт одразу після випуску, хоча масові арешти братчиків були в березні 1847)",
+          "display": "Закінчив Київський університет; за членство в братстві заарештований і засланий до Орла (EoU ставить арешт одразу після випуску, хоча масові арешти братчиків були в березні 1847)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1851",
+          "display": "1851",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        },
+        "text": {
+          "value": "Повернувся в Україну, збирав фольклор та етнографічні матеріали",
+          "display": "Повернувся в Україну, збирав фольклор та етнографічні матеріали",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1857",
+          "display": "1857",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        },
+        "text": {
+          "value": "Написав музику до «Наталки Полтавки» Котляревського",
+          "display": "Написав музику до «Наталки Полтавки» Котляревського",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1860",
+          "display": "1860",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        },
+        "text": {
+          "value": "Працював у журналі «Основа» в Петербурзі (1860–1861)",
+          "display": "Працював у журналі «Основа» в Петербурзі (1860–1861)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-markovych",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "hanna-barvinok",
+    "name": {
+      "value": "Hanna Barvinok",
+      "display": "Ганна Барвінок",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-barvinok",
+        "src-enwiki-barvinok"
+      ]
+    },
+    "name_variants": [
+      "Олександра Білозерська-Куліш"
+    ],
+    "born": {
+      "value": "1828-05-05",
+      "display": "5 травня 1828",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-barvinok",
+        "src-enwiki-barvinok"
+      ]
+    },
+    "died": {
+      "value": "1911-07-06",
+      "display": "6 липня 1911",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-barvinok",
+        "src-enwiki-barvinok"
+      ]
+    },
+    "birth_place": {
+      "value": "Motronivka / Borzna area",
+      "display": "Мотронівка (за EoU; en.wiki — околиці Борзни), Чернігівщина",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-barvinok"
+      ]
+    },
+    "death_place": {
+      "value": "Motronivka",
+      "display": "хутір Мотронівка, Чернігівщина",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-barvinok",
+        "src-enwiki-barvinok"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменниця",
+      "етнографка"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Письменниця й фольклористка, справжнє ім'я — Олександра Білозерська-Куліш; дружина Пантелеймона Куліша й сестра Василя Білозерського. Оповідання про селянське життя й долю жінки; en.wiki називає її першою жінкою-письменницею нової української літератури.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-barvinok",
+        "src-enwiki-barvinok"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1847",
+          "display": "1847",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-barvinok"
+          ]
+        },
+        "text": {
+          "value": "24 січня одружилася з Пантелеймоном Кулішем",
+          "display": "24 січня одружилася з Пантелеймоном Кулішем",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-barvinok"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1858",
+          "display": "1858",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-barvinok",
+            "src-enwiki-barvinok"
+          ]
+        },
+        "text": {
+          "value": "Почала друкуватися; псевдонім «Ганна Барвінок» вигадав чоловік",
+          "display": "Почала друкуватися; псевдонім «Ганна Барвінок» вигадав чоловік",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-barvinok",
+            "src-enwiki-barvinok"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1883",
+          "display": "1883",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-barvinok"
+          ]
+        },
+        "text": {
+          "value": "Куліші остаточно оселилися на хуторі Мотронівка",
+          "display": "Куліші остаточно оселилися на хуторі Мотронівка",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-barvinok"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1902",
+          "display": "1902",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-barvinok"
+          ]
+        },
+        "text": {
+          "value": "Вийшла збірка «Оповідання з народних уст»",
+          "display": "Вийшла збірка «Оповідання з народних уст»",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-barvinok"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-barvinok",
+      "src-enwiki-barvinok"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "klyment-kvitka",
+    "name": {
+      "value": "Klyment Kvitka",
+      "display": "Климент Квітка",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kvitka"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1880-02-04",
+      "display": "4 лютого 1880",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kvitka"
+      ]
+    },
+    "died": {
+      "value": "1953-09-19",
+      "display": "19 вересня 1953",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kvitka"
+      ]
+    },
+    "birth_place": {
+      "value": "Khmeliv, Poltava gubernia",
+      "display": "с. Хмелів, Полтавщина",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kvitka"
+      ]
+    },
+    "death_place": {
+      "value": "Moscow",
+      "display": "Москва",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-kvitka"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "етномузиколог",
+      "фольклорист",
+      "юрист"
+    ],
+    "epochs": [
+      "russian-empire-period",
+      "soviet-ukraine"
+    ],
+    "summary": {
+      "value": "Етномузиколог, засновник соціологічного підходу до вивчення української народної музики; до 1917 — юрист. Чоловік Лесі Українки, записав і видав її мелодії, коментував її зібрання творів; 1933 заарештований і засланий.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kvitka",
+        "src-eou-ukrainka"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "засновник і керівник Кабінету музичної етнографії ВУАН",
+          "display": "засновник і керівник Кабінету музичної етнографії ВУАН",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "from": {
+          "value": "1922",
+          "display": "1922",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "to": {
+          "value": "1933",
+          "display": "1933",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1907",
+          "display": "1907",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "text": {
+          "value": "Одружився з Лесею Українкою",
+          "display": "Одружився з Лесею Українкою",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1917",
+          "display": "1917",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "text": {
+          "value": "Записав і видав 229 мелодій у виконанні Лесі Українки (2 томи, 1917–1918)",
+          "display": "Записав і видав 229 мелодій у виконанні Лесі Українки (2 томи, 1917–1918)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1918",
+          "display": "1918",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "text": {
+          "value": "Професор Музично-драматичного інституту імені Лисенка в Києві",
+          "display": "Професор Музично-драматичного інституту імені Лисенка в Києві",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1922",
+          "display": "1922",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "text": {
+          "value": "Заснував Кабінет музичної етнографії ВУАН (керував до 1933)",
+          "display": "Заснував Кабінет музичної етнографії ВУАН (керував до 1933)",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1933",
+          "display": "1933",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        },
+        "text": {
+          "value": "Заарештований, висланий до Караганди й Алма-Ати; 1936 дозволили повернутися до Москви",
+          "display": "Заарештований, висланий до Караганди й Алма-Ати; 1936 дозволили повернутися до Москви",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kvitka"
+          ]
+        }
+      }
+    ],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-kvitka"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "mykola-lysenko",
+    "name": {
+      "value": "Mykola Lysenko",
+      "display": "Микола Лисенко",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1842-03-22",
+      "display": "22 (10) березня 1842",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "died": {
+      "value": "1912-11-06",
+      "display": "6 листопада (24 жовтня) 1912",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "birth_place": {
+      "value": "Hrynky, Poltava gubernia",
+      "display": "с. Гриньки, Полтавщина",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "death_place": {
+      "value": "Kyiv",
+      "display": "Київ",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "композитор",
+      "етнограф",
+      "педагог",
+      "громадський діяч"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Композитор, піаніст, диригент і збирач фольклору, засновник української національної композиторської школи. Поклав на музику 82 тексти з «Кобзаря» Шевченка, вірші Франка й Лесі Українки; двоюрідний брат Михайла Старицького.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "roles": [],
+    "facts": [
+      {
+        "when": {
+          "value": "1865",
+          "display": "1865",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-lysenko",
+            "src-enwiki-lysenko"
+          ]
+        },
+        "text": {
+          "value": "Закінчив природничий факультет Київського університету",
+          "display": "Закінчив природничий факультет Київського університету",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-lysenko",
+            "src-enwiki-lysenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1867",
+          "display": "1867",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-lysenko",
+            "src-enwiki-lysenko"
+          ]
+        },
+        "text": {
+          "value": "Навчався в Лейпцизькій консерваторії (1867–1869)",
+          "display": "Навчався в Лейпцизькій консерваторії (1867–1869)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-lysenko",
+            "src-enwiki-lysenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1876",
+          "display": "1876",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-lysenko"
+          ]
+        },
+        "text": {
+          "value": "Після Емського указу частину нот довелося друкувати за кордоном, а виконання погоджувати з цензурою",
+          "display": "Після Емського указу частину нот довелося друкувати за кордоном, а виконання погоджувати з цензурою",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-lysenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1890",
+          "display": "1890",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-lysenko",
+            "src-enwiki-lysenko"
+          ]
+        },
+        "text": {
+          "value": "Завершив оперу «Тарас Бульба»; за життя композитора її не поставили",
+          "display": "Завершив оперу «Тарас Бульба»; за життя композитора її не поставили",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-lysenko",
+            "src-enwiki-lysenko"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1904",
+          "display": "1904",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-lysenko"
+          ]
+        },
+        "text": {
+          "value": "Відкрив у Києві власну музично-драматичну школу",
+          "display": "Відкрив у Києві власну музично-драматичну школу",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-lysenko"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-lysenko",
+      "src-enwiki-lysenko"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "mykhailo-starytsky",
+    "name": {
+      "value": "Mykhailo Starytsky",
+      "display": "Михайло Старицький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-starytsky",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "name_variants": [],
+    "born": {
+      "value": "1840-12-14",
+      "display": "14 (2) грудня 1840",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-starytsky",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "died": {
+      "value": "1904-04-27",
+      "display": "27 (14) квітня 1904",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-starytsky",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "birth_place": {
+      "value": "Klishchyntsi, Poltava gubernia",
+      "display": "с. Кліщинці, Полтавщина",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-starytsky"
+      ]
+    },
+    "death_place": {
+      "value": "Kyiv",
+      "display": "Київ",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-starytsky",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "драматург",
+      "поет",
+      "перекладач",
+      "театральний діяч"
+    ],
+    "epochs": [
+      "russian-empire-period"
+    ],
+    "summary": {
+      "value": "Письменник, драматург і поет, один із засновників українського професійного театру; автор лібрето до опер Лисенка, свого двоюрідного брата. Найвідоміша п'єса — «За двома зайцями».",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-starytsky",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "керівник першої української професійної трупи",
+          "display": "керівник першої української професійної трупи",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        },
+        "from": {
+          "value": "1883",
+          "display": "1883",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        },
+        "to": {
+          "value": "1885",
+          "display": "1885",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1867",
+          "display": "1867",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-starytsky"
+          ]
+        },
+        "text": {
+          "value": "У Києві почав постійну співпрацю з Лисенком: писав лібрето до його опер",
+          "display": "У Києві почав постійну співпрацю з Лисенком: писав лібрето до його опер",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-starytsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1878",
+          "display": "1878",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-starytsky"
+          ]
+        },
+        "text": {
+          "value": "Через тиск влади після Емського указу виїхав за кордон; повернувся 1880",
+          "display": "Через тиск влади після Емського указу виїхав за кордон; повернувся 1880",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-starytsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1882",
+          "display": "1882",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        },
+        "text": {
+          "value": "Переклав «Гамлета» Шекспіра",
+          "display": "Переклав «Гамлета» Шекспіра",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1883",
+          "display": "1883",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        },
+        "text": {
+          "value": "Очолив першу українську професійну театральну трупу; того ж року — п'єса «За двома зайцями»",
+          "display": "Очолив першу українську професійну театральну трупу; того ж року — п'єса «За двома зайцями»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1899",
+          "display": "1899",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        },
+        "text": {
+          "value": "Драма «Маруся Богуславка»",
+          "display": "Драма «Маруся Богуславка»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-starytsky",
+            "src-enwiki-starytsky"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-starytsky",
+      "src-enwiki-starytsky"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]

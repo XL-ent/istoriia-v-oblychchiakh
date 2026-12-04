@@ -357,6 +357,46 @@
             "src-eou-kulish"
           ]
         }
+      },
+      {
+        "person": "vasyl-bilozersky",
+        "kind": "життя",
+        "description": {
+          "value": "Засланий до Петрозаводська, служив у канцелярії губернатора; звільнений 1856",
+          "display": null,
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-bilozersky",
+            "src-enwiki-bilozersky"
+          ]
+        }
+      },
+      {
+        "person": "mykola-hulak",
+        "kind": "життя",
+        "description": {
+          "value": "Три роки в Шліссельбурзькій фортеці (1847–1850), потім заслання до Пермі (1850–1855)",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-hulak"
+          ]
+        }
+      },
+      {
+        "person": "opanas-markovych",
+        "kind": "життя",
+        "description": {
+          "value": "Заарештований і засланий до Орла",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-markovych"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
@@ -368,7 +408,7 @@
       "src-eou-kulish",
       "src-enwiki-kulish"
     ],
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-04",
     "_meta": {
       "kind": "event"
     }
@@ -458,6 +498,32 @@
             "src-eou-drahomanov"
           ]
         }
+      },
+      {
+        "person": "mykhailo-starytsky",
+        "kind": "життя",
+        "description": {
+          "value": "Через тиск влади після указу 1878 виїхав за кордон, повернувся 1880",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-starytsky"
+          ]
+        }
+      },
+      {
+        "person": "mykola-lysenko",
+        "kind": "творчість",
+        "description": {
+          "value": "Частину нот довелося друкувати за кордоном, а виконання — погоджувати з цензурою",
+          "display": null,
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-lysenko"
+          ]
+        }
       }
     ],
     "confidence": "yellow",
@@ -469,7 +535,7 @@
       "src-enwiki-drahomanov",
       "src-eou-drahomanov"
     ],
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-04",
     "_meta": {
       "kind": "event"
     }

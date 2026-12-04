@@ -630,5 +630,468 @@
       "src-enwiki-kuindzhi"
     ],
     "updated_at": "2026-12-03"
+  },
+  {
+    "id": "chorna-rada",
+    "title": {
+      "value": "«Чорна рада»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "year": {
+      "value": "1857",
+      "display": "1857",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "type": "роман",
+    "authors": [
+      {
+        "person": "panteleimon-kulish",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Історичний роман-хроніка про Чорну раду 1663 року в Ніжині; головний історичний роман Куліша",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kulish",
+        "src-enwiki-kulish"
+      ]
+    },
+    "context": [
+      {
+        "value": "Уривки виходили російською 1845–1846; повністю роман надруковано 1857 року українською й російською",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-kulish"
+        ]
+      },
+      {
+        "value": "У післямові до російського видання Куліш обстоював політичну єдність України з Росією, але наголошував на окремішності культури",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-kulish"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/k/63980/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-kulish",
+      "src-enwiki-kulish"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "zapovit",
+    "title": {
+      "value": "«Заповіт»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-shevchenko",
+        "src-osvita-zapovit"
+      ]
+    },
+    "year": {
+      "value": "1845",
+      "display": "1845",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-shevchenko",
+        "src-osvita-zapovit"
+      ]
+    },
+    "type": "вірш",
+    "authors": [
+      {
+        "person": "taras-shevchenko",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Вірш, яким Шевченко завершив рукописну збірку «Три літа». Покладений на музику Гладким у 1870-х, за EoU став другою за значенням піснею після гімну",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-shevchenko"
+      ]
+    },
+    "context": [
+      {
+        "value": "Датований 25 грудня 1845 року, Переяслав",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-osvita-zapovit"
+        ]
+      },
+      {
+        "value": "Перекладений більш як 60 мовами (за EoU; en.wiki називає понад 150)",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-shevchenko"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/sh/63741/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-shevchenko",
+      "src-osvita-zapovit"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "lisova-pisnia",
+    "title": {
+      "value": "«Лісова пісня»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ukrainka"
+      ]
+    },
+    "year": {
+      "value": "1911",
+      "display": "1911",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ukrainka"
+      ]
+    },
+    "type": "драма",
+    "authors": [
+      {
+        "person": "lesia-ukrainka",
+        "role": "авторка"
+      }
+    ],
+    "summary": {
+      "value": "Неоромантична драма-феєрія: конфлікт високого ідеалу й буденності. Дія — у старому волинському лісі",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ukrainka"
+      ]
+    },
+    "context": [
+      {
+        "value": "Волинь — край, де минуло дитинство Лесі Українки",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-ukrainka"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/u/63783/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-ukrainka"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "kaminnyi-hospodar",
+    "title": {
+      "value": "«Камінний господар»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ukrainka"
+      ]
+    },
+    "year": {
+      "value": "1912",
+      "display": "1912",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ukrainka"
+      ]
+    },
+    "type": "драматична поема",
+    "authors": [
+      {
+        "person": "lesia-ukrainka",
+        "role": "авторка"
+      }
+    ],
+    "summary": {
+      "value": "Драматична поема на сюжет про Дон Жуана: суспільні умовності проти особистої свободи й відповідальності",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-ukrainka"
+      ]
+    },
+    "context": [],
+    "events": [],
+    "links": [],
+    "mentions": [],
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-ukrainka"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "knyhy-bytiia",
+    "title": {
+      "value": "«Книги буття українського народу»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov",
+        "src-enwiki-books-genesis"
+      ]
+    },
+    "year": {
+      "value": "1846",
+      "display": "1846",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kostomarov",
+        "src-enwiki-kostomarov",
+        "src-enwiki-books-genesis"
+      ]
+    },
+    "type": "трактат",
+    "authors": [
+      {
+        "person": "mykola-kostomarov",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Програмний релігійно-філософський трактат Кирило-Мефодіївського братства. Головна категорія — свобода; Україна XVI–XVIII століть показана як найближча до Божого ідеалу спільнота рівних",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-books-genesis",
+        "src-eou-kostomarov"
+      ]
+    },
+    "context": [
+      {
+        "value": "Написаний як програма братства; за життя автора не друкувався",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-eou-kostomarov",
+          "src-enwiki-kostomarov"
+        ]
+      },
+      {
+        "value": "Авторство приписують Костомарову, але частина дослідників його ставить під сумнів",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-books-genesis"
+        ]
+      }
+    ],
+    "events": [
+      "cyril-methodius-brotherhood-arrests-1847"
+    ],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/k/80834/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-kostomarov",
+      "src-enwiki-kostomarov",
+      "src-enwiki-books-genesis"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "za-dvoma-zaitsiamy",
+    "title": {
+      "value": "«За двома зайцями»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-starytsky"
+      ]
+    },
+    "year": {
+      "value": "1883",
+      "display": "1883",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-starytsky"
+      ]
+    },
+    "type": "комедія",
+    "authors": [
+      {
+        "person": "mykhailo-starytsky",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "Комедія з міщанського життя Києва з піснями й танцями; 1961 року екранізована на кіностудії Довженка",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-starytsky"
+      ]
+    },
+    "context": [
+      {
+        "value": "Переробка комедії Івана Нечуя-Левицького «На Кожум'яках» (1875)",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-starytsky"
+        ]
+      },
+      {
+        "value": "Того ж 1883 року Старицький очолив першу українську професійну трупу",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-eou-starytsky",
+          "src-enwiki-starytsky"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [
+      {
+        "label": "Текст — osvita.ua",
+        "url": "https://osvita.ua/school/literature/s/75358/"
+      }
+    ],
+    "mentions": [],
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-starytsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "taras-bulba-opera",
+    "title": {
+      "value": "«Тарас Бульба»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko",
+        "src-eou-starytsky"
+      ]
+    },
+    "year": {
+      "value": "1890",
+      "display": "1890",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko",
+        "src-eou-starytsky"
+      ]
+    },
+    "type": "опера",
+    "authors": [
+      {
+        "person": "mykola-lysenko",
+        "role": "композитор"
+      },
+      {
+        "person": "mykhailo-starytsky",
+        "role": "лібретист"
+      }
+    ],
+    "summary": {
+      "value": "Опера Лисенка за повістю Гоголя, лібрето Старицького; за життя композитора не поставлена",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko",
+        "src-eou-starytsky"
+      ]
+    },
+    "context": [],
+    "events": [],
+    "links": [],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-lysenko",
+      "src-enwiki-lysenko",
+      "src-eou-starytsky"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]

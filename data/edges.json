@@ -1060,5 +1060,437 @@
       "src-esu-zarubin"
     ],
     "updated_at": "2026-12-04"
+  },
+  {
+    "from": "panteleimon-kulish",
+    "to": "hanna-barvinok",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1847",
+        "display": "1847",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-barvinok",
+          "src-enwiki-barvinok"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружжя з 24 січня 1847; Куліш вигадав їй псевдонім",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-barvinok",
+        "src-enwiki-barvinok"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-barvinok",
+      "src-enwiki-barvinok"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "vasyl-bilozersky",
+    "to": "hanna-barvinok",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Брат і сестра Білозерські",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-barvinok",
+        "src-enwiki-bilozersky"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-barvinok",
+      "src-enwiki-bilozersky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "vasyl-bilozersky",
+    "to": "panteleimon-kulish",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1847",
+        "display": "1847",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-bilozersky"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Шурин: Куліш одружився з його сестрою Олександрою (Ганною Барвінок)",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-bilozersky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-bilozersky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "vasyl-bilozersky",
+    "to": "mykola-kostomarov",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1846",
+        "display": "1846",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-bilozersky",
+          "src-eou-hulak"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Разом із Гулаком організували Кирило-Мефодіївське братство",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-bilozersky",
+        "src-eou-hulak"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-bilozersky",
+      "src-eou-hulak"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "mykola-hulak",
+    "to": "mykola-kostomarov",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1846",
+        "display": "1846",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-hulak",
+          "src-eou-cyril-methodius"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Співзасновники Кирило-Мефодіївського братства, разом готували його програмні тексти",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-hulak",
+        "src-eou-cyril-methodius"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-hulak",
+      "src-eou-cyril-methodius"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "mykola-hulak",
+    "to": "mykhailo-hrushevskyi",
+    "type": "учитель_учень",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Грушевський навчався в Тифлісі, де Гулак учителював у гімназії; EoU називає Грушевського серед його учнів",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-hulak"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-hulak"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "klyment-kvitka",
+    "to": "lesia-ukrainka",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1907",
+        "display": "1907",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-kvitka",
+          "src-eou-ukrainka"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Подружжя з 1907; Квітка записав її мелодії й коментував видання її творів",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kvitka",
+        "src-eou-ukrainka"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kvitka",
+      "src-eou-ukrainka"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "mykola-lysenko",
+    "to": "mykhailo-starytsky",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Двоюрідні брати; Старицький виховувався в родині Лисенків",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko",
+        "src-eou-starytsky",
+        "src-enwiki-starytsky"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-lysenko",
+      "src-enwiki-lysenko",
+      "src-eou-starytsky",
+      "src-enwiki-starytsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "mykola-lysenko",
+    "to": "mykhailo-starytsky",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1867",
+        "display": "1867",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-starytsky"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Старицький писав лібрето до опер Лисенка: «Чорноморці», «Різдвяна ніч», «Утоплена», «Тарас Бульба»",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-starytsky"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-eou-starytsky"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "taras-shevchenko",
+    "to": "mykola-lysenko",
+    "type": "вплив_ідей",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Лисенко поклав на музику 82 тексти з «Кобзаря»; 1861 ніс труну Шевченка",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-lysenko",
+        "src-enwiki-lysenko"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-lysenko",
+      "src-enwiki-lysenko"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "mykola-lysenko",
+    "to": "lesia-ukrainka",
+    "type": "співпраця",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1888",
+        "display": "1888",
+        "precision": "exact",
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-lysenko"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Писав музику на її вірші, зокрема «Похоронний марш» (1888)",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-lysenko"
+      ]
+    },
+    "confidence": "yellow",
+    "sources": [
+      "src-enwiki-lysenko"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]
