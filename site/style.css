@@ -623,3 +623,13 @@ body.sidebar-collapsed #sidebar { display: none; }
 .collapse-badge:hover rect { filter: brightness(1.2); }
 .hub-toggle { color: var(--accent); text-decoration: none; }
 .hub-toggle:hover { text-decoration: underline; }
+
+/* --- Смуги доменів --------------------------------------------------- */
+.lane-band { fill: var(--lane-color); fill-opacity: 0.035; }
+.lane-band.odd { fill-opacity: 0.07; }
+.lane-border { stroke: var(--lane-color); stroke-opacity: 0.45; stroke-width: 1; }
+.lane-label { cursor: pointer; }
+.lane-label rect { fill: var(--bg); stroke: var(--lane-color); stroke-width: 1.2; }
+.lane-label text { fill: var(--lane-color); font-size: 11px; font-weight: 600; }
+.lane-label.is-hidden rect { fill: var(--lane-color); fill-opacity: 0.15; }
+.lane-label:hover rect { fill-opacity: 0.25; }

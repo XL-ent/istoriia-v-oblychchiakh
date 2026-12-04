@@ -91,6 +91,7 @@ def person_template(id_: str | None = None, requested_name: str | None = None) -
         "death_place": labeled_field(),
         "death_circumstances": labeled_field(),
         "tags": [],
+        "primary_domain": None,  # необов'язково: смуга в режимі «Смуги доменів» (інакше — за кількістю тегів)
         "epochs": [],
         "summary": labeled_field(),
         "roles": [],

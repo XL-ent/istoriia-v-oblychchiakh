@@ -42,9 +42,10 @@ const state = {
   showEdgeLabels: false,
   showLifelines: true,
   showLinks: true,
+  hiddenLanes: new Set(),  // згорнуті смуги доменів (режим «Смуги доменів»)
   expandedHubs: new Set(), // вузли-«хаби», чиї листки (напр. учні) розгорнуті
   sel: null,               // що відкрито в картці: {kind, id} — для запам'ятовування
-  layout: "timeline", // "timeline" — вузли по десятиліттях зліва направо; "free" — вільний граф
+  layout: "timeline", // "timeline" — вузли по десятиліттях зліва направо; "lanes" — те саме, але кожен домен у своїй смузі; "free" — вільний граф
 };
 
 function fieldDisplay(field) {
@@ -119,7 +120,7 @@ function buildFilters() {
 }
 
 let simulation, svg, g, linkSel, linkGroupSel, linkLabelSel, nodeSel;
-let groupLayer, worksLayer, workLinkLayer;
+let groupLayer, worksLayer, workLinkLayer, laneLabelLayer;
 let timelineLayer, headerLayer, impactLayer, lifelineSel, timeScale, zoomBehavior;
 
 // Смисловий зум: колесо миші розсуває ВІДСТАНІ між людьми, а кружки й текст
@@ -191,7 +192,10 @@ function initGraph() {
     render();
     drawTimelineAxis();
     // зіткнення рахуються в пікселях екрана: після зміни масштабу трохи «струшуємо» розкладку
-    if (kChanged && simulation) simulation.alpha(Math.max(simulation.alpha(), 0.3)).restart();
+    if (kChanged && simulation) {
+      if (state.layout === "lanes") computeLanes(simulation.nodes());
+      simulation.alpha(Math.max(simulation.alpha(), 0.3)).restart();
+    }
     saveViewSoon();
   });
   svg.call(zoomBehavior).on("dblclick.zoom", null);
@@ -335,6 +339,7 @@ function initGraph() {
 
   // шапка хронології (роки й епохи) — поверх графа, завжди вгорі екрана
   // стрілки впливу подій — над графом, під шапкою
+  laneLabelLayer = svg.append("g").attr("class", "lane-labels");
   impactLayer = svg.append("g").attr("class", "impacts");
   defs.append("marker")
     .attr("id", "arrow-impact")
@@ -448,14 +453,17 @@ function buildTimeScale(nodes) {
   return { slots, toX, left, right: x, hasUndated, undatedX: TIMELINE_MARGIN + UNDATED_PX / 2, min, max: max + 10 };
 }
 
+// Хронологія і смуги доменів мають спільну вісь часу.
+const isTimeLike = () => state.layout === "timeline" || state.layout === "lanes";
+
 function isPinned(d) {
-  return state.layout === "timeline" && d.timeX != null;
+  return isTimeLike() && d.timeX != null;
 }
 
 function applyLayout(nodes) {
   nodes.forEach(n => { if (!n.years) n.years = personYears(n); });
 
-  if (state.layout === "timeline") {
+  if (isTimeLike()) {
     timeScale = buildTimeScale(nodes);
     nodes.forEach(n => {
       n.timeX = !timeScale ? null
@@ -464,7 +472,14 @@ function applyLayout(nodes) {
       n.fx = n.timeX;
       if (n.timeX != null && n.x == null) n.x = n.timeX;
     });
-    simulation
+    if (state.layout === "lanes") {
+      computeLanes(nodes);
+      simulation
+        .force("center", null)
+        .force("y", d3.forceY(n => laneCenter(n)).strength(0.15))
+        .force("collide", labelCollide())
+        .force("top", laneClamp);
+    } else simulation
       .force("center", null)
       .force("y", d3.forceY(height() / 2).strength(0.03))
       .force("collide", labelCollide())
@@ -485,7 +500,7 @@ function applyLayout(nodes) {
 
 function updateLifelines() {
   if (!lifelineSel) return;
-  const on = state.layout === "timeline" && timeScale;
+  const on = isTimeLike() && timeScale;
   lifelineSel
     .attr("visibility", d => on && d.years.born != null && d.years.died != null ? "visible" : "hidden")
     .attr("x1", d => on && d.years.born != null ? X(timeScale.toX(d.years.born)) : 0)
@@ -516,7 +531,7 @@ function render() {
 
 function updateWorkMarks() {
   if (!worksLayer) return;
-  const on = state.layout === "timeline" && timeScale && state.showWorks;
+  const on = isTimeLike() && timeScale && state.showWorks;
   worksLayer.attr("display", on ? null : "none");
   workLinkLayer.attr("display", on ? null : "none");
   if (!on) return;
@@ -789,7 +804,8 @@ function drawTimelineAxis() {
   if (!timelineLayer || !headerLayer) return;
   timelineLayer.selectAll("*").remove();
   headerLayer.selectAll("*").remove();
-  if (state.layout !== "timeline" || !timeScale) return;
+  if (laneLabelLayer) laneLabelLayer.selectAll("*").remove();
+  if (!isTimeLike() || !timeScale) return;
   const ts = timeScale;
   const top = 0, bottom = height();
   const sx0 = sl => X(sl.x0), sx1 = sl => X(sl.x1);
@@ -875,6 +891,7 @@ function drawTimelineAxis() {
   headerBottom = drawEventLane(headerBottom);
   headerLayer.select(".tl-header-bg").attr("height", headerBottom);
   state.headerBottom = headerBottom;
+  drawLanes();
 }
 
 // ---------------------------------------------------------------------------
@@ -976,7 +993,7 @@ function clearSelection() {
 function visibleBox() {
   const W = width(), H = height();
   const box = { l: 16, r: W - 16, t: 16, b: H - 16 };
-  if (state.layout === "timeline") box.t = (state.headerBottom || 0) + 16;
+  if (isTimeLike()) box.t = (state.headerBottom || 0) + 16;
   const card = document.getElementById("card");
   if (card.classList.contains("visible")) {
     const wrap = document.getElementById("graph-wrap").getBoundingClientRect();
@@ -1019,6 +1036,7 @@ function focusOn(pts, center) {
 const nodeById = id => simulation.nodes().find(n => n.id === id);
 
 function selectPerson(d) {
+  if (state.layout === "lanes" && state.hiddenLanes.has(d.lane)) toggleLane(d.lane);
   if (isHidden(d)) expandHub(d.collapseHub);
   clearWorkSelection();
   clearGroupSelection();
@@ -1098,7 +1116,7 @@ function updateImpactArrows() {
     const n = nodesById.get(d.person);
     const x0 = eventX(d.ev), y0 = state.headerBottom || 0;
     const sel = d3.select(this);
-    if (!n || x0 == null || state.layout !== "timeline") { sel.attr("display", "none"); return; }
+    if (!n || x0 == null || !isTimeLike()) { sel.attr("display", "none"); return; }
     sel.attr("display", null);
     const x1 = X(n.x), y1 = Y(n.y);
     // плавна дуга від прапорця вниз до людини
@@ -1547,6 +1565,118 @@ function updateLabelVisibility() {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Смуги доменів: та сама вісь часу, але кожен домен — свій горизонтальний ряд.
+// Людина стоїть у смузі головного домену (поле primary_domain у даних або домен,
+// до якого веде найбільше її тегів); інші домени видно секторами кружка.
+// Смугу можна згорнути кліком по її назві — люди з неї ховаються.
+// ---------------------------------------------------------------------------
+
+const LANE_NONE = "_none";
+
+function primaryDomain(p) {
+  if (p.primary_domain && (p.domains || []).includes(p.primary_domain)) return p.primary_domain;
+  if (!(p.domains || []).length) return LANE_NONE;
+  const counts = new Map();
+  (p.tags || []).forEach(t => {
+    const dom = state.domains.find(d => (d.tags || []).includes(t));
+    if (dom) counts.set(dom.id, (counts.get(dom.id) || 0) + 1);
+  });
+  // за кількістю тегів; нічия — за порядком у domains.json (p.domains уже в ньому)
+  return p.domains.reduce((best, id) => (counts.get(id) || 0) > (counts.get(best) || 0) ? id : best, p.domains[0]);
+}
+
+// Висоти смуг рахуються в пікселях екрана (ділимо на масштаб), як і зіткнення:
+// смуга має вмістити найтісніше скупчення своїх людей.
+function computeLanes(nodes) {
+  const k = zt.k || 1;
+  const byLane = new Map();
+  nodes.forEach(n => {
+    n.lane = primaryDomain(n);
+    if (!byLane.has(n.lane)) byLane.set(n.lane, []);
+    byLane.get(n.lane).push(n);
+  });
+  const order = state.domains.map(d => d.id).concat([LANE_NONE]);
+  let y = TIMELINE_TOP - 20;
+  state.lanes = order.filter(id => byLane.has(id)).map(id => {
+    const ns = byLane.get(id);
+    const hidden = state.hiddenLanes.has(id);
+    let cluster = 1;
+    ns.forEach(a => {
+      if (!(!a.collapseHub || state.expandedHubs.has(a.collapseHub))) return;
+      let c = 0;
+      ns.forEach(b => {
+        if (b.collapseHub && !state.expandedHubs.has(b.collapseHub)) return;
+        if (Math.abs((a.timeX || 0) - (b.timeX || 0)) * k < (nodeBox(a).w + nodeBox(b).w) / 2 + 6) c++;
+      });
+      cluster = Math.max(cluster, c);
+    });
+    const h = (hidden ? 30 : Math.max(120, cluster * 72 + 40)) / k;
+    const lane = { id, y0: y, y1: y + h, hidden, count: ns.length };
+    y += h;
+    return lane;
+  });
+  state.laneById = new Map(state.lanes.map(l => [l.id, l]));
+}
+
+function laneCenter(n) {
+  const l = state.laneById && state.laneById.get(n.lane);
+  return l ? (l.y0 + l.y1) / 2 + 8 / (zt.k || 1) : height() / 2;
+}
+
+// вузол не виходить за межі своєї смуги (згори — місце під назву смуги)
+function laneClamp() {
+  const k = zt.k || 1;
+  simulation.nodes().forEach(n => {
+    const l = state.laneById && state.laneById.get(n.lane);
+    if (!l) return;
+    const top = l.y0 + 38 / k, bot = l.y1 - nodeBox(n).bot / k;
+    if (l.hidden || bot <= top) { n.y = (l.y0 + l.y1) / 2; n.vy = 0; return; }
+    if (n.y < top) { n.y = top; n.vy = 0; }
+    if (n.y > bot) { n.y = bot; n.vy = 0; }
+  });
+}
+
+function drawLanes() {
+  if (state.layout !== "lanes" || !state.lanes) return;
+  const W = width();
+  const band = timelineLayer.append("g").attr("class", "lanes");
+  state.lanes.forEach((l, i) => {
+    const dom = domainById(l.id);
+    const color = dom ? dom.color : NO_DOMAIN_COLOR;
+    const y0 = Y(l.y0), y1 = Y(l.y1);
+    band.append("rect").attr("class", "lane-band" + (i % 2 ? " odd" : ""))
+      .attr("x", 0).attr("y", y0).attr("width", W).attr("height", Math.max(0, y1 - y0))
+      .style("--lane-color", color);
+    band.append("line").attr("class", "lane-border").attr("x1", 0).attr("x2", W)
+      .attr("y1", y0).attr("y2", y0).style("--lane-color", color);
+    const name = dom ? dom.name : "Без домену";
+    const lbl = laneLabelLayer.append("g").attr("class", "lane-label" + (l.hidden ? " is-hidden" : ""))
+      .attr("transform", `translate(10,${y0 + 6})`)
+      .style("--lane-color", color)
+      .on("click", ev => { ev.stopPropagation(); toggleLane(l.id); });
+    lbl.append("title").text(l.hidden ? "Розгорнути смугу" : "Згорнути смугу");
+    const txt = lbl.append("text").attr("x", 10).attr("y", 13)
+      .text(`${l.hidden ? "▸" : "▾"} ${name} · ${l.count}`);
+    const w = txt.node().getComputedTextLength ? txt.node().getComputedTextLength() : name.length * 7;
+    lbl.insert("rect", "text").attr("x", 0).attr("y", 0).attr("width", w + 20).attr("height", 19).attr("rx", 9.5);
+  });
+  // назви смуг не залазять під шапку
+  laneLabelLayer.selectAll("g.lane-label").attr("display", function () {
+    const m = /translate\([^,]+,([^)]+)\)/.exec(this.getAttribute("transform"));
+    return m && +m[1] < (state.headerBottom || 0) ? "none" : null;
+  });
+}
+
+function toggleLane(id) {
+  if (state.hiddenLanes.has(id)) state.hiddenLanes.delete(id); else state.hiddenLanes.add(id);
+  computeLanes(simulation.nodes());
+  applyCollapse();
+  drawTimelineAxis();
+  simulation.alpha(0.6).restart();
+  saveViewSoon();
+}
+
 // Листки: люди з одним-єдиним зв'язком. Якщо в хаба таких 3+, вони за замовчуванням
 // згорнуті в значок «+N» біля хаба (напр. учні Куїнджі).
 function computeCollapsible(nodes, links) {
@@ -1575,7 +1705,9 @@ function computeCollapsible(nodes, links) {
 }
 
 function isHidden(n) {
-  return !!(n && n.collapseHub && !state.expandedHubs.has(n.collapseHub));
+  if (!n) return false;
+  if (state.layout === "lanes" && n.lane && state.hiddenLanes.has(n.lane)) return true;
+  return !!(n.collapseHub && !state.expandedHubs.has(n.collapseHub));
 }
 
 function applyCollapse() {
@@ -1611,6 +1743,7 @@ function toggleHub(id, quiet) {
       if (n) n.y = hub.y + (i - (hub.leafIds.length - 1) / 2) * 30 / (zt.k || 1);
     });
   } else state.expandedHubs.delete(id);
+  if (state.layout === "lanes") computeLanes(simulation.nodes());
   applyCollapse();
   simulation.alpha(0.5).restart();
   if (state.focusId) setFocus(state.focusId);
@@ -1666,6 +1799,7 @@ function saveViewSoon() {
         layout: state.layout,
         sel: state.sel,
         expanded: [...state.expandedHubs],
+        hiddenLanes: [...state.hiddenLanes],
         lifelines: state.showLifelines,
         links: state.showLinks,
       }));
@@ -1683,7 +1817,8 @@ function restoreView() {
     applyLineToggles();
     (v.expanded || []).forEach(id => { if (simulation.nodes().some(n => n.id === id && n.leafIds)) state.expandedHubs.add(id); });
     applyCollapse();
-    if (v.layout === "free" || v.layout === "timeline") { if (v.layout !== state.layout) setLayout(v.layout); }
+    (v.hiddenLanes || []).forEach(id => state.hiddenLanes.add(id));
+    if (["free", "timeline", "lanes"].includes(v.layout)) { if (v.layout !== state.layout) setLayout(v.layout); }
     if (v.t && [v.t.x, v.t.y, v.t.k].every(Number.isFinite)) {
       svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(v.t.x, v.t.y).scale(v.t.k));
     }
