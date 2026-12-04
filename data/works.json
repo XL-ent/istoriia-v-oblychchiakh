@@ -45,6 +45,40 @@
         "src-enwiki-franko"
       ]
     },
+    "context": [
+      {
+        "value": "Франко почав видавати журнал разом із Павликом у 1878 році, щойно вийшовши з в'язниці (звільнений 5 березня 1878). Сам він у автобіографії 1909 року називає його місячником, «редагованим в соціалістичному дусі»",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-ifranko-cv1909",
+          "src-ifranko-biography"
+        ]
+      },
+      {
+        "value": "Через «регулярні поліцейські конфіскати» журнал перетворили на окремі збірки «Дзвін» і «Молот», але поліція так само конфіскувала й їх",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-ifranko-cv1909",
+          "src-zbruc-dzvin"
+        ]
+      },
+      {
+        "value": "Павлик сидів у в'язниці з 3 серпня до 8 листопада 1878 року, а на початку 1879-го виїхав до Швейцарії",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-zbruc-molot"
+        ]
+      }
+    ],
+    "events": [
+      "franko-arrest-1877"
+    ],
     "mentions": [
       {
         "person": "mykhailo-drahomanov",
@@ -61,11 +95,15 @@
     ],
     "confidence": "yellow",
     "sources": [
-      "src-eou-hromadskyi-druh",
+      "src-enwiki-franko",
       "src-eou-franko",
-      "src-enwiki-franko"
+      "src-eou-hromadskyi-druh",
+      "src-ifranko-biography",
+      "src-ifranko-cv1909",
+      "src-zbruc-dzvin",
+      "src-zbruc-molot"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "kameniari",
@@ -223,6 +261,37 @@
         "src-enwiki-franko"
       ]
     },
+    "context": [
+      {
+        "value": "Частина циклу Франка про «відносини в східно-галицьких копальнях нафти», разом із «Boa constrictor» та іншими оповіданнями. Сюжет крутиться довкола страйку бориславських робітників через платню, дорожнечу хліба й небезпечну роботу в ямах",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-ifranko-cv1909",
+          "src-zbruc-boryslav"
+        ]
+      },
+      {
+        "value": "Друкувався в журналі «Світ» у 1881–1882 роках. У вересні 1882 журнал припинився, і роман лишився незакінченим: збереглися план розділів XXI–XXVII і початок XXI розділу. Автобіографія 1909 року пише, що «Світ» не дожив до кінця 1881 року; коментар на Збручі датує останнє число вереснем 1882",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-zbruc-boryslav",
+          "src-ifranko-cv1909"
+        ]
+      },
+      {
+        "value": "Окремою книжкою вийшов лише 1922 року, після смерті Франка, із закінченням, яке дописав його син Петро. За коментарем, це закінчення не відповідає авторському плану",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-zbruc-boryslav"
+        ]
+      }
+    ],
     "links": [
       {
         "label": "Повний текст (кілька сторінок) — УкрЛіб",
@@ -232,10 +301,12 @@
     "mentions": [],
     "confidence": "green",
     "sources": [
+      "src-enwiki-franko",
       "src-eou-franko",
-      "src-enwiki-franko"
+      "src-ifranko-cv1909",
+      "src-zbruc-boryslav"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "lesia-ukrainka-article",
@@ -273,6 +344,35 @@
         "src-ifranko-lesja-ukrajinka"
       ]
     },
+    "context": [
+      {
+        "value": "Надрукована в «Літературно-науковому віснику» 1898 року (т. III, кн. 7). Це розбір усієї «дотеперішньої поетичної діяльності» Лесі Українки, а не рецензія на одну збірку",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-lesja-ukrajinka"
+        ]
+      },
+      {
+        "value": "1898 рік для Франка переломний: за його автобіографією, тоді він відійшов від радикальної агітації, «щоб цілком присвятити себе літературній і науковій праці». Того ж року відзначали 25-ліття його творчості разом зі 100-літтям відродження української літератури",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-cv1909"
+        ]
+      },
+      {
+        "value": "Франко пише про її хворобу й про те, що «особисті відносини авторки зложилися так сумно». Її останні вірші він порівнює зі «стогоном», якого не чулося «від часу киргизьких думок Шевченкових», тобто від поезій Шевченка на засланні",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-lesja-ukrajinka"
+        ]
+      }
+    ],
     "links": [
       {
         "label": "Текст статті — Вікіджерела",
@@ -307,9 +407,10 @@
     ],
     "confidence": "yellow",
     "sources": [
+      "src-ifranko-cv1909",
       "src-ifranko-lesja-ukrajinka"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "moisei",
@@ -350,19 +451,83 @@
         "src-enwiki-franko"
       ]
     },
+    "context": [
+      {
+        "value": "У квітні 1904 року Франко разом із Михайлом Грушевським подорожував Італією й у Римі бачив скульптуру Мойсея роботи Мікеланджело. Наступного року він створив власний образ Мойсея",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-michelangelo"
+        ]
+      },
+      {
+        "value": "Поему написано у Львові в першій половині 1905 року, пролог «Народе мій, замучений, розбитий» датований 20 липня 1905. Того ж року вона вийшла окремою книжкою накладом автора",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-mojsej"
+        ]
+      },
+      {
+        "value": "У передмові 1912 року Франко пояснив, що головна тема — «смерть Мойсея як пророка, не признаного своїм народом», і що вона «не біблійна, а моя власна». Сцену з Азазелем він назвав «поетичним об'єктивуванням власної психологічної реакції»",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-mojsej-peredmova"
+        ]
+      },
+      {
+        "value": "Літературознавець Євген Нахлік називає поему «символічною автопсихобіографією»: Мойсей у ній сумнівається у своєму «реформаторському ділі», як і сам автор",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-zbruc-nakhlik-franko"
+        ]
+      },
+      {
+        "value": "Друге видання 1913 року російська цензура заборонила ввозити, бо пролог нібито закликав українців у Росії «к бунтовщическим деяниям». Франко читав поему публічно у 1910 і 1912 роках, і ці виступи мали великий резонанс",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-ifranko-mojsej"
+        ]
+      }
+    ],
     "links": [
       {
         "label": "Повний текст (4 сторінки) — УкрЛіб",
         "url": "https://www.ukrlib.com.ua/books/printit.php?tid=633"
       }
     ],
-    "mentions": [],
+    "mentions": [
+      {
+        "person": "mykhailo-hrushevskyi",
+        "note": {
+          "value": "супутник Франка в Італії 1904 року, коли той побачив «Мойсея» Мікеланджело",
+          "display": null,
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-ifranko-michelangelo"
+          ]
+        }
+      }
+    ],
     "confidence": "green",
     "sources": [
+      "src-enwiki-franko",
       "src-eou-franko",
-      "src-enwiki-franko"
+      "src-ifranko-michelangelo",
+      "src-ifranko-mojsej",
+      "src-ifranko-mojsej-peredmova",
+      "src-zbruc-nakhlik-franko"
     ],
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-04"
   },
   {
     "id": "ukrainska-nich",
