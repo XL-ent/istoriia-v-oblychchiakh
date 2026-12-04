@@ -7328,5 +7328,663 @@
       "src-enwiki-starytsky"
     ],
     "updated_at": "2026-12-04"
+  },
+  {
+    "id": "meletii-smotrytskyi",
+    "name": {
+      "value": "Meletii Smotrytsky",
+      "display": "Мелетій Смотрицький",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "name_variants": [
+      "Максим Герасимович Смотрицький"
+    ],
+    "born": {
+      "value": "1577",
+      "display": "бл. 1577",
+      "precision": "approximate",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "died": {
+      "value": "1633-12-27",
+      "display": "27 грудня 1633 (en.wiki допускає й 17 грудня)",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "birth_place": {
+      "value": "Smotrych, Podolia",
+      "display": "Смотрич, Поділля",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "death_place": {
+      "value": "Derman Monastery, Volhynia",
+      "display": "Дерманський монастир, Волинь",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "письменник",
+      "мовознавець",
+      "церковний діяч",
+      "педагог"
+    ],
+    "epochs": [
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Письменник-полеміст, мовознавець і церковний діяч, син Герасима Смотрицького. Автор «Треноса» (1610) на захист православ'я та «Граматики» (1619), що на два століття стала головним підручником церковнослов'янської; 1627 перейшов до унії.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "архієпископ полоцький (православний)",
+          "display": "архієпископ полоцький (православний)",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "from": {
+          "value": "1620",
+          "display": "1620",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1596",
+          "display": "1596",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "text": {
+          "value": "Навчався у Віленській єзуїтській колегії (бл. 1596–1600); перед тим — в Острозькій академії, де ректором був батько",
+          "display": "Навчався у Віленській єзуїтській колегії (бл. 1596–1600); перед тим — в Острозькій академії, де ректором був батько",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1608",
+          "display": "1608",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "text": {
+          "value": "Повернувся до Вільна, викладав у школі православного братства",
+          "display": "Повернувся до Вільна, викладав у школі православного братства",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1610",
+          "display": "1610",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "text": {
+          "value": "Під псевдонімом Теофіл Ортолог видав польською «Тренос» — плач-оборону православної церкви",
+          "display": "Під псевдонімом Теофіл Ортолог видав польською «Тренос» — плач-оборону православної церкви",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1619",
+          "display": "1619",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "text": {
+          "value": "Видав «Граматику слов'янську»",
+          "display": "Видав «Граматику слов'янську»",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1620",
+          "display": "1620",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "text": {
+          "value": "Висвячений на архієпископа полоцького єрусалимським патріархом Феофаном",
+          "display": "Висвячений на архієпископа полоцького єрусалимським патріархом Феофаном",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1627",
+          "display": "1627",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        },
+        "text": {
+          "value": "Перейшов до унії, оселився в Дерманському монастирі; 1628 Київський собор змусив його зректися своїх творів",
+          "display": "Перейшов до унії, оселився в Дерманському монастирі; 1628 Київський собор змусив його зректися своїх творів",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-smotrytsky-meletii",
+            "src-enwiki-smotrytsky-meletii"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-smotrytsky-meletii",
+      "src-enwiki-smotrytsky-meletii"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "hryhorii-khodkevych",
+    "name": {
+      "value": "Hrehory Chodkiewicz",
+      "display": "Григорій Ходкевич",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-chodkiewicz",
+        "src-eou-fedorov"
+      ]
+    },
+    "name_variants": [
+      "Hrehory Chodkiewicz",
+      "Григорій Олександрович Ходкевич"
+    ],
+    "born": {
+      "value": "1514",
+      "display": "бл. 1514",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-chodkiewicz"
+      ]
+    },
+    "died": {
+      "value": "1572-11-12",
+      "display": "12 листопада 1572 (за іншими даними — 1573)",
+      "precision": "disputed",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-chodkiewicz"
+      ]
+    },
+    "birth_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "магнат",
+      "полководець",
+      "меценат"
+    ],
+    "epochs": [
+      "lithuanian-ruthenian-state",
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Руський (православний) магнат і полководець Великого князівства Литовського, великий гетьман литовський. У своєму маєтку Заблудів дав притулок друкарям Івану Федорову й Петру Мстиславцю, де вийшло Заблудівське Учительне Євангеліє.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-chodkiewicz",
+        "src-eou-fedorov"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "київський воєвода",
+          "display": "київський воєвода",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        },
+        "from": {
+          "value": "1555",
+          "display": "1555",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        },
+        "to": {
+          "value": "1558",
+          "display": "1558",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        }
+      },
+      {
+        "title": {
+          "value": "великий гетьман литовський",
+          "display": "великий гетьман литовський",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-chodkiewicz",
+            "src-eou-fedorov"
+          ]
+        },
+        "from": {
+          "value": "1566",
+          "display": "1566",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-chodkiewicz",
+            "src-eou-fedorov"
+          ]
+        },
+        "to": {
+          "value": "1572",
+          "display": "1572",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-chodkiewicz",
+            "src-eou-fedorov"
+          ]
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1549",
+          "display": "1549",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        },
+        "text": {
+          "value": "Успадкував від батька Супрасль, Заблудів і Хорощ",
+          "display": "Успадкував від батька Супрасль, Заблудів і Хорощ",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1563",
+          "display": "1563",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        },
+        "text": {
+          "value": "Заснував у Заблудові православну церкву й шпиталь",
+          "display": "Заснував у Заблудові православну церкву й шпиталь",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1564",
+          "display": "1564",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        },
+        "text": {
+          "value": "Перемога литовського війська в битві на Улі",
+          "display": "Перемога литовського війська в битві на Улі",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-chodkiewicz"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1566",
+          "display": "1566",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-chodkiewicz",
+            "src-eou-fedorov"
+          ]
+        },
+        "text": {
+          "value": "Узяв під опіку Федорова й Мстиславця і відкрив друкарню в Заблудові",
+          "display": "Узяв під опіку Федорова й Мстиславця і відкрив друкарню в Заблудові",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-chodkiewicz",
+            "src-eou-fedorov"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-chodkiewicz",
+      "src-eou-fedorov"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "kryshtof-kosynskyi",
+    "name": {
+      "value": "Krzysztof Kosiński",
+      "display": "Криштоф Косинський",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "name_variants": [
+      "Krzysztof Kosiński"
+    ],
+    "born": {
+      "value": "1545",
+      "display": "1545 (за одним джерелом)",
+      "precision": "approximate",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-kosinski"
+      ]
+    },
+    "died": {
+      "value": "1593-05",
+      "display": "травень 1593",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "birth_place": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "death_place": {
+      "value": "Cherkasy",
+      "display": "під Черкасами",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "death_circumstances": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "tags": [
+      "козацький ватажок"
+    ],
+    "epochs": [
+      "polish-lithuanian-commonwealth"
+    ],
+    "summary": {
+      "value": "Шляхтич із Підляшшя, козацький гетьман. Очолив повстання 1591–1593 — за EoU, перше велике повстання козаків і селян проти польської шляхти; загинув під Черкасами.",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "roles": [
+      {
+        "title": {
+          "value": "гетьман запорозьких козаків (за EoU; en.wiki — полковник реєстрових козаків і самопроголошений гетьман)",
+          "display": "гетьман запорозьких козаків (за EoU; en.wiki — полковник реєстрових козаків і самопроголошений гетьман)",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kosynsky"
+          ]
+        },
+        "from": {
+          "value": "1586",
+          "display": "1586",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-eou-kosynsky"
+          ]
+        },
+        "to": {
+          "value": null,
+          "display": null,
+          "precision": null,
+          "confidence": null,
+          "sources": []
+        }
+      }
+    ],
+    "facts": [
+      {
+        "when": {
+          "value": "1591",
+          "display": "1591",
+          "precision": "exact",
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-kosinski-uprising"
+          ]
+        },
+        "text": {
+          "value": "У грудні напав на Білу Церкву — початок повстання",
+          "display": "У грудні напав на Білу Церкву — початок повстання",
+          "precision": null,
+          "confidence": "yellow",
+          "sources": [
+            "src-enwiki-kosinski-uprising"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1593",
+          "display": "1593",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-kosinski",
+            "src-enwiki-kosinski-uprising"
+          ]
+        },
+        "text": {
+          "value": "2 лютого розбитий під П'ятком військом Януша Острозького",
+          "display": "2 лютого розбитий під П'ятком військом Януша Острозького",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-enwiki-kosinski",
+            "src-enwiki-kosinski-uprising"
+          ]
+        }
+      },
+      {
+        "when": {
+          "value": "1593",
+          "display": "1593",
+          "precision": "exact",
+          "confidence": "green",
+          "sources": [
+            "src-eou-kosynsky",
+            "src-enwiki-kosinski-uprising"
+          ]
+        },
+        "text": {
+          "value": "У травні загинув під Черкасами (EoU — під час облоги міста; en.wiki — розбитий Олександром Вишневецьким, обставини смерті неясні)",
+          "display": "У травні загинув під Черкасами (EoU — під час облоги міста; en.wiki — розбитий Олександром Вишневецьким, обставини смерті неясні)",
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kosynsky",
+            "src-enwiki-kosinski-uprising"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-kosynsky",
+      "src-enwiki-kosinski",
+      "src-enwiki-kosinski-uprising"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]

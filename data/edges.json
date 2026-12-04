@@ -1492,5 +1492,127 @@
       "src-enwiki-lysenko"
     ],
     "updated_at": "2026-12-04"
+  },
+  {
+    "from": "herasym-smotrytskyi",
+    "to": "meletii-smotrytskyi",
+    "type": "родина",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Батько і син; Мелетій навчався в Острозькій академії, де батько був ректором",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii",
+        "src-eou-smotrytsky-herasym"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-smotrytsky-meletii",
+      "src-enwiki-smotrytsky-meletii",
+      "src-eou-smotrytsky-herasym"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "hryhorii-khodkevych",
+    "to": "ivan-fedorov",
+    "type": "співпраця",
+    "directed": true,
+    "period": {
+      "from": {
+        "value": "1566",
+        "display": "1566",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-enwiki-chodkiewicz",
+          "src-eou-fedorov"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Меценат: прийняв Федорова в Заблудові й утримував його друкарню; там вийшли Учительне Євангеліє (1569) і Псалтир (1570)",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-enwiki-chodkiewicz",
+        "src-eou-fedorov"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-chodkiewicz",
+      "src-eou-fedorov"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "from": "kryshtof-kosynskyi",
+    "to": "vasyl-kostiantyn-ostrozkyi",
+    "type": "конфлікт",
+    "directed": false,
+    "period": {
+      "from": {
+        "value": "1591",
+        "display": "1591",
+        "precision": "exact",
+        "confidence": "green",
+        "sources": [
+          "src-eou-ostrozkyi-kostiantyn-vasyl",
+          "src-enwiki-ostrogski-wasyl"
+        ]
+      },
+      "to": {
+        "value": null,
+        "display": null,
+        "precision": null,
+        "confidence": null,
+        "sources": []
+      }
+    },
+    "description": {
+      "value": "Повстання Косинського громило маєтки Острозьких; за EoU князь допоміг його придушити, en.wiki називає Косинського його слугою",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-ostrozkyi-kostiantyn-vasyl",
+        "src-enwiki-ostrogski-wasyl"
+      ]
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-ostrozkyi-kostiantyn-vasyl",
+      "src-enwiki-ostrogski-wasyl"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]
