@@ -623,3 +623,10 @@ body.sidebar-collapsed #sidebar { display: none; }
 .collapse-badge:hover rect { filter: brightness(1.2); }
 .hub-toggle { color: var(--accent); text-decoration: none; }
 .hub-toggle:hover { text-decoration: underline; }
+
+/* --- Об'єднання, згорнуте в учасника ------------------------------------ */
+.node .group-ring { fill: none; stroke: var(--group-color); stroke-width: 1.5px; stroke-dasharray: 3 3; stroke-opacity: 0.9; pointer-events: none; }
+.group-badge { cursor: pointer; }
+.group-badge rect { fill: var(--group-color); stroke: #0f1216; stroke-width: 1.5px; }
+.node .group-badge text { fill: #0f1216; font-size: 10px; font-weight: 700; pointer-events: none; }
+.group-badge:hover rect { filter: brightness(1.2); }
