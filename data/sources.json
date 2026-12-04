@@ -424,5 +424,41 @@
     "url": "https://en.wikipedia.org/wiki/Kuindzhi_Art_Museum",
     "title": "Wikipedia (EN) — Kuindzhi Art Museum",
     "accessed": "2026-12-03"
+  },
+  {
+    "id": "src-enwiki-rylov",
+    "url": "https://en.wikipedia.org/wiki/Arkady_Rylov",
+    "title": "Wikipedia (EN) — Arkady Rylov",
+    "accessed": "2026-12-04"
+  },
+  {
+    "id": "src-enwiki-bohaievsky",
+    "url": "https://en.wikipedia.org/wiki/Konstantin_Bogaevsky",
+    "title": "Wikipedia (EN) — Konstantin Bogaevsky",
+    "accessed": "2026-12-04"
+  },
+  {
+    "id": "src-esu-bohaievsky",
+    "url": "https://esu.com.ua/article-35717",
+    "title": "Енциклопедія Сучасної України — Богаєвський Костянтин Федорович (т. 3, 2004)",
+    "accessed": "2026-12-04"
+  },
+  {
+    "id": "src-enwiki-roerich",
+    "url": "https://en.wikipedia.org/wiki/Nicholas_Roerich",
+    "title": "Wikipedia (EN) — Nicholas Roerich",
+    "accessed": "2026-12-04"
+  },
+  {
+    "id": "src-esu-zarubin",
+    "url": "https://esu.com.ua/article-15601",
+    "title": "Енциклопедія Сучасної України — Зарубін Віктор Іванович (т. 10, 2010)",
+    "accessed": "2026-12-04"
+  },
+  {
+    "id": "src-esu-kuindzhi",
+    "url": "https://esu.com.ua/article-51082",
+    "title": "Енциклопедія Сучасної України — Куїнджі Архип Іванович (т. 16, 2016)",
+    "accessed": "2026-12-04"
   }
 ]

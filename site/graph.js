@@ -594,6 +594,15 @@ function bindCardLinks(content) {
   }));
 }
 
+// Посилання «де прочитати / подивитися» (поле links у works.json)
+function workLinks(w) {
+  const links = (w.links || []).filter(l => l && /^https:\/\//.test(l.url));
+  if (!links.length) return "";
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  return `<div class="card-section">${w.type === "картина" ? "подивитися" : "прочитати"}</div>` +
+    links.map(l => `<div class="field-row plain work-link-row"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></div>`).join("");
+}
+
 function showWorkCard(w) {
   const card = document.getElementById("card");
   const content = document.getElementById("card-content");
@@ -608,6 +617,7 @@ function showWorkCard(w) {
     ${renderCompactRow("рік", fieldDisplay(w.year), w.year.confidence, w.year.sources, null)}
     ${authors}
     ${renderField("про що", w.summary)}
+    ${workLinks(w)}
     ${mentions ? `<div class="card-section">пов'язані люди</div>${mentions}` : ""}
     ${renderSourcesFooter()}
   `;

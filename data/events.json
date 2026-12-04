@@ -1165,5 +1165,74 @@
       "src-enwiki-kuindzhi-museum",
       "src-enwiki-kuindzhi"
     ]
+  },
+  {
+    "id": "academy-student-strike-1897",
+    "name": {
+      "value": "Academy of Arts student strike",
+      "display": "Студентський страйк в Академії мистецтв",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "from": {
+      "value": "1897",
+      "display": "1897",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "to": {
+      "value": null,
+      "display": null,
+      "precision": null,
+      "confidence": null,
+      "sources": []
+    },
+    "domains": [
+      "culture",
+      "education"
+    ],
+    "summary": {
+      "value": "Студенти Петербурзької академії мистецтв протестували (Encyclopedia of Ukraine називає це страйком). Куїнджі, керівник пейзажної майстерні, став на бік студентів і за це був звільнений з Академії. Причин протесту, точної дати й того, хто ухвалив звільнення, ці джерела не наводять",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kuindzhi",
+        "src-enwiki-kuindzhi"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "arkhyp-kuindzhi",
+        "kind": "статус",
+        "description": {
+          "value": "Звільнений з посади керівника пейзажної майстерні Академії за підтримку студентів",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kuindzhi",
+            "src-enwiki-kuindzhi"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "_meta": {
+      "kind": "event"
+    },
+    "confidence": "green",
+    "sources": [
+      "src-eou-kuindzhi",
+      "src-enwiki-kuindzhi"
+    ]
   }
 ]

@@ -607,3 +607,7 @@ body.sidebar-collapsed #sidebar { display: none; }
 .has-work .link-group { opacity: 0.12; }
 .has-work .work:not(.active) { opacity: 0.35; }
 .card-work-link { color: inherit; text-decoration: underline dotted; }
+
+/* --- Посилання «прочитати / подивитися» у картці твору ---------------- */
+.work-link-row a { color: var(--accent, #6ea8ff); text-decoration: none; }
+.work-link-row a:hover { text-decoration: underline; }
