@@ -611,3 +611,15 @@ body.sidebar-collapsed #sidebar { display: none; }
 /* --- Посилання «прочитати / подивитися» у картці твору ---------------- */
 .work-link-row a { color: var(--accent, #6ea8ff); text-decoration: none; }
 .work-link-row a:hover { text-decoration: underline; }
+
+/* --- Менше накладань ------------------------------------------------- */
+.collapsed { display: none; }
+.no-lifelines .lifeline { display: none; }
+.no-links .link-group:not(.focused) { display: none; }
+.node.label-hidden > text { display: none; }
+.collapse-badge { cursor: pointer; }
+.collapse-badge rect { fill: var(--accent); stroke: #0f1216; stroke-width: 1.5px; }
+.collapse-badge text { fill: #fff; font-size: 10px; font-weight: 700; pointer-events: none; }
+.collapse-badge:hover rect { filter: brightness(1.2); }
+.hub-toggle { color: var(--accent); text-decoration: none; }
+.hub-toggle:hover { text-decoration: underline; }

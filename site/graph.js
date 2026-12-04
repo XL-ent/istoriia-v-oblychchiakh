@@ -40,6 +40,10 @@ const state = {
   focusId: null,      // людина, на якій зараз фокус (наведення або відкрита картка)
   pinnedFocusId: null, // фокус, закріплений кліком (поки відкрита картка)
   showEdgeLabels: false,
+  showLifelines: true,
+  showLinks: true,
+  expandedHubs: new Set(), // вузли-«хаби», чиї листки (напр. учні) розгорнуті
+  sel: null,               // що відкрито в картці: {kind, id} — для запам'ятовування
   layout: "timeline", // "timeline" — вузли по десятиліттях зліва направо; "free" — вільний граф
 };
 
@@ -182,9 +186,13 @@ function initGraph() {
   zoomBehavior = d3.zoom().scaleExtent([0.3, 10])
     // удвічі повільніше за стандарт, щоб розсувати плавно
     .wheelDelta(e => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.001)).on("zoom", (event) => {
+    const kChanged = Math.abs(event.transform.k - zt.k) > 1e-3;
     zt = event.transform;
     render();
     drawTimelineAxis();
+    // зіткнення рахуються в пікселях екрана: після зміни масштабу трохи «струшуємо» розкладку
+    if (kChanged && simulation) simulation.alpha(Math.max(simulation.alpha(), 0.3)).restart();
+    saveViewSoon();
   });
   svg.call(zoomBehavior).on("dblclick.zoom", null);
   // клік у порожнє місце скидає вибір (після перетягування фону d3.zoom клік не генерує)
@@ -200,8 +208,9 @@ function initGraph() {
     .force("link", d3.forceLink(links).id(d => d.id).distance(130).strength(0.4))
     .force("charge", d3.forceManyBody().strength(-220))
     .force("center", d3.forceCenter(width() / 2, height() / 2))
-    .force("collide", d3.forceCollide(30));
+    .force("collide", labelCollide());
 
+  computeCollapsible(nodes, links);
   applyLayout(nodes);
 
   // об'єднання: напівпрозорий контур навколо учасників — під зв'язками й вузлами
@@ -311,8 +320,18 @@ function initGraph() {
     .attr("y", (line, i) => 27 + i * 11)
     .text(line => line);
 
+  // «+N»: згорнуті листки хаба (напр. учні); клік розгортає / згортає
+  const badge = nodeGroup.filter(d => d.leafIds && d.leafIds.length)
+    .append("g").attr("class", "collapse-badge")
+    .attr("transform", "translate(15,-15)")
+    .on("click", (event, d) => { event.stopPropagation(); toggleHub(d.id); });
+  badge.append("rect").attr("x", -12).attr("y", -9).attr("width", 24).attr("height", 18).attr("rx", 9);
+  badge.append("text").attr("text-anchor", "middle").attr("dy", "0.35em");
+  badge.append("title");
+
   nodeSel = nodeGroup;
   applyEdgeLabelMode();
+  applyCollapse();
 
   // шапка хронології (роки й епохи) — поверх графа, завжди вгорі екрана
   // стрілки впливу подій — над графом, під шапкою
@@ -448,7 +467,7 @@ function applyLayout(nodes) {
     simulation
       .force("center", null)
       .force("y", d3.forceY(height() / 2).strength(0.03))
-      .force("collide", d3.forceCollide(42))
+      .force("collide", labelCollide())
       // не пускаємо вузли під смуги епох угорі
       .force("top", () => simulation.nodes().forEach(n => { if (n.y < TIMELINE_TOP) { n.y = TIMELINE_TOP; n.vy = 0; } }));
   } else {
@@ -456,7 +475,7 @@ function applyLayout(nodes) {
     simulation
       .force("y", null)
       .force("top", null)
-      .force("collide", d3.forceCollide(30))
+      .force("collide", labelCollide())
       .force("center", d3.forceCenter(width() / 2, height() / 2));
   }
   drawTimelineAxis();
@@ -489,6 +508,7 @@ function render() {
   updateLifelines();
   updateWorkMarks();
   updateImpactArrows();
+  updateLabelVisibility();
 }
 
 // ---------------------------------------------------------------------------
@@ -553,6 +573,7 @@ function selectWork(w) {
   lifelineSel.classed("in-work", d => ids.has(d.id));
   updateWorkLinks();
   showWorkCard(w);
+  rememberSel("work", w.id);
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   focusOn([...ids].map(id => nodesById.get(id)).filter(Boolean));
 }
@@ -591,6 +612,9 @@ function bindCardLinks(content) {
     e.preventDefault();
     const w = (state.works || []).find(x => x.id === a.dataset.work);
     if (w) selectWork(w);
+  }));
+  content.querySelectorAll(".hub-toggle").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); toggleHub(a.dataset.hub);
   }));
   content.querySelectorAll(".card-event-link").forEach(a => {
     if (a.dataset.bound) return;
@@ -662,7 +686,7 @@ function updateGroupHulls() {
     const pts = [];
     groupMemberIds(gr).forEach(id => {
       const n = nodesById.get(id);
-      if (!n) return;
+      if (!n || isHidden(n)) return;
       const cx = X(n.x), cy = Y(n.y);
       // коло навколо вузла з підписом: трохи нижче центру, бо під кружком ім'я
       for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
@@ -692,6 +716,7 @@ function selectGroup(gr) {
   nodeSel.classed("in-group", d => ids.has(d.id));
   lifelineSel.classed("in-group", d => ids.has(d.id));
   showGroupCard(gr);
+  rememberSel("group", gr.id);
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   focusOn([...ids].map(id => nodesById.get(id)).filter(Boolean));
 }
@@ -942,6 +967,7 @@ function clearSelection() {
   clearEventSpotlight();
   clearPersonFocus();
   document.getElementById("card").classList.remove("visible");
+  rememberSel(null);
 }
 
 // Камера на вибране: обране — в центр видимої частини графа, усе пов'язане — в кадр.
@@ -964,7 +990,8 @@ function visibleBox() {
 // pts — світові координати {x, y}; y може бути null (напр. ромб події в шапці: важить лише x).
 // center — що поставити в центр; без нього центр = середина рамки навколо всіх точок.
 function focusOn(pts, center) {
-  pts = pts.filter(p => p && p.x != null && isFinite(p.x));
+  if (state.restoring) return; // відновлюємо збережений вигляд — камеру не чіпаємо
+  pts = pts.filter(p => p && p.x != null && isFinite(p.x) && !isHidden(p));
   if (!pts.length) return;
   const box = visibleBox();
   const bw = box.r - box.l, bh = box.b - box.t;
@@ -992,12 +1019,14 @@ function focusOn(pts, center) {
 const nodeById = id => simulation.nodes().find(n => n.id === id);
 
 function selectPerson(d) {
+  if (isHidden(d)) expandHub(d.collapseHub);
   clearWorkSelection();
   clearGroupSelection();
   clearEventSpotlight();
   state.pinnedFocusId = d.id;
   setFocus(d.id);
   showCard(d);
+  rememberSel("person", d.id);
   const near = [];
   linkGroupSel.each(e => {
     const a = endpointId(e.source), b = endpointId(e.target);
@@ -1026,6 +1055,7 @@ function toggleEvent(id) {
   applyEventSpotlight();
   const ev = state.events.find(e => e.id === id);
   showEventCard(ev);
+  rememberSel("event", ev.id);
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   const ex = eventX(ev);
   focusOn([ex == null ? null : { x: zt.invertX(ex), y: null },
@@ -1111,6 +1141,7 @@ function setLayout(mode) {
   document.querySelectorAll("#layout-switch .chip").forEach(ch =>
     ch.classList.toggle("active", ch.dataset.layout === mode));
   applyLayout(simulation.nodes());
+  saveViewSoon();
 }
 
 document.querySelectorAll("#layout-switch .chip").forEach(ch =>
@@ -1309,6 +1340,7 @@ function showCard(p) {
     ${renderField("обставини смерті", p.death_circumstances)}
     ${renderField("опис", p.summary)}
     ${rolesHtml}
+    ${hubToggleHtml(p)}
     ${factsHtml}
     ${ideasHtml}
     ${inspHtml}
@@ -1437,12 +1469,243 @@ document.getElementById("edge-labels-toggle").addEventListener("click", ev => {
   applyEdgeLabelMode();
 });
 
+// ---------------------------------------------------------------------------
+// Менше накладань: зіткнення з урахуванням підписів, підписи за важливістю,
+// згортання «листків», перемикачі ліній, запам'ятовування вигляду.
+// ---------------------------------------------------------------------------
+
+// Розмір «коробки» вузла (кружок + підпис під ним) у пікселях екрана.
+function nodeBox(n) {
+  if (!n._box) {
+    const lines = nameLines(fieldDisplay(n.name) || n.id);
+    const w = Math.max(30, Math.max(...lines.map(l => l.length)) * 5.8);
+    // top/bot — від центру кружка: кружок угорі (−16), підпис знизу
+    n._box = { w, top: 16, bot: 32 + 11 * (lines.length - 1) };
+  }
+  return n._box;
+}
+
+// Сила, що розштовхує вузли, поки їхні коробки з підписами не перестануть перекриватись.
+// Рахує в пікселях екрана (ділимо на масштаб), бо кружки й текст не ростуть при зумі.
+// У хронології x закріплений часом, тож розсуваємо лише по вертикалі.
+function labelCollide() {
+  let nodes = [];
+  function force(alpha) {
+    const k = zt.k || 1;
+    const vis = nodes.filter(n => !isHidden(n));
+    for (let i = 0; i < vis.length; i++) {
+      const a = vis[i], ba = nodeBox(a);
+      for (let j = i + 1; j < vis.length; j++) {
+        const b = vis[j], bb = nodeBox(b);
+        const needX = ((ba.w + bb.w) / 2 + 6) / k;
+        const dx = (b.x + b.vx) - (a.x + a.vx), dy = (b.y + b.vy) - (a.y + a.vy);
+        // хто нижче, той має стояти під підписом верхнього
+        const needY = (dy >= 0 ? ba.bot + bb.top : bb.bot + ba.top) / k;
+        const ox = needX - Math.abs(dx), oy = needY - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue;
+        const pinned = isPinned(a) || isPinned(b);
+        if (pinned || oy < ox) {
+          const sy = (dy || (i % 2 ? 1 : -1)) > 0 ? 1 : -1;
+          const m = oy * 0.5;
+          a.vy -= sy * m; b.vy += sy * m;
+        } else {
+          const sx = (dx || 1) > 0 ? 1 : -1;
+          const m = ox * 0.5;
+          a.vx -= sx * m; b.vx += sx * m;
+        }
+      }
+    }
+  }
+  force.initialize = ns => { nodes = ns; };
+  return force;
+}
+
+// Підписи за важливістю: спершу важливі (обрані, у фокусі, з багатьма зв'язками),
+// а підпис, що наліз би на вже показаний, ховаємо. Наблизиш — місця більше, підписів теж.
+function updateLabelVisibility() {
+  if (!nodeSel) return;
+  const placed = [];
+  const items = [];
+  nodeSel.each(function (d) {
+    if (isHidden(d)) return;
+    const el = this;
+    const important = el.classList.contains("focused") || el.classList.contains("in-group") ||
+      el.classList.contains("in-work") || el.classList.contains("impacted");
+    items.push({ el, d, pri: (important ? 1000 : 0) + (d.degree || 0) });
+  });
+  items.sort((a, b) => b.pri - a.pri);
+  // кружки теж займають місце: підпис, який заліз би під чужий кружок, ховаємо
+  const circles = items.map(it => ({ id: it.d.id, x0: X(it.d.x) - 15, x1: X(it.d.x) + 15, y0: Y(it.d.y) - 15, y1: Y(it.d.y) + 15 }));
+  items.forEach(it => {
+    const b = nodeBox(it.d), x = X(it.d.x), y = Y(it.d.y);
+    const r = { x0: x - b.w / 2, x1: x + b.w / 2, y0: y + 16, y1: y + b.bot };
+    const hit = p => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0;
+    const clash = placed.some(hit) || circles.some(c => c.id !== it.d.id && hit(c));
+    const show = it.pri >= 1000 || !clash;
+    it.el.classList.toggle("label-hidden", !show);
+    if (show) placed.push(r);
+  });
+}
+
+// Листки: люди з одним-єдиним зв'язком. Якщо в хаба таких 3+, вони за замовчуванням
+// згорнуті в значок «+N» біля хаба (напр. учні Куїнджі).
+function computeCollapsible(nodes, links) {
+  const deg = new Map(), nb = new Map();
+  links.forEach(l => {
+    const a = endpointId(l.source), b = endpointId(l.target);
+    deg.set(a, (deg.get(a) || 0) + 1); deg.set(b, (deg.get(b) || 0) + 1);
+    nb.set(a, b); nb.set(b, a);
+  });
+  const leaves = new Map();
+  nodes.forEach(n => {
+    n.degree = deg.get(n.id) || 0;
+    if (n.degree === 1) {
+      const hub = nb.get(n.id);
+      if (!leaves.has(hub)) leaves.set(hub, []);
+      leaves.get(hub).push(n.id);
+    }
+  });
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  leaves.forEach((ids, hubId) => {
+    const hub = byId.get(hubId);
+    if (!hub || ids.length < 3 || hub.degree <= 1) return;
+    hub.leafIds = ids;
+    ids.forEach(id => { byId.get(id).collapseHub = hubId; });
+  });
+}
+
+function isHidden(n) {
+  return !!(n && n.collapseHub && !state.expandedHubs.has(n.collapseHub));
+}
+
+function applyCollapse() {
+  if (!nodeSel) return;
+  nodeSel.classed("collapsed", d => isHidden(d));
+  lifelineSel.classed("collapsed", d => isHidden(d));
+  linkGroupSel.classed("collapsed", d => isHidden(d.source) || isHidden(d.target));
+  if (worksLayer) {
+    const byId = new Map(simulation.nodes().map(n => [n.id, n]));
+    worksLayer.selectAll("g.work").classed("collapsed", d => isHidden(byId.get(d.person)));
+  }
+  nodeSel.select(".collapse-badge text").text(d => state.expandedHubs.has(d.id) ? "−" : "+" + d.leafIds.length);
+  nodeSel.select(".collapse-badge title").text(d => state.expandedHubs.has(d.id)
+    ? "Згорнути пов'язаних" : `Показати ще ${d.leafIds.length}: ` + d.leafIds.map(id => fieldDisplay(state.personsById.get(id).name)).join(", "));
+  nodeSel.classed("hub-expanded", d => state.expandedHubs.has(d.id));
+}
+
+function expandHub(id) {
+  if (!id || state.expandedHubs.has(id)) return;
+  toggleHub(id, true);
+}
+
+function toggleHub(id, quiet) {
+  const hub = simulation.nodes().find(n => n.id === id);
+  if (!hub) return;
+  const opening = !state.expandedHubs.has(id);
+  if (opening) {
+    state.expandedHubs.add(id);
+    // листки з'являються біля хаба, а не з кута екрана
+    hub.leafIds.forEach((lid, i) => {
+      const n = simulation.nodes().find(x => x.id === lid);
+      if (n && (n.y == null || !isFinite(n.y))) n.y = hub.y;
+      if (n) n.y = hub.y + (i - (hub.leafIds.length - 1) / 2) * 30 / (zt.k || 1);
+    });
+  } else state.expandedHubs.delete(id);
+  applyCollapse();
+  simulation.alpha(0.5).restart();
+  if (state.focusId) setFocus(state.focusId);
+  if (!quiet && opening) {
+    const pts = [hub, ...hub.leafIds.map(lid => simulation.nodes().find(x => x.id === lid))];
+    setTimeout(() => focusOn(pts, hub), 350); // після того, як симуляція розсуне листки
+  }
+  if (state.sel && state.sel.kind === "person" && state.sel.id === id) {
+    showCard(hub); // оновити кнопку в картці
+  }
+  saveViewSoon();
+}
+
+// Кнопка в картці хаба: «Показати / сховати пов'язаних (N)»
+function hubToggleHtml(p) {
+  const hub = simulation && simulation.nodes().find(n => n.id === p.id);
+  if (!hub || !hub.leafIds) return "";
+  const open = state.expandedHubs.has(p.id);
+  const names = hub.leafIds.map(id => fieldDisplay(state.personsById.get(id).name)).join(", ");
+  return `<div class="field-row plain"><a href="#" class="hub-toggle" data-hub="${p.id}">${open ? "▾ Згорнути на графі" : "▸ Показати на графі"} (${hub.leafIds.length}): ${names}</a></div>`;
+}
+
+// Перемикачі «Лінії життя» і «Зв'язки»
+function applyLineToggles() {
+  const g = document.getElementById("graph");
+  g.classList.toggle("no-lifelines", !state.showLifelines);
+  g.classList.toggle("no-links", !state.showLinks);
+  document.getElementById("lifelines-toggle").classList.toggle("active", state.showLifelines);
+  document.getElementById("links-toggle").classList.toggle("active", state.showLinks);
+}
+document.getElementById("lifelines-toggle").addEventListener("click", () => {
+  state.showLifelines = !state.showLifelines; applyLineToggles(); saveViewSoon();
+});
+document.getElementById("links-toggle").addEventListener("click", () => {
+  state.showLinks = !state.showLinks; applyLineToggles(); saveViewSoon();
+});
+
+// Запам'ятовування: камера, розкладка, вибір, розгорнуті групи, перемикачі.
+// Лише в цьому браузері (localStorage); якщо сховище недоступне — просто не запам'ятовуємо.
+const VIEW_KEY = "graphView-v1";
+let saveTimer = null;
+function rememberSel(kind, id) {
+  state.sel = kind ? { kind, id } : null;
+  saveViewSoon();
+}
+function saveViewSoon() {
+  if (state.restoring) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(VIEW_KEY, JSON.stringify({
+        t: { x: zt.x, y: zt.y, k: zt.k },
+        layout: state.layout,
+        sel: state.sel,
+        expanded: [...state.expandedHubs],
+        lifelines: state.showLifelines,
+        links: state.showLinks,
+      }));
+    } catch (e) { /* без збереження */ }
+  }, 400);
+}
+function restoreView() {
+  let v = null;
+  try { v = JSON.parse(localStorage.getItem(VIEW_KEY) || "null"); } catch (e) { v = null; }
+  if (!v || typeof v !== "object") { applyLineToggles(); return; }
+  state.restoring = true;
+  try {
+    if (typeof v.lifelines === "boolean") state.showLifelines = v.lifelines;
+    if (typeof v.links === "boolean") state.showLinks = v.links;
+    applyLineToggles();
+    (v.expanded || []).forEach(id => { if (simulation.nodes().some(n => n.id === id && n.leafIds)) state.expandedHubs.add(id); });
+    applyCollapse();
+    if (v.layout === "free" || v.layout === "timeline") { if (v.layout !== state.layout) setLayout(v.layout); }
+    if (v.t && [v.t.x, v.t.y, v.t.k].every(Number.isFinite)) {
+      svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(v.t.x, v.t.y).scale(v.t.k));
+    }
+    const s = v.sel;
+    if (s && s.id) {
+      if (s.kind === "person") { const n = simulation.nodes().find(x => x.id === s.id); if (n) selectPerson(n); }
+      else if (s.kind === "event" && state.events.some(e => e.id === s.id)) toggleEvent(s.id);
+      else if (s.kind === "group") { const gr = (state.groups || []).find(x => x.id === s.id); if (gr) selectGroup(gr); }
+      else if (s.kind === "work") { const w = (state.works || []).find(x => x.id === s.id); if (w) selectWork(w); }
+    }
+  } catch (e) { console.warn("restoreView", e); }
+  state.restoring = false;
+  saveViewSoon();
+}
+
 async function main() {
   const status = document.getElementById("status");
   try {
     await loadData();
     buildFilters();
     initGraph();
+    restoreView();
     status.textContent = `${state.persons.length} осіб · ${state.edges.length} зв'язків`;
   } catch (err) {
     status.textContent = "Помилка завантаження даних: " + err.message +
