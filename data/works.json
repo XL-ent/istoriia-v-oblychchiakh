@@ -1093,5 +1093,209 @@
       "src-eou-starytsky"
     ],
     "updated_at": "2026-12-04"
+  },
+  {
+    "id": "trenos",
+    "title": {
+      "value": "«Тренос»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "year": {
+      "value": "1610",
+      "display": "1610",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "type": "полемічний твір",
+    "authors": [
+      {
+        "person": "meletii-smotrytskyi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "«Плач єдиної святої вселенської апостольської Східної Церкви» — польськомовна оборона православ'я, видана у Вільні під псевдонімом Теофіл Ортолог",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "context": [],
+    "events": [],
+    "links": [],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-smotrytsky-meletii",
+      "src-enwiki-smotrytsky-meletii"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "hramatyka-smotrytskoho",
+    "title": {
+      "value": "«Граматика слов'янська»",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "year": {
+      "value": "1619",
+      "display": "1619",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "type": "підручник",
+    "authors": [
+      {
+        "person": "meletii-smotrytskyi",
+        "role": "автор"
+      }
+    ],
+    "summary": {
+      "value": "«Граматики славенскія правилноє синтагма» — кодифікація церковнослов'янської мови; вплинула на церковнослов'янську в Україні, Білорусі, Росії, Румунії, Сербії",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-smotrytsky-meletii",
+        "src-enwiki-smotrytsky-meletii"
+      ]
+    },
+    "context": [
+      {
+        "value": "За en.wiki — єдиний граматичний посібник у білоруських, українських і російських землях аж до кінця XVIII століття",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-enwiki-smotrytsky-meletii"
+        ]
+      },
+      {
+        "value": "Скорочена версія вийшла 1638 року в Кременці",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-smotrytsky-meletii"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [],
+    "mentions": [],
+    "confidence": "green",
+    "sources": [
+      "src-eou-smotrytsky-meletii",
+      "src-enwiki-smotrytsky-meletii"
+    ],
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "zabludiv-gospel",
+    "title": {
+      "value": "Заблудівське Учительне Євангеліє",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-zabludow-gospel",
+        "src-eou-fedorov"
+      ]
+    },
+    "year": {
+      "value": "1569",
+      "display": "1569",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-zabludow-gospel",
+        "src-eou-fedorov"
+      ]
+    },
+    "type": "книга",
+    "authors": [
+      {
+        "person": "ivan-fedorov",
+        "role": "друкар"
+      }
+    ],
+    "summary": {
+      "value": "Перше друковане церковнослов'янське учительне Євангеліє",
+      "display": null,
+      "precision": null,
+      "confidence": "yellow",
+      "sources": [
+        "src-eou-zabludow-gospel"
+      ]
+    },
+    "context": [
+      {
+        "value": "Надруковане 1568–1569 Федоровим разом із Петром Мстиславцем у друкарні гетьмана Ходкевича в Заблудові (Підляшшя)",
+        "display": null,
+        "precision": null,
+        "confidence": "green",
+        "sources": [
+          "src-eou-zabludow-gospel",
+          "src-eou-fedorov",
+          "src-enwiki-mstislavets"
+        ]
+      },
+      {
+        "value": "Ходкевич хотів текст живою мовою, але друкарі залишили церковнослов'янську",
+        "display": null,
+        "precision": null,
+        "confidence": "yellow",
+        "sources": [
+          "src-eou-zabludow-gospel"
+        ]
+      }
+    ],
+    "events": [],
+    "links": [],
+    "mentions": [
+      {
+        "person": "hryhorii-khodkevych",
+        "note": {
+          "value": "Меценат друкарні в Заблудові",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-zabludow-gospel",
+            "src-eou-fedorov",
+            "src-enwiki-chodkiewicz"
+          ]
+        }
+      }
+    ],
+    "confidence": "green",
+    "sources": [
+      "src-eou-zabludow-gospel",
+      "src-eou-fedorov"
+    ],
+    "updated_at": "2026-12-04"
   }
 ]

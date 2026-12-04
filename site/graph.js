@@ -654,7 +654,7 @@ function updateWorkLinks() {
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
   const markNode = w ? worksLayer.selectAll("g.work").filter(d => d.work.id === w.id && d.primary).node() : null;
   const mark = markNode ? d3.select(markNode).datum() : null;
-  const targets = !w || !mark ? [] : [
+  const targets = !w || !mark || mark.sx == null ? [] : [
     ...(w.authors || []).slice(1).map(a => ({ person: a.person, kind: a.role })),
     ...(w.mentions || []).map(m => ({ person: m.person, kind: "згадує" })),
   ].filter(t => nodesById.has(t.person));

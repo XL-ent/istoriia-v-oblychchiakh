@@ -1300,5 +1300,95 @@
       "src-eou-kuindzhi",
       "src-enwiki-kuindzhi"
     ]
+  },
+  {
+    "id": "kosynsky-uprising-1591",
+    "name": {
+      "value": "Kosiński uprising",
+      "display": "Повстання Косинського",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "from": {
+      "value": "1591-12",
+      "display": "грудень 1591",
+      "precision": "exact",
+      "confidence": "yellow",
+      "sources": [
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "to": {
+      "value": "1593-05",
+      "display": "травень 1593",
+      "precision": "exact",
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "domains": [
+      "military",
+      "politics"
+    ],
+    "summary": {
+      "value": "Козацьке повстання на Київщині, Брацлавщині й Волині: почалося з нападу на Білу Церкву, поразка під П'ятком 2 лютого 1593, загибель Косинського під Черкасами в травні 1593. EoU називає його першим великим повстанням козаків і селян проти польської шляхти, en.wiki — першим козацьким повстанням у Речі Посполитій",
+      "display": null,
+      "precision": null,
+      "confidence": "green",
+      "sources": [
+        "src-eou-kosynsky",
+        "src-enwiki-kosinski-uprising"
+      ]
+    },
+    "impacts": [
+      {
+        "person": "kryshtof-kosynskyi",
+        "kind": "життя",
+        "description": {
+          "value": "Ватажок повстання; загинув під Черкасами у травні 1593",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-kosynsky",
+            "src-enwiki-kosinski-uprising"
+          ]
+        }
+      },
+      {
+        "person": "vasyl-kostiantyn-ostrozkyi",
+        "kind": "статус",
+        "description": {
+          "value": "Повстанці громили маєтки Острозьких; за EoU князь допоміг придушити повстання, вирішальну битву під П'ятком виграв його син Януш",
+          "display": null,
+          "precision": null,
+          "confidence": "green",
+          "sources": [
+            "src-eou-ostrozkyi-kostiantyn-vasyl",
+            "src-enwiki-ostrogski-wasyl",
+            "src-enwiki-kosinski-uprising"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-04",
+    "_meta": {
+      "kind": "event"
+    },
+    "confidence": "green",
+    "sources": [
+      "src-enwiki-kosinski",
+      "src-enwiki-kosinski-uprising",
+      "src-enwiki-ostrogski-wasyl",
+      "src-eou-kosynsky",
+      "src-eou-ostrozkyi-kostiantyn-vasyl"
+    ]
   }
 ]
