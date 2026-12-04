@@ -554,7 +554,7 @@ function selectWork(w) {
   updateWorkLinks();
   showWorkCard(w);
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
-  revealFromCard([...ids].map(id => nodesById.get(id)).filter(Boolean).map(n => X(n.x)));
+  focusOn([...ids].map(id => nodesById.get(id)).filter(Boolean));
 }
 
 function clearWorkSelection() {
@@ -677,7 +677,7 @@ function selectGroup(gr) {
   lifelineSel.classed("in-group", d => ids.has(d.id));
   showGroupCard(gr);
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
-  revealFromCard([...ids].map(id => nodesById.get(id)).filter(Boolean).map(n => X(n.x)));
+  focusOn([...ids].map(id => nodesById.get(id)).filter(Boolean));
 }
 
 function clearGroupSelection() {
@@ -928,18 +928,52 @@ function clearSelection() {
   document.getElementById("card").classList.remove("visible");
 }
 
-// Картка деталей лежить поверх правої частини графа. Якщо вибране опинилось під нею —
-// плавно зсуваємо графік ліворуч, щоб його було видно.
-function revealFromCard(screenXs) {
+// Камера на вибране: обране — в центр видимої частини графа, усе пов'язане — в кадр.
+// Видима частина = графік мінус шапка хронології зверху і картка
+// (на десктопі справа, на телефоні знизу).
+function visibleBox() {
+  const W = width(), H = height();
+  const box = { l: 16, r: W - 16, t: 16, b: H - 16 };
+  if (state.layout === "timeline") box.t = (state.headerBottom || 0) + 16;
   const card = document.getElementById("card");
-  if (!card.classList.contains("visible") || !screenXs.length) return;
-  const limit = width() - card.offsetWidth - 16 - 60;
-  const maxX = Math.max(...screenXs);
-  if (maxX <= limit) return;
-  const dx = Math.max(limit - maxX, 40 - Math.min(...screenXs)); // лівий край не виштовхуємо за екран
-  if (dx >= 0) return;
-  svg.transition().duration(350).call(zoomBehavior.translateBy, dx / zt.k, 0);
+  if (card.classList.contains("visible")) {
+    const wrap = document.getElementById("graph-wrap").getBoundingClientRect();
+    const cr = card.getBoundingClientRect();
+    if (cr.top - wrap.top > H * 0.3) box.b = Math.min(box.b, cr.top - wrap.top - 12); // картка знизу (телефон)
+    else box.r = Math.min(box.r, cr.left - wrap.left - 12);                           // картка справа
+  }
+  return box;
 }
+
+// pts — світові координати {x, y}; y може бути null (напр. ромб події в шапці: важить лише x).
+// center — що поставити в центр; без нього центр = середина рамки навколо всіх точок.
+function focusOn(pts, center) {
+  pts = pts.filter(p => p && p.x != null && isFinite(p.x));
+  if (!pts.length) return;
+  const box = visibleBox();
+  const bw = box.r - box.l, bh = box.b - box.t;
+  if (bw < 80 || bh < 60) return;
+  const xs = pts.map(p => p.x);
+  const ys = pts.filter(p => p.y != null && isFinite(p.y)).map(p => p.y);
+  const c = center || {
+    x: (Math.min(...xs) + Math.max(...xs)) / 2,
+    y: ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : null,
+  };
+  const PAD_X = 70, PAD_Y = 36; // запас під підписи імен
+  const dx = Math.max(0, ...xs.map(x => Math.abs(x - c.x)));
+  const dy = c.y == null ? 0 : Math.max(0, ...ys.map(y => Math.abs(y - c.y)));
+  const kx = dx > 0 ? Math.max(bw / 2 - PAD_X, 20) / dx : Infinity;
+  const ky = dy > 0 ? Math.max(bh / 2 - PAD_Y, 20) / dy : Infinity;
+  // не наближаємо сильніше, ніж потрібно: лишаємо поточний масштаб (але не дрібніший за 1), якщо все влазить
+  const [kMin, kMax] = zoomBehavior.scaleExtent();
+  const k = Math.max(kMin, Math.min(kMax, Math.max(zt.k, 1), kx, ky));
+  const sx = (box.l + box.r) / 2, sy = (box.t + box.b) / 2;
+  const wy = c.y == null ? zt.invertY(sy) : c.y;
+  const t = d3.zoomIdentity.translate(sx - k * c.x, sy - k * wy).scale(k);
+  svg.transition().duration(600).call(zoomBehavior.transform, t);
+}
+
+const nodeById = id => simulation.nodes().find(n => n.id === id);
 
 function selectPerson(d) {
   clearWorkSelection();
@@ -948,7 +982,13 @@ function selectPerson(d) {
   state.pinnedFocusId = d.id;
   setFocus(d.id);
   showCard(d);
-  revealFromCard([X(d.x)]);
+  const near = [];
+  linkGroupSel.each(e => {
+    const a = endpointId(e.source), b = endpointId(e.target);
+    if (a === d.id) near.push(nodeById(b));
+    if (b === d.id) near.push(nodeById(a));
+  });
+  focusOn([d, ...near], d);
 }
 
 function selectEdge(d) {
@@ -957,6 +997,7 @@ function selectEdge(d) {
   clearEventSpotlight();
   clearPersonFocus();
   showEdgeCard(d);
+  focusOn([nodeById(endpointId(d.source)), nodeById(endpointId(d.target))]);
 }
 
 function toggleEvent(id) {
@@ -970,8 +1011,9 @@ function toggleEvent(id) {
   const ev = state.events.find(e => e.id === id);
   showEventCard(ev);
   const nodesById = new Map(simulation.nodes().map(n => [n.id, n]));
-  revealFromCard([eventX(ev), ...ev.impacts.map(i => nodesById.get(i.person)).filter(Boolean).map(n => X(n.x))]
-    .filter(x => x != null));
+  const ex = eventX(ev);
+  focusOn([ex == null ? null : { x: zt.invertX(ex), y: null },
+    ...ev.impacts.map(i => nodesById.get(i.person)).filter(Boolean)]);
 }
 
 // Прожектор: люди, на яких вплинула подія, яскраві; решта сіріє.
