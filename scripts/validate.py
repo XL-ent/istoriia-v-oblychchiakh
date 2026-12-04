@@ -146,6 +146,9 @@ def check_references(draft: dict, kind: str, refs: dict) -> list[str]:
             if draft.get(end) and draft[end] not in refs["persons"]:
                 errors.append(f"{end}: людини {draft[end]!r} немає в persons.json")
     if kind == "work":
+        for ev in draft.get("events") or []:
+            if ev not in refs.get("events", set()):
+                errors.append(f"events: події {ev!r} немає в events.json")
         for i, a in enumerate(draft.get("authors") or []):
             if a.get("person") not in refs["persons"]:
                 errors.append(f"authors[{i}].person: людини {a.get('person')!r} немає в persons.json")
